@@ -1,26 +1,50 @@
 {
   "equipo": [
     "walter",
+    "aparicio",
     "juan",
+    "cesar",
+    "gerson",
     "pedro"
   ],
   "presencia_ttl_minutos": 15,
   "exigir_todos_activos": true,
+  "enlaces": {
+    "taiga": {
+      "proyeccion_social": "https://taiga.mixgyt.com/project/proyeccion-social/taskboard/sprint-2-1",
+      "portal_coordinadores": "https://taiga.mixgyt.com/project/portal-de-coordinadores/taskboard/sprint-2-2",
+      "portal_estudiantil": "https://taiga.mixgyt.com/project/portal-estudiantil/taskboard/sprint-2"
+    },
+    "github": {
+      "sigps-app": "https://github.com/SIGPS-FMO-UES/sigps-app",
+      "sigps-admin-portal": "https://github.com/SIGPS-FMO-UES/sigps-admin-portal",
+      "sigps-student-portal": "https://github.com/SIGPS-FMO-UES/sigps-student-portal"
+    },
+    "drive": {
+      "plan_pruebas": "",
+      "documento_sprint2": "",
+      "matriz_sheets": "",
+      "carpeta_evidencias": ""
+    }
+  },
   "proyectos": {
     "sigps-app": {
       "rama_qa": "qa/sprint-2-equipo",
       "comando_pruebas": "php vendor/bin/phpunit --testdox",
-      "ruta_local_env": "SIGPS_APP_DIR"
+      "ruta_local_env": "SIGPS_APP_DIR",
+      "puerto_local_sugerido": 18080
     },
     "sigps-admin-portal": {
       "rama_qa": "qa/sprint-2-equipo",
       "comando_pruebas": "php vendor/bin/phpunit --testdox",
-      "ruta_local_env": "SIGPS_ADMIN_PORTAL_DIR"
+      "ruta_local_env": "SIGPS_ADMIN_PORTAL_DIR",
+      "puerto_local_sugerido": 18081
     },
     "sigps-student-portal": {
       "rama_qa": "qa/sprint-2-equipo",
       "comando_pruebas": "npm test",
-      "ruta_local_env": "SIGPS_STUDENT_PORTAL_DIR"
+      "ruta_local_env": "SIGPS_STUDENT_PORTAL_DIR",
+      "puerto_local_sugerido": 18082
     }
   }
 }

@@ -298,6 +298,8 @@ class TurnoCliTests(unittest.TestCase):
         prompt_text = prompt_t01.read_text(encoding="utf-8")
         self.assertIn("QA-INT-01", prompt_text)
         self.assertIn("QA-INT-02", prompt_text)
+        self.assertIn("Graphify First", prompt_text)
+        self.assertIn("CONTEXTO_PROYECTO.md", prompt_text)
         self.assertNotIn("QA-INT-06", prompt_text)
         self.assertNotIn("QA-COO-01", prompt_text)
 
@@ -307,6 +309,7 @@ class TurnoCliTests(unittest.TestCase):
             csv.writer(fh).writerow(
                 [
                     "QA-INT-01",
+                    "v1",
                     "sigps-app",
                     "qa/sprint-2-equipo",
                     sha_app,
@@ -369,6 +372,7 @@ class TurnoCliTests(unittest.TestCase):
             csv.writer(fh).writerow(
                 [
                     "QA-COO-01",
+                    "v1",
                     "sigps-admin-portal",
                     "qa/sprint-2-equipo",
                     sha_admin,
@@ -416,6 +420,53 @@ class TurnoCliTests(unittest.TestCase):
         resumen_txt = resumen_path.read_text(encoding="utf-8")
         self.assertIn("APROBADA: 1, FALLIDA: 1, BLOQUEADA: 0, PENDIENTE: 0", resumen_txt)
         self.assertIn("Consolidado en:", resumen_txt)
+
+    def test_carga_env_local(self) -> None:
+        ws = self.tmp_dir / "ws_env"
+        ws.mkdir(parents=True, exist_ok=True)
+        (ws / ".env.local").write_text(
+            "# comentario\nQA_TEST_ENV_A=valor_desde_env\nQA_TEST_ENV_B=no_sobrescribir\n",
+            encoding="utf-8",
+        )
+        old_a = os.environ.pop("QA_TEST_ENV_A", None)
+        old_b = os.environ.get("QA_TEST_ENV_B")
+        os.environ["QA_TEST_ENV_B"] = "valor_previo"
+        try:
+            turno.load_env_local(ws)
+            self.assertEqual(os.environ.get("QA_TEST_ENV_A"), "valor_desde_env")
+            self.assertEqual(os.environ.get("QA_TEST_ENV_B"), "valor_previo")
+        finally:
+            os.environ.pop("QA_TEST_ENV_A", None)
+            if old_a is not None:
+                os.environ["QA_TEST_ENV_A"] = old_a
+            if old_b is None:
+                os.environ.pop("QA_TEST_ENV_B", None)
+            else:
+                os.environ["QA_TEST_ENV_B"] = old_b
+
+    def test_catalogo_real_88_casos_y_12_turnos(self) -> None:
+        cfg = turno.load_config(ROOT_DIR)
+        turnos_data = turno.load_turnos(ROOT_DIR)
+        turnos = turnos_data["turnos"]
+        self.assertEqual(len(turnos), 12)
+
+        por_usuario: dict[str, set[str]] = {}
+        for member in cfg["equipo"]:
+            data = turno.read_json(ROOT_DIR / "tareas" / f"{member}.json")
+            por_usuario[member] = {c["id"] for c in data["casos"]}
+
+        vistos: set[str] = set()
+        for t in turnos:
+            resp = t["responsable"]
+            self.assertIn(resp, cfg["equipo"])
+            self.assertIn(t["proyecto"], cfg["proyectos"])
+            self.assertNotIn(t["rama_qa"], turno.PROTECTED_BRANCHES)
+            for cid in t["casos"]:
+                self.assertIn(cid, por_usuario[resp], f"{cid} falta en tareas/{resp}.json")
+                self.assertNotIn(cid, vistos, f"{cid} duplicado en turnos.json")
+                vistos.add(cid)
+
+        self.assertEqual(len(vistos), 88)
 
 
 if __name__ == "__main__":

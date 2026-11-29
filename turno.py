@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 CSV_HEADERS = [
     "caso_id",
+    "version",
     "proyecto",
     "rama_qa",
     "sha",
@@ -32,6 +33,22 @@ CSV_HEADERS = [
 
 PROTECTED_BRANCHES = {"main", "master"}
 VALID_RESULT_STATES = {"APROBADA", "FALLIDA", "BLOQUEADA", "PENDIENTE"}
+
+
+def load_env_local(root: Path) -> None:
+    """Carga variables locales desde .env.local sin sobrescribir ni imprimir valores."""
+    env_path = root / ".env.local"
+    if not env_path.is_file():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip().strip('"').strip("'")
+        if key:
+            os.environ.setdefault(key, val)
 
 
 class TurnoError(RuntimeError):
@@ -394,27 +411,55 @@ def build_compact_prompt(
         for cid in turno.get("casos", []):
             casos_detalle.append({"id": cid, "titulo": "Sin archivo de tareas", "pasos": [], "esperado": ""})
 
+    fase = turno.get("fase") or "-"
+    version = turno.get("version") or "v1"
+    enlaces = cfg.get("enlaces", {})
+    taiga_urls = enlaces.get("taiga", {})
+    github_urls = enlaces.get("github", {})
+    drive_urls = {k: v for k, v in enlaces.get("drive", {}).items() if v}
+
     lines: List[str] = [
         f"# Prompt de turno {turno['id']} — {usuario}",
         "",
+        f"- **Fase:** `{fase}` | **Versión:** `{version}`",
         f"- **Proyecto:** `{proyecto}`",
         f"- **Rama QA obligatoria:** `{rama_qa}` (nunca `main`/`master`)",
         f"- **SHA inicial del proyecto:** `{sha_proyecto or 'pendiente de asociar con --repo-dir'}`",
         f"- **Comando base de pruebas:** `{cmd_pruebas}`",
+        f"- **Contexto general del sistema:** `CONTEXTO_PROYECTO.md`",
         f"- **Archivo de resultados (solo el tuyo):** `resultados/{usuario}.csv`",
         f"- **Carpeta de evidencias:** `evidencia/<CASO_ID>/`",
         f"- **Inicio real:** `{turno.get('iniciado_en')}`",
         f"- **Actor Git local:** `{turno.get('actor_git')}`",
         "",
-        "## Reglas operativas",
-        agents_text,
+        "## Regla Graphify First",
+        "1. Antes de buscar en archivos o carpetas con grep, consulta `graphify-out/GRAPH_REPORT.md` y ejecuta `graphify query \"<pregunta>\"` (o consulta `graphify-out/graph.json`).",
+        "2. Lee archivos individuales únicamente para editar resultados/código o revisar el criterio exacto de tus casos asignados.",
         "",
-        f"## Casos asignados a este turno ({len(casos_detalle)})",
+        "## Enlaces oficiales del proyecto",
     ]
+    if proyecto in github_urls:
+        lines.append(f"- **Repo GitHub ({proyecto}):** {github_urls[proyecto]}")
+    for nombre, url in taiga_urls.items():
+        lines.append(f"- **Taiga ({nombre}):** {url}")
+    for nombre, url in drive_urls.items():
+        lines.append(f"- **Drive ({nombre}):** {url}")
+
+    lines.extend(
+        [
+            "",
+            "## Reglas operativas",
+            agents_text,
+            "",
+            f"## Casos asignados a este turno ({len(casos_detalle)})",
+        ]
+    )
 
     for caso in casos_detalle:
         ref = f" (Taiga {caso.get('taiga_ref') or caso.get('taiga_id')})" if (caso.get("taiga_ref") or caso.get("taiga_id")) else ""
         lines.append(f"### {caso['id']} — {caso.get('titulo', '')}{ref}")
+        if caso.get("condicion"):
+            lines.append(f"- **Condición previa:** {caso['condicion']}")
         for idx, paso in enumerate(caso.get("pasos", []), start=1):
             lines.append(f"{idx}. {paso}")
         if caso.get("esperado"):
@@ -424,7 +469,7 @@ def build_compact_prompt(
     lines.extend(
         [
             "## Al terminar tu ejecución",
-            f"1. Guarda una fila por caso en `resultados/{usuario}.csv` con las columnas: `{','.join(CSV_HEADERS)}`.",
+            f"1. Guarda una fila por caso (indicando `version={version}`) en `resultados/{usuario}.csv` con las columnas: `{','.join(CSV_HEADERS)}`.",
             f"2. Guarda JUnit, logs o capturas en `evidencia/<CASO_ID>/` sin contraseñas ni tokens.",
             f"3. Cierra el turno ejecutando: `python turno.py cerrar --usuario {usuario} --commit --push`",
             "",
@@ -509,15 +554,16 @@ def consolidate_results(root: Path, cfg: Dict[str, Any]) -> Tuple[Path, Path, in
             "",
             "## Estado de turnos",
             "",
-            "| Turno | Responsable | Proyecto | Rama QA | Estado | SHA | Inicio | Fin |",
-            "|---|---|---|---|---|---|---|---|",
+            "| Turno | Fase | Versión | Responsable | Proyecto | Rama QA | Estado | SHA | Inicio | Fin |",
+            "|---|---|---|---|---|---|---|---|---|---|",
         ]
     )
     for t in turnos_data.get("turnos", []):
         sha_short = (t.get("sha_proyecto") or "-")[:8]
         resumen_lines.append(
-            f"| {t['id']} | {t['responsable']} | {t['proyecto']} | {t['rama_qa']} | "
-            f"{t['estado']} | `{sha_short}` | {t.get('iniciado_en') or '-'} | {t.get('finalizado_en') or '-'} |"
+            f"| {t['id']} | {t.get('fase') or '-'} | {t.get('version') or 'v1'} | {t['responsable']} | "
+            f"{t['proyecto']} | {t['rama_qa']} | {t['estado']} | `{sha_short}` | "
+            f"{t.get('iniciado_en') or '-'} | {t.get('finalizado_en') or '-'} |"
         )
 
     resumen_lines.extend(
@@ -572,13 +618,15 @@ def print_status(root: Path, cfg: Dict[str, Any]) -> None:
     print("\n=== TURNO ACTUAL ===")
     if activo_actual:
         print(
-            f"  EN PROGRESO: {activo_actual['id']} | responsable={activo_actual['responsable']} | "
+            f"  EN PROGRESO: {activo_actual['id']} [{activo_actual.get('version') or 'v1'} | "
+            f"{activo_actual.get('fase') or '-'}] | responsable={activo_actual['responsable']} | "
             f"proyecto={activo_actual['proyecto']} | rama={activo_actual['rama_qa']} | "
             f"casos={','.join(activo_actual['casos'])}"
         )
     elif siguiente:
         print(
-            f"  SIGUIENTE DISPONIBLE: {siguiente['id']} | responsable={siguiente['responsable']} | "
+            f"  SIGUIENTE DISPONIBLE: {siguiente['id']} [{siguiente.get('version') or 'v1'} | "
+            f"{siguiente.get('fase') or '-'}] | responsable={siguiente['responsable']} | "
             f"proyecto={siguiente['proyecto']} | rama={siguiente['rama_qa']} | "
             f"casos={','.join(siguiente['casos'])}"
         )
@@ -588,8 +636,8 @@ def print_status(root: Path, cfg: Dict[str, Any]) -> None:
     print("\n=== COLA DE TURNOS ===")
     for t in turnos_data.get("turnos", []):
         print(
-            f"  {t['id']} | {t['estado']:<11} | {t['responsable']:<8} | "
-            f"{t['proyecto']:<20} | {t['rama_qa']:<20} | {','.join(t['casos'])}"
+            f"  {t['id']} | {t.get('version') or 'v1'} | {t['estado']:<11} | {t['responsable']:<8} | "
+            f"{t['proyecto']:<20} | {t['rama_qa']:<18} | {len(t['casos']):>2} casos"
         )
 
 
@@ -849,6 +897,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
+    load_env_local(root)
 
     dispatch = {
         "activar": cmd_activar,

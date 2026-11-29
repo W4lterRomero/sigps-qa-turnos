@@ -1,13 +1,18 @@
 {
   "responsable": "walter",
-  "proyecto": "sigps-app",
-  "fuente": "Taiga Sprint 2 (IDs 402-416, #287-#301) y PASO_A_PASO_QA_SIGPS.md",
+  "nombre_completo": "Walter Bryan Romero Hernández",
+  "usuario_taiga": "Walter",
+  "proyecto_principal": "sigps-app",
+  "fuente": "Taiga proyeccion-social Sprint 2 (IDs 402-416, #287-#301) y PASO_A_PASO_QA_SIGPS.md",
   "casos": [
     {
       "id": "QA-INT-01",
       "taiga_id": 402,
       "taiga_ref": "#287",
-      "titulo": "Autenticación",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-01",
+      "titulo": "Autenticación (credenciales válidas/erróneas y protección de ruta privada)",
       "pasos": [
         "Sin sesión, solicitar el dashboard de UPS.",
         "Intentar iniciar sesión con contraseña incorrecta para una cuenta sintética.",
@@ -20,7 +25,10 @@
       "id": "QA-INT-02",
       "taiga_id": 403,
       "taiga_ref": "#288",
-      "titulo": "Usuarios, roles y desactivación",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-02",
+      "titulo": "CRUD y roles de usuario, edición y desactivación",
       "pasos": [
         "Iniciar sesión como auxiliar e intentar listar y crear usuarios administrativos.",
         "Verificar que el auxiliar no tiene permiso.",
@@ -34,19 +42,25 @@
       "id": "QA-INT-03",
       "taiga_id": 404,
       "taiga_ref": "#289",
-      "titulo": "Consulta de estudiante",
+      "proyecto": "sigps-app",
+      "us_ref": "#231",
+      "pbi_fuente": "INT-HU-03",
+      "titulo": "Consulta de estudiantes (estudiante sintético E-001)",
       "pasos": [
         "Iniciar sesión con un rol autorizado y abrir el listado de estudiantes.",
         "Abrir el detalle de un estudiante sintético.",
         "Buscar una clave inexistente."
       ],
-      "esperado": "Listado y detalle muestran los datos correctos; búsqueda vacía informa que no hay coincidencias."
+      "esperado": "Listado y detalle muestran los datos correctos; búsqueda vacía informa que no hay coincidencias; UI actualizada."
     },
     {
       "id": "QA-INT-04",
       "taiga_id": 405,
       "taiga_ref": "#290",
-      "titulo": "Búsqueda y filtros",
+      "proyecto": "sigps-app",
+      "us_ref": "#231",
+      "pbi_fuente": "INT-HU-04",
+      "titulo": "Buscar y combinar filtros (carnet, nombre, fecha, área)",
       "pasos": [
         "Crear dos estudiantes sintéticos con claves, nombres, áreas y fechas distintas.",
         "Asociarlos a proyectos de áreas distintas.",
@@ -59,7 +73,10 @@
       "id": "QA-INT-05",
       "taiga_id": 406,
       "taiga_ref": "#291",
-      "titulo": "Registro de proyecto",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-05",
+      "titulo": "Registro de proyecto completo e incompleto",
       "pasos": [
         "Abrir el formulario de proyecto con el rol permitido.",
         "Enviar datos incompletos y comprobar errores de campos obligatorios.",
@@ -73,127 +90,157 @@
       "id": "QA-INT-06",
       "taiga_id": 407,
       "taiga_ref": "#292",
-      "titulo": "Asociación de estudiante sin duplicado",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-06",
+      "titulo": "Asociación estudiante-proyecto sin duplicado (E-001 a P-001)",
       "pasos": [
         "Crear un proyecto sintético asociado al estudiante de prueba.",
         "Actualizarlo enviando dos veces el mismo ID de estudiante.",
         "Consultar las asociaciones persistidas."
       ],
-      "esperado": "La repetición se rechaza y queda una sola asociación."
+      "esperado": "Una asociación válida; duplicación bloqueada y queda una sola asociación."
     },
     {
       "id": "QA-INT-07",
       "taiga_id": 408,
       "taiga_ref": "#293",
-      "titulo": "Edición de proyecto auditada",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-07",
+      "titulo": "Edición de proyecto auditada (cambio permitido y campo restringido)",
       "pasos": [
         "Crear o seleccionar un proyecto sintético editable.",
         "Cambiar el título y enviar un estado de expediente que esa ruta no debería permitir.",
         "Consultar el proyecto y el historial de acciones del usuario."
       ],
-      "esperado": "El título cambia, el estado conserva el valor permitido y queda evidencia de auditoría."
+      "esperado": "Actualiza lo permitido, protege lo restringido y registra cambios en auditoría."
     },
     {
       "id": "QA-INT-08",
       "taiga_id": 409,
       "taiga_ref": "#294",
-      "titulo": "Vencimiento en límites de fecha",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-08",
+      "titulo": "Proyectos próximos a vencer (vencido, hoy, dentro/fuera de umbral)",
       "pasos": [
         "Fijar el reloj de prueba en la fecha acordada para el caso.",
         "Crear proyectos sintéticos vencidos, que venzan hoy, próximos y lejanos.",
         "Consultar la lista y el semáforo/plazo calculado."
       ],
-      "esperado": "Nivel, fecha de referencia y texto de plazo coinciden con las reglas del requisito."
+      "esperado": "Indicador conforme a regla configurada sin confundir fechas."
     },
     {
       "id": "QA-INT-09",
       "taiga_id": 410,
       "taiga_ref": "#295",
-      "titulo": "Inscripción con y sin documentación",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-09",
+      "titulo": "Etapa de inscripción con documentación completa e incompleta",
       "pasos": [
         "Crear dos proyectos en fase de inscripción.",
         "Intentar admitir el primero sin cargar documento.",
         "Cargar un PDF sintético al segundo e intentar admitirlo.",
         "Consultar fase e historial de ambos."
       ],
-      "esperado": "Sin documento no avanza; con documento válido avanza a anteproyecto y registra la admisión."
+      "esperado": "No aprueba sin requisitos; con documento válido avanza y registra estado y fecha."
     },
     {
       "id": "QA-INT-10",
       "taiga_id": 411,
       "taiga_ref": "#296",
-      "titulo": "Anteproyecto aprobado y observado",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-10",
+      "titulo": "Revisión de anteproyecto (aprobado y rechazado con observación)",
       "pasos": [
         "Crear dos proyectos sintéticos en anteproyecto.",
         "Cargar documento al primero y admitir la fase con rol autorizado.",
         "Registrar una observación sintética en el segundo.",
         "Consultar fase e historial del segundo."
       ],
-      "esperado": "El primero avanza; el segundo conserva su fase y muestra la observación en historial."
+      "esperado": "Estados y observaciones correctas; flujo controlado."
     },
     {
       "id": "QA-INT-11",
       "taiga_id": 412,
       "taiga_ref": "#297",
-      "titulo": "Avance con y sin documentación",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-11",
+      "titulo": "Avance del 50 % (sin y con documentos)",
       "pasos": [
         "Crear dos proyectos en la fase de avance definida en el requisito.",
         "Intentar admitir uno sin documento.",
         "Cargar el PDF sintético requerido al otro y admitirlo.",
         "Consultar fases e historial."
       ],
-      "esperado": "Incompleto no avanza; completo avanza a memoria final y registra la transición."
+      "esperado": "Sólo cambia etapa con condiciones completas y registra la transición."
     },
     {
       "id": "QA-INT-12",
       "taiga_id": 413,
       "taiga_ref": "#298",
-      "titulo": "Memoria final PDF",
+      "proyecto": "sigps-app",
+      "us_ref": "#232",
+      "pbi_fuente": "INT-HU-12",
+      "titulo": "Memoria final: archivo PDF válido de prueba",
       "pasos": [
         "Crear un proyecto en fase de memoria final.",
         "Recibir un PDF sintético con el rol autorizado.",
         "Abrir la memoria y descargar/consultar el documento.",
         "Aprobarla con el rol autorizado y consultar el estado."
       ],
-      "esperado": "Se guarda la memoria, la respuesta es un PDF con contenido correcto y la aprobación cambia el estado."
+      "esperado": "Recepción, visualización, descarga y aprobación funcionales."
     },
     {
       "id": "QA-INT-13",
       "taiga_id": 414,
       "taiga_ref": "#299",
-      "titulo": "Historial de proyecto",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-13",
+      "titulo": "Historial de proyecto (cambio de estado por auxiliar)",
       "pasos": [
         "Crear un proyecto sintético y cargar el documento necesario para admitir fase.",
-        "Admitir la fase con un usuario sintético.",
+        "Admitir la fase con un usuario sintético auxiliar.",
         "Consultar el historial en base de datos y pantalla."
       ],
-      "esperado": "Evento, usuario, fase, fecha/hora y transición se muestran correctamente."
+      "esperado": "Fecha, usuario y transición aparecen en historial correctamente."
     },
     {
       "id": "QA-INT-14",
       "taiga_id": 415,
       "taiga_ref": "#300",
-      "titulo": "Retiro de estudiante",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-14",
+      "titulo": "Retiro de estudiante (con y sin motivo)",
       "pasos": [
         "Asociar el estudiante sintético a un proyecto.",
         "Intentar retirarlo sin motivo.",
         "Repetir con un motivo sintético.",
         "Consultar la relación y el historial."
       ],
-      "esperado": "Sin motivo se rechaza y conserva la relación; con motivo la retira y registra estudiante y causa."
+      "esperado": "Se conserva historial, se exige motivo y al retirar con causa la registra."
     },
     {
       "id": "QA-INT-15",
       "taiga_id": 416,
       "taiga_ref": "#301",
-      "titulo": "Cancelación autorizada de proyecto",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-15",
+      "titulo": "Cancelación de proyecto (motivo y control de rol autorizado)",
       "pasos": [
         "Crear un proyecto sintético en trámite.",
         "Intentar cancelarlo como auxiliar.",
         "Como jefatura, intentar cancelarlo sin motivo y luego con motivo sintético.",
         "Consultar estado e historial."
       ],
-      "esperado": "Auxiliar no puede cancelar; jefatura debe indicar motivo; cancelación válida cambia el estado y deja registro."
+      "esperado": "Cancelación autorizada registra motivo; rechazo de acceso indebido."
     }
   ]
 }

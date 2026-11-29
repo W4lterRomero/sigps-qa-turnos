@@ -1,0 +1,170 @@
+{
+  "responsable": "gerson",
+  "nombre_completo": "Gerson Mauricio Alegria Caballero",
+  "usuario_taiga": "Gerson",
+  "proyecto_principal": "multi-repo",
+  "fuente": "Taiga Sprint 2: proyeccion-social (#317-#321), portal-de-coordinadores (#117-#120), portal-estudiantil (#127-#128)",
+  "casos": [
+    {
+      "id": "QA-INT-31",
+      "taiga_id": 432,
+      "taiga_ref": "#317",
+      "proyecto": "sigps-app",
+      "us_ref": "#239",
+      "pbi_fuente": "INT-HU-27",
+      "titulo": "Sidebar y navegación por rol (administrador/auxiliar y teléfono)",
+      "pasos": [
+        "Iniciar sesión como jefatura/administrador y como auxiliar.",
+        "Verificar rutas del sidebar, marcador de ítem activo y funcionamiento del menú en pantalla móvil."
+      ],
+      "esperado": "Rutas correctas; ítem activo y menú móvil operativo."
+    },
+    {
+      "id": "QA-INT-32",
+      "taiga_id": 433,
+      "taiga_ref": "#318",
+      "proyecto": "sigps-app",
+      "us_ref": "#240",
+      "pbi_fuente": "INT-HU-28",
+      "condicion": "Aceptación condicionada a contar con la plantilla oficial del MINED.",
+      "titulo": "Exportación MINED con datos válidos (registro sintético según plantilla aprobada)",
+      "pasos": [
+        "Preparar registro sintético según plantilla MINED aprobada.",
+        "Ejecutar la exportación y abrir el archivo generado.",
+        "Comparar columnas y valores contra los registros origen."
+      ],
+      "esperado": "Archivo abre, respeta campos y valores origen."
+    },
+    {
+      "id": "QA-INT-33",
+      "taiga_id": 434,
+      "taiga_ref": "#319",
+      "proyecto": "sigps-app",
+      "us_ref": "#240",
+      "pbi_fuente": "INT-HU-28",
+      "condicion": "Aceptación condicionada a contar con la plantilla oficial del MINED.",
+      "titulo": "Exportación MINED con faltantes o caracteres especiales",
+      "pasos": [
+        "Probar exportación con registro incompleto y con caracteres especiales (tildes, ñ, comillas).",
+        "Abrir el archivo generado y verificar integridad de celdas/formato."
+      ],
+      "esperado": "Comportamiento definido, sin corrupción de archivo."
+    },
+    {
+      "id": "QA-INT-34",
+      "taiga_id": 435,
+      "taiga_ref": "#320",
+      "proyecto": "sigps-app",
+      "us_ref": "#240",
+      "pbi_fuente": "INT-HU-28",
+      "condicion": "Aceptación condicionada a contar con la plantilla oficial del MINED.",
+      "titulo": "Control de exportación (usuario sin permiso y lote de registros)",
+      "pasos": [
+        "Intentar exportar como usuario sin permiso.",
+        "Ejecutar exportación con un lote de registros sintéticos como rol autorizado."
+      ],
+      "esperado": "Bloquea acceso indebido y maneja volumen definido."
+    },
+    {
+      "id": "QA-INT-35",
+      "taiga_id": 436,
+      "taiga_ref": "#321",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HT-02",
+      "titulo": "Contratos de la API (payload válido/inválido y token sin permiso)",
+      "pasos": [
+        "Enviar solicitud API con payload válido y verificar código HTTP y esquema JSON.",
+        "Enviar payload inválido y verificar errores de validación.",
+        "Probar con token o usuario sin permiso."
+      ],
+      "esperado": "HTTP, validación y estructura de respuesta según contrato."
+    },
+    {
+      "id": "QA-COO-13",
+      "taiga_id": 449,
+      "taiga_ref": "#117",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-07/09",
+      "titulo": "Rechazos y observaciones (rechazar sin comentario y luego con comentario)",
+      "pasos": [
+        "Intentar rechazar un documento como tutor o coordinador sin ingresar comentario.",
+        "Confirmar validación de campo requerido.",
+        "Repetir el rechazo con comentario sintético y verificar estado."
+      ],
+      "esperado": "Campos requeridos y estados correctos."
+    },
+    {
+      "id": "QA-COO-14",
+      "taiga_id": 450,
+      "taiga_ref": "#118",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-03/04/05",
+      "titulo": "Reasignación en medio de revisión (cambio de tutor tras documento asignado)",
+      "pasos": [
+        "Asignar un documento pendiente al tutor T-001.",
+        "Reasignar el proyecto al tutor T-002 antes de finalizar la revisión.",
+        "Verificar visibilidad en las bandejas de T-001 y T-002."
+      ],
+      "esperado": "Asignaciones y visibilidad coherentes."
+    },
+    {
+      "id": "QA-COO-15",
+      "taiga_id": 451,
+      "taiga_ref": "#119",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-01/02",
+      "titulo": "Seguridad por URL directa (pegar URL de documento ajeno)",
+      "pasos": [
+        "Obtener la URL directa de un documento asignado a otro tutor/proyecto.",
+        "Intentar abrir esa URL desde una sesión sin autorización sobre ese documento."
+      ],
+      "esperado": "Respuesta denegada sin filtración de datos."
+    },
+    {
+      "id": "QA-COO-16",
+      "taiga_id": 452,
+      "taiga_ref": "#120",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#93",
+      "pbi_fuente": "COO-HT-01/02",
+      "titulo": "Revisión grupal y documentación (capturas por rol y checklist de demo)",
+      "pasos": [
+        "Tomar capturas limpias por rol (tutor y coordinador) sobre la versión verificada.",
+        "Completar checklist de demo y registrar observaciones en documentación."
+      ],
+      "esperado": "Evidencias coinciden con V2 y observaciones se registran."
+    },
+    {
+      "id": "QA-ALU-16",
+      "taiga_id": 468,
+      "taiga_ref": "#127",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-05/11",
+      "titulo": "Impresión y PDF en navegadores (Chrome/Firefox, formato F1 y checklist)",
+      "pasos": [
+        "Abrir formato F1 y checklist en Chrome y Firefox.",
+        "Generar vista previa de impresión / exportar a PDF y revisar legibilidad y saltos de página."
+      ],
+      "esperado": "Campos y saltos de página legibles."
+    },
+    {
+      "id": "QA-ALU-17",
+      "taiga_id": 469,
+      "taiga_ref": "#128",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#95",
+      "pbi_fuente": "ALU-HT-01",
+      "titulo": "Documentación de interfaces estudiantiles (capturas landing, formatos, guía, FAQ, checklist)",
+      "pasos": [
+        "Capturar landing, formatos, guía, FAQ y checklist sobre la versión verificada.",
+        "Referenciar e incorporar las capturas en el documento de interfaces."
+      ],
+      "esperado": "Capturas corresponden a V2 y se referencian."
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "responsable": "aparicio",
+  "nombre_completo": "Cesar Aparicio",
+  "usuario_taiga": "AparicioAp",
+  "proyecto_principal": "sigps-app",
+  "fuente": "Taiga proyeccion-social Sprint 2 (IDs 417-431, #302-#316)",
+  "casos": [
+    {
+      "id": "QA-INT-16",
+      "taiga_id": 417,
+      "taiga_ref": "#302",
+      "proyecto": "sigps-app",
+      "us_ref": "#233",
+      "pbi_fuente": "INT-HU-16",
+      "titulo": "Ampliación de plazo (fecha nueva posterior y fecha inválida)",
+      "pasos": [
+        "Seleccionar un proyecto sintético elegible para ampliación de plazo.",
+        "Intentar registrar una fecha inválida o no posterior y verificar rechazo.",
+        "Registrar una fecha nueva posterior válida y consultar vencimiento e historial."
+      ],
+      "esperado": "Vencimiento e historial correctos; validación clara."
+    },
+    {
+      "id": "QA-INT-17",
+      "taiga_id": 418,
+      "taiga_ref": "#303",
+      "proyecto": "sigps-app",
+      "us_ref": "#234",
+      "pbi_fuente": "INT-HU-17",
+      "titulo": "Registro de prórroga (resolución autorizada y fecha nueva)",
+      "pasos": [
+        "Intentar registrar prórroga sin respaldo de resolución o con rol sin permiso.",
+        "Registrar prórroga con resolución autorizada y fecha nueva.",
+        "Verificar fecha actualizada y registro de auditoría."
+      ],
+      "esperado": "Cambio de fecha sólo con respaldo y permiso."
+    },
+    {
+      "id": "QA-INT-18",
+      "taiga_id": 419,
+      "taiga_ref": "#304",
+      "proyecto": "sigps-app",
+      "us_ref": "#235",
+      "pbi_fuente": "INT-HU-18",
+      "titulo": "Expediente documental (carga/descarga de archivo en proyecto P-001)",
+      "pasos": [
+        "Cargar un documento sintético al expediente del proyecto P-001.",
+        "Consultar el listado documental del expediente de P-001.",
+        "Descargar el archivo y verificar integridad y correspondencia."
+      ],
+      "esperado": "Listado y archivos corresponden al mismo proyecto."
+    },
+    {
+      "id": "QA-INT-19",
+      "taiga_id": 420,
+      "taiga_ref": "#305",
+      "proyecto": "sigps-app",
+      "us_ref": "#235",
+      "pbi_fuente": "INT-HU-19",
+      "titulo": "Memoria incorporada al expediente (archivo válido / archivo inexistente)",
+      "pasos": [
+        "Intentar incorporar o consultar un archivo inexistente en el expediente.",
+        "Incorporar una memoria PDF sintética válida al expediente del proyecto.",
+        "Verificar recuperación única sin duplicados ni enlaces rotos."
+      ],
+      "esperado": "Asociación recuperable, sin duplicados ni enlaces rotos."
+    },
+    {
+      "id": "QA-INT-20",
+      "taiga_id": 421,
+      "taiga_ref": "#306",
+      "proyecto": "sigps-app",
+      "us_ref": "#239",
+      "pbi_fuente": "INT-HU-20",
+      "titulo": "Administración de áreas (activar y desactivar área)",
+      "pasos": [
+        "Verificar que un rol no autorizado no puede administrar áreas de conocimiento.",
+        "Como rol autorizado, crear/activar un área y luego desactivarla.",
+        "Abrir formularios de proyecto y comprobar que reflejan solo áreas vigentes."
+      ],
+      "esperado": "Sólo rol autorizado administra; formularios reflejan áreas vigentes."
+    },
+    {
+      "id": "QA-INT-21",
+      "taiga_id": 422,
+      "taiga_ref": "#307",
+      "proyecto": "sigps-app",
+      "us_ref": "#239",
+      "pbi_fuente": "INT-HU-21",
+      "titulo": "Versionado de áreas (renombrar área, con/sin aplicar al histórico)",
+      "pasos": [
+        "Crear un proyecto histórico asociado a un área existente.",
+        "Renombrar el área sin aplicar al histórico y verificar el registro previo.",
+        "Probar la opción de aplicar al histórico y comprobar consistencia."
+      ],
+      "esperado": "Mantiene integridad de proyectos históricos según opción."
+    },
+    {
+      "id": "QA-INT-22",
+      "taiga_id": 423,
+      "taiga_ref": "#308",
+      "proyecto": "sigps-app",
+      "us_ref": "#237",
+      "pbi_fuente": "INT-HU-22",
+      "titulo": "Certificación de horas (estudiante elegible y no elegible)",
+      "pasos": [
+        "Intentar emitir certificación para un estudiante sintético que no cumple requisitos.",
+        "Emitir certificación para un estudiante elegible.",
+        "Verificar código generado y archivo descargable válido."
+      ],
+      "esperado": "Emite sólo si cumple requisitos, código y archivo válidos."
+    },
+    {
+      "id": "QA-INT-23",
+      "taiga_id": 424,
+      "taiga_ref": "#309",
+      "proyecto": "sigps-app",
+      "us_ref": "#237",
+      "pbi_fuente": "INT-HU-23",
+      "titulo": "Entrega de certificación (fecha y responsable válidos)",
+      "pasos": [
+        "Registrar la entrega de una certificación emitida con fecha y responsable válidos.",
+        "Intentar repetir indebidamente el registro de entrega.",
+        "Consultar historial y estado de entrega."
+      ],
+      "esperado": "Registra entrega e historial sin repetir estado indebidamente."
+    },
+    {
+      "id": "QA-INT-24",
+      "taiga_id": 425,
+      "taiga_ref": "#310",
+      "proyecto": "sigps-app",
+      "us_ref": "#237",
+      "pbi_fuente": "INT-HU-24",
+      "titulo": "Estadísticas por filtros (mes, año, día, rango y área)",
+      "pasos": [
+        "Crear datos sintéticos en distintas fechas y áreas.",
+        "Consultar estadísticas filtrando por mes, año, día, rango y área.",
+        "Probar un filtro sin coincidencias."
+      ],
+      "esperado": "Conteos correctos y cero resultados manejado."
+    },
+    {
+      "id": "QA-INT-25",
+      "taiga_id": 426,
+      "taiga_ref": "#311",
+      "proyecto": "sigps-app",
+      "us_ref": "#239",
+      "pbi_fuente": "INT-HU-25",
+      "titulo": "Plantillas institucionales (carga, versión y desactivación)",
+      "pasos": [
+        "Verificar permisos para cargar y versionar plantillas institucionales.",
+        "Cargar una nueva versión y desactivar la anterior.",
+        "Comprobar que solo la versión vigente está disponible."
+      ],
+      "esperado": "Sólo versión vigente disponible; cambios y permisos correctos."
+    },
+    {
+      "id": "QA-INT-26",
+      "taiga_id": 427,
+      "taiga_ref": "#312",
+      "proyecto": "sigps-app",
+      "us_ref": "#232",
+      "pbi_fuente": "INT-HU-12",
+      "titulo": "Archivo inválido de memoria (tipo incompatible o tamaño fuera de límite)",
+      "pasos": [
+        "Intentar subir un archivo incompatible (no PDF) como memoria final.",
+        "Intentar subir un archivo que supere el tamaño máximo permitido.",
+        "Consultar estado del proyecto y mensaje de error."
+      ],
+      "esperado": "Rechaza sin modificar el estado; mensaje entendible."
+    },
+    {
+      "id": "QA-INT-27",
+      "taiga_id": 428,
+      "taiga_ref": "#313",
+      "proyecto": "sigps-app",
+      "us_ref": "#232",
+      "pbi_fuente": "INT-HU-12",
+      "titulo": "Fallo de entrega y reintento de memoria final",
+      "pasos": [
+        "Simular respuesta inválida o fallo de servicio durante la entrega de memoria.",
+        "Verificar que el sistema no marque entrega exitosa ni corrompa el estado.",
+        "Reintentar la entrega con datos válidos."
+      ],
+      "esperado": "No muestra entrega exitosa si falló; permite reintento seguro."
+    },
+    {
+      "id": "QA-INT-28",
+      "taiga_id": 429,
+      "taiga_ref": "#314",
+      "proyecto": "sigps-app",
+      "us_ref": "#232",
+      "pbi_fuente": "INT-HU-12/19",
+      "titulo": "Relación memoria-expediente (memoria de P-001 consultada desde P-002)",
+      "pasos": [
+        "Cargar memoria válida en el proyecto sintético P-001.",
+        "Intentar acceder o consultar la memoria de P-001 desde el contexto/ruta de P-002.",
+        "Verificar control de permisos y aislamiento entre expedientes."
+      ],
+      "esperado": "No expone documento cruzado; respeta permisos."
+    },
+    {
+      "id": "QA-INT-29",
+      "taiga_id": 430,
+      "taiga_ref": "#315",
+      "proyecto": "sigps-app",
+      "us_ref": "#231",
+      "pbi_fuente": "INT-HU-03/26",
+      "titulo": "Pantallas simplificadas (recorrido de estudiantes y proceso habitual)",
+      "pasos": [
+        "Recorrer las vistas simplificadas de estudiantes y flujo principal de proyecto.",
+        "Ejecutar acciones habituales (consultar, editar, validar campos obligatorios).",
+        "Confirmar que no faltan acciones ni validaciones previas."
+      ],
+      "esperado": "Tareas completables sin perder acciones, validaciones o contexto."
+    },
+    {
+      "id": "QA-INT-30",
+      "taiga_id": 431,
+      "taiga_ref": "#316",
+      "proyecto": "sigps-app",
+      "us_ref": "#233",
+      "pbi_fuente": "INT-HU-16/17",
+      "titulo": "Permisos y fechas excepcionales en ampliación/prórroga",
+      "pasos": [
+        "Intentar registrar ampliación o prórroga con un usuario no autorizado.",
+        "Intentar registrar una fecha anterior a la permitida.",
+        "Confirmar rechazo y mensaje de error claro."
+      ],
+      "esperado": "No permite operaciones prohibidas; informa error."
+    }
+  ]
+}

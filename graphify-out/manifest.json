@@ -1,0 +1,87 @@
+{
+  "config.json": {
+    "mtime": 1795984427.3266785,
+    "ast_hash": "2949c9d35170cadb07bbdd778094f7e0",
+    "semantic_hash": "2949c9d35170cadb07bbdd778094f7e0"
+  },
+  "estado/turnos.json": {
+    "mtime": 1795984518.949141,
+    "ast_hash": "340254881ef1fdf9c764600b067f3b9b",
+    "semantic_hash": "340254881ef1fdf9c764600b067f3b9b"
+  },
+  "tareas/aparicio.json": {
+    "mtime": 1795984492.6884072,
+    "ast_hash": "6f09b963caf0011e8cf251be368f7b77",
+    "semantic_hash": "6f09b963caf0011e8cf251be368f7b77"
+  },
+  "tareas/cesar.json": {
+    "mtime": 1795984494.4586363,
+    "ast_hash": "52f519798bc68681b844f9be46a5c15e",
+    "semantic_hash": "52f519798bc68681b844f9be46a5c15e"
+  },
+  "tareas/coordinacion_scrum_qa.json": {
+    "mtime": 1795984517.8070304,
+    "ast_hash": "c3b3fa86b1103644c3a4b0584c215378",
+    "semantic_hash": "c3b3fa86b1103644c3a4b0584c215378"
+  },
+  "tareas/gerson.json": {
+    "mtime": 1795984495.2434788,
+    "ast_hash": "d9e3b83e27101964f2c842122337babe",
+    "semantic_hash": "d9e3b83e27101964f2c842122337babe"
+  },
+  "tareas/juan.json": {
+    "mtime": 1795984493.650412,
+    "ast_hash": "0a3a22c9b1dd815a1c1de46f20e6999e",
+    "semantic_hash": "0a3a22c9b1dd815a1c1de46f20e6999e"
+  },
+  "tareas/pedro.json": {
+    "mtime": 1795984496.016543,
+    "ast_hash": "d7e979022461f263cc5e4d7575ed1893",
+    "semantic_hash": "d7e979022461f263cc5e4d7575ed1893"
+  },
+  "tareas/walter.json": {
+    "mtime": 1795984491.9691308,
+    "ast_hash": "34912ecb6ba7088755931e3dc838f561",
+    "semantic_hash": "34912ecb6ba7088755931e3dc838f561"
+  },
+  "tests/test_turno.py": {
+    "mtime": 1795984573.0581906,
+    "ast_hash": "7570db823ac99dd7e5a708e8d43949de",
+    "semantic_hash": "7570db823ac99dd7e5a708e8d43949de"
+  },
+  "turno.ps1": {
+    "mtime": 1795924194.408975,
+    "ast_hash": "514529726360aa8a66dae7db2e78afea",
+    "semantic_hash": "514529726360aa8a66dae7db2e78afea"
+  },
+  "turno.py": {
+    "mtime": 1795984551.1284397,
+    "ast_hash": "a17b225f7164f51cdf06ecd24046d274",
+    "semantic_hash": "a17b225f7164f51cdf06ecd24046d274"
+  },
+  "AGENTS.md": {
+    "mtime": 1795984425.156191,
+    "ast_hash": "ed2db0f1d470f0a154fa76593bf4f309",
+    "semantic_hash": "ed2db0f1d470f0a154fa76593bf4f309"
+  },
+  "CLAUDE.md": {
+    "mtime": 1795984425.8403478,
+    "ast_hash": "bbba23a83aad51b204a00e214606a060",
+    "semantic_hash": "bbba23a83aad51b204a00e214606a060"
+  },
+  "CONTEXTO_PROYECTO.md": {
+    "mtime": 1795984426.5094004,
+    "ast_hash": "5003582b2b3ed51d5d1ae11601f0c4dd",
+    "semantic_hash": "5003582b2b3ed51d5d1ae11601f0c4dd"
+  },
+  "README.md": {
+    "mtime": 1795984560.6438625,
+    "ast_hash": "f469d1a3dfebf42da09946b32e253839",
+    "semantic_hash": "f469d1a3dfebf42da09946b32e253839"
+  },
+  "reportes/resumen_equipo.md": {
+    "mtime": 1795984603.4312074,
+    "ast_hash": "a15baf3a78d7a5074bb882f46a65fd15",
+    "semantic_hash": "a15baf3a78d7a5074bb882f46a65fd15"
+  }
+}

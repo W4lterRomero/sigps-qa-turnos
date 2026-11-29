@@ -3,3 +3,13 @@ __pycache__/
 prompts/
 *.log
 .DS_Store
+.env
+.env.local
+.env.*.local
+credentials.json
+token.json
+*.key
+*.pem
+graphify-out/.graphify_*
+graphify-out/cache/
+graphify-out/.needs_update

@@ -1,87 +1,189 @@
 {
   "responsable": "juan",
-  "proyecto": "sigps-admin-portal",
-  "fuente": "Taiga Sprint 2 (IDs 437-446) — completar descripción exacta desde Taiga antes de ejecutar",
+  "nombre_completo": "Juan Sandoval",
+  "usuario_taiga": "juansp",
+  "proyecto_principal": "sigps-admin-portal",
+  "fuente": "Taiga portal-de-coordinadores Sprint 2 (IDs 437-448, #105-#116)",
   "casos": [
     {
       "id": "QA-COO-01",
       "taiga_id": 437,
-      "taiga_ref": null,
-      "titulo": "Caso QA-COO-01 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 437."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#105",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-01",
+      "titulo": "Login por tutor/coordinador (credenciales y sesión caducada)",
+      "pasos": [
+        "Probar inicio de sesión con cuenta sintética de tutor y de coordinador.",
+        "Probar credenciales inválidas y acceso con sesión caducada.",
+        "Verificar redirección y permisos de inicio por rol."
+      ],
+      "esperado": "Acceso y rutas según rol."
     },
     {
       "id": "QA-COO-02",
       "taiga_id": 438,
-      "taiga_ref": null,
-      "titulo": "Caso QA-COO-02 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 438."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#106",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-02",
+      "titulo": "Menús y rutas según rol (intentar URI protegida ajena)",
+      "pasos": [
+        "Iniciar sesión como tutor y verificar los menús visibles.",
+        "Intentar acceder directamente a una URI protegida exclusiva de coordinador (y viceversa).",
+        "Confirmar bloqueo tanto en interfaz como en backend."
+      ],
+      "esperado": "Frontend y backend impiden acceso."
     },
     {
       "id": "QA-COO-03",
       "taiga_id": 439,
-      "taiga_ref": null,
-      "titulo": "Caso QA-COO-03 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 439."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#107",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-03",
+      "titulo": "Asignación de tutor (estudiante P-001, tutor T-001)",
+      "pasos": [
+        "Iniciar sesión como coordinador.",
+        "Asignar el tutor sintético T-001 al proyecto/estudiante P-001.",
+        "Consultar la asignación persistida y el responsable registrado."
+      ],
+      "esperado": "Asignación y responsable registrados."
     },
     {
       "id": "QA-COO-04",
       "taiga_id": 440,
-      "taiga_ref": null,
-      "titulo": "Caso QA-COO-04 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 440."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#108",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-04",
+      "titulo": "Reasignación de tutor (reemplazo T-001 → T-002)",
+      "pasos": [
+        "Partir de un proyecto asignado al tutor T-001.",
+        "Reasignar el proyecto al tutor sintético T-002.",
+        "Verificar nuevo responsable y conservación de historial previo de T-001."
+      ],
+      "esperado": "Tutor previo conserva historial y queda asignado T-002."
     },
     {
       "id": "QA-COO-05",
       "taiga_id": 441,
-      "taiga_ref": null,
-      "titulo": "Caso QA-COO-05 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 441."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#109",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-05",
+      "titulo": "Consulta de asignados (T-001/T-002 con proyectos)",
+      "pasos": [
+        "Crear proyectos asignados respectivamente a T-001 y T-002.",
+        "Iniciar sesión como T-001 y consultar su listado de asignados.",
+        "Repetir como T-002."
+      ],
+      "esperado": "Cada tutor ve sólo sus asignaciones."
     },
     {
       "id": "QA-COO-06",
       "taiga_id": 442,
-      "taiga_ref": null,
-      "titulo": "Caso QA-COO-06 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 442."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#110",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-06",
+      "titulo": "Bandeja documental del tutor (documento pendiente D-001)",
+      "pasos": [
+        "Disponer de un documento sintético D-001 pendiente de revisión para el tutor.",
+        "Abrir la bandeja documental del tutor.",
+        "Consultar detalle, estado y archivo de D-001."
+      ],
+      "esperado": "Puede consultar documento y estado."
     },
     {
       "id": "QA-COO-07",
       "taiga_id": 443,
-      "taiga_ref": null,
-      "titulo": "Caso QA-COO-07 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 443."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#111",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-07",
+      "titulo": "Aprobar/rechazar como tutor (observación en rechazo)",
+      "pasos": [
+        "Como tutor, rechazar un documento incluyendo una observación sintética.",
+        "Verificar cambio de estado, mensaje y registro en auditoría.",
+        "Aprobar un documento válido como tutor y comprobar estado."
+      ],
+      "esperado": "Actualiza estado, auditoría y mensajes."
     },
     {
       "id": "QA-COO-08",
       "taiga_id": 444,
-      "taiga_ref": null,
-      "titulo": "Caso QA-COO-08 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 444."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#112",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-08",
+      "titulo": "Revisión posterior del coordinador (doc con/sin aprobación de tutor)",
+      "pasos": [
+        "Consultar como coordinador un documento sin aprobación previa de tutor.",
+        "Confirmar que la revisión del coordinador no está habilitada.",
+        "Aprobar primero como tutor y verificar que se habilita la revisión del coordinador."
+      ],
+      "esperado": "Sólo habilita revisión si cumple prerequisito."
     },
     {
       "id": "QA-COO-09",
       "taiga_id": 445,
-      "taiga_ref": null,
-      "titulo": "Caso QA-COO-09 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 445."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#113",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-09",
+      "titulo": "Aprobar/rechazar como coordinador (rechazo con observación y anti-bypass)",
+      "pasos": [
+        "Intentar ejecutar la acción de aprobación/rechazo de coordinador con un rol no autorizado.",
+        "Como coordinador, rechazar con observación y aprobar otro documento válido.",
+        "Verificar persistencia de la decisión."
+      ],
+      "esperado": "Guarda decisión y evita bypass de rol."
     },
     {
       "id": "QA-COO-10",
       "taiga_id": 446,
-      "taiga_ref": null,
-      "titulo": "Caso QA-COO-10 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 446."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#114",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-10",
+      "titulo": "Enviar a Proyección Social (aprobación tutor + coordinador)",
+      "pasos": [
+        "Intentar enviar a Proyección Social un documento sin las dos aprobaciones.",
+        "Completar aprobación de tutor y coordinador.",
+        "Enviar a Proyección Social y verificar evento histórico."
+      ],
+      "esperado": "No envía si falta aprobación; evento histórico correcto."
+    },
+    {
+      "id": "QA-COO-11",
+      "taiga_id": 447,
+      "taiga_ref": "#115",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-11",
+      "titulo": "Consultar historial documental (dos aprobaciones y un rechazo)",
+      "pasos": [
+        "Generar un flujo con un rechazo y dos aprobaciones sobre el documento de prueba.",
+        "Abrir la vista de historial documental.",
+        "Comprobar orden cronológico, usuarios y fechas."
+      ],
+      "esperado": "Trazabilidad correcta de usuario y fechas."
+    },
+    {
+      "id": "QA-COO-12",
+      "taiga_id": 448,
+      "taiga_ref": "#116",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-06/07/08/09/10",
+      "titulo": "Flujo completo aprobación multinivel (D-001, T-001, C-001)",
+      "pasos": [
+        "Iniciar flujo con documento D-001, tutor T-001 y coordinador C-001.",
+        "Ejecutar revisión/aprobación de T-001, luego C-001 y envío a UPS.",
+        "Verificar integridad de estados sin saltos."
+      ],
+      "esperado": "Secuencia tutor → coordinador → UPS sin saltos ni pérdida de estado."
     }
   ]
 }

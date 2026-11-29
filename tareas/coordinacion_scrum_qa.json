@@ -1,0 +1,33 @@
+{
+  "sprint": "Sprint 2 (2026-11-11 a 2026-11-25, entrega 2026-11-29)",
+  "us_contenedora": "#356 (id: 74) — S2 | Gestión Scrum y coordinación QA",
+  "tareas": [
+    {"id": "SCRUM-00", "taiga_id": 330, "taiga_ref": "#230", "responsable": "walter", "fecha_objetivo": "2026-11-11", "titulo": "Validar alcance y fechas del Sprint 2"},
+    {"id": "SCRUM-01", "taiga_id": 490, "taiga_ref": "#336", "responsable": "walter", "fecha_objetivo": "2026-11-11", "titulo": "Sprint Planning y Sprint Goal"},
+    {"id": "SCRUM-02", "taiga_id": 491, "taiga_ref": "#337", "responsable": "walter", "fecha_objetivo": "2026-11-11", "titulo": "Organización y seguimiento del Sprint Backlog"},
+    {"id": "SCRUM-03", "taiga_id": 492, "taiga_ref": "#338", "responsable": "walter", "fecha_objetivo": "2026-11-11..2026-11-25", "titulo": "Coordinación de Scrum Diarios"},
+    {"id": "SCRUM-04", "taiga_id": 493, "taiga_ref": "#339", "responsable": "walter", "fecha_objetivo": "2026-11-18 y 2026-11-24", "titulo": "Seguimiento del Burndown Chart"},
+    {"id": "SCRUM-05", "taiga_id": 494, "taiga_ref": "#340", "responsable": "walter", "fecha_objetivo": "2026-11-20", "titulo": "Coordinación de incidencias y bloqueos del sprint"},
+    {"id": "SCRUM-06", "taiga_id": 495, "taiga_ref": "#341", "responsable": "walter", "fecha_objetivo": "2026-11-24", "titulo": "Sprint Retrospective y matriz FODA"},
+    {"id": "SCRUM-07", "taiga_id": 496, "taiga_ref": "#342", "responsable": "walter", "fecha_objetivo": "2026-11-25", "titulo": "Coordinación del cierre del Sprint 2"},
+    {"id": "SCRUM-08", "taiga_id": 497, "taiga_ref": "#343", "responsable": "walter", "fecha_objetivo": "2026-11-25", "titulo": "Preparación y coordinación del Sprint Review (defensa en clase)"},
+    {"id": "SCRUM-09", "taiga_id": 498, "taiga_ref": "#344", "responsable": "walter", "fecha_objetivo": "2026-11-29", "titulo": "Recordatorio de entrega académica"},
+    {"id": "QA-COORD-01", "taiga_id": 499, "taiga_ref": "#345", "responsable": "juan", "fecha_objetivo": "2026-11-12", "titulo": "Apoyo al diseño y planificación de casos QA"},
+    {"id": "QA-COORD-02", "taiga_id": 500, "taiga_ref": "#346", "responsable": "juan", "fecha_objetivo": "2026-11-20", "titulo": "Ejecución de pruebas V1 asignadas"},
+    {"id": "QA-COORD-03", "taiga_id": 501, "taiga_ref": "#347", "responsable": "juan", "fecha_objetivo": "2026-11-20", "titulo": "Pruebas de integración y revisión cruzada"},
+    {"id": "QA-COORD-04", "taiga_id": 502, "taiga_ref": "#348", "responsable": "juan", "fecha_objetivo": "2026-11-23", "titulo": "Verificación de correcciones y pruebas V2"},
+    {"id": "QA-COORD-05", "taiga_id": 503, "taiga_ref": "#349", "responsable": "juan", "fecha_objetivo": "2026-11-24", "titulo": "Apoyo a Pedro en revisión de resultados y evidencias"},
+    {"id": "QA-COORD-06", "taiga_id": 504, "taiga_ref": "#350", "responsable": "juan", "fecha_objetivo": "2026-11-25", "titulo": "Verificación final QA"},
+    {"id": "QA-PLAN-01", "taiga_id": 505, "taiga_ref": "#351", "responsable": "pedro", "fecha_objetivo": "2026-11-25", "titulo": "Consolidar el Plan de Pruebas V1/V2"},
+    {"id": "QA-PLAN-02", "taiga_id": 506, "taiga_ref": "#352", "responsable": "pedro", "fecha_objetivo": "2026-11-12", "titulo": "Supervisar matriz de cobertura y trazabilidad PBI-caso"},
+    {"id": "QA-PLAN-03", "taiga_id": 507, "taiga_ref": "#353", "responsable": "pedro", "fecha_objetivo": "2026-11-24", "titulo": "Consolidar resultados y evidencias de V1/V2"},
+    {"id": "QA-PLAN-04", "taiga_id": 508, "taiga_ref": "#354", "responsable": "pedro", "fecha_objetivo": "2026-11-24", "titulo": "Revisar incidencias, correcciones y estado de regresión"},
+    {"id": "QA-PLAN-05", "taiga_id": 509, "taiga_ref": "#355", "responsable": "pedro", "fecha_objetivo": "2026-11-25", "titulo": "Supervisión de verificación final QA"},
+    {"id": "TECH-APARICIO-01", "taiga_id": 510, "taiga_ref": "#357", "responsable": "aparicio", "fecha_objetivo": "2026-11-20", "titulo": "Revisión cruzada de integridad de datos y respuestas API de V1"},
+    {"id": "TECH-APARICIO-02", "taiga_id": 511, "taiga_ref": "#358", "responsable": "aparicio", "fecha_objetivo": "2026-11-23", "titulo": "Confirmar correcciones técnicas de integración en V2"},
+    {"id": "TECH-CESAR-01", "taiga_id": 512, "taiga_ref": "#359", "responsable": "cesar", "fecha_objetivo": "2026-11-20", "titulo": "Revisión de consistencia UX/UI de historias del Sprint 2"},
+    {"id": "TECH-CESAR-02", "taiga_id": 513, "taiga_ref": "#360", "responsable": "cesar", "fecha_objetivo": "2026-11-23", "titulo": "Verificación responsive y teclado para evidencias de V2"},
+    {"id": "DOC-GERSON-01", "taiga_id": 514, "taiga_ref": "#361", "responsable": "gerson", "fecha_objetivo": "2026-11-18", "titulo": "Registrar entorno, versión y configuración de pruebas"},
+    {"id": "DOC-GERSON-02", "taiga_id": 515, "taiga_ref": "#362", "responsable": "gerson", "fecha_objetivo": "2026-11-24", "titulo": "Consolidar capturas y matriz de evidencias del cierre"}
+  ]
+}

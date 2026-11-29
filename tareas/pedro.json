@@ -1,47 +1,290 @@
 {
   "responsable": "pedro",
-  "proyecto": "sigps-student-portal",
-  "fuente": "Taiga Sprint 2 (IDs 478-482) — completar descripción exacta desde Taiga antes de ejecutar",
+  "nombre_completo": "Pedro",
+  "usuario_taiga": "Pedro",
+  "proyecto_principal": "multi-repo",
+  "fuente": "Taiga Sprint 2: proyeccion-social (#322-#335), portal-de-coordinadores (#121-#122), portal-estudiantil (#129-#132)",
   "casos": [
+    {
+      "id": "QA-INTG-01",
+      "taiga_id": 470,
+      "taiga_ref": "#322",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-05/06/09",
+      "titulo": "Registro de proyecto, asociación e inscripción (P-001, estudiante E-001)",
+      "pasos": [
+        "Registrar proyecto sintético P-001, asociar estudiante E-001 y completar etapa de inscripción.",
+        "Verificar consistencia de estados, participantes y trazas de auditoría."
+      ],
+      "esperado": "Estados, participantes y trazas consistentes."
+    },
+    {
+      "id": "QA-INTG-02",
+      "taiga_id": 471,
+      "taiga_ref": "#323",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HU-10/11/12/22",
+      "titulo": "Ciclo progresivo anteproyecto → 50 % → memoria → certificación",
+      "pasos": [
+        "Intentar avanzar una etapa incumpliendo requisitos de la etapa anterior.",
+        "Completar cada etapa en orden con documentos y requisitos sintéticos hasta certificación."
+      ],
+      "esperado": "No avanza si incumple etapa anterior."
+    },
+    {
+      "id": "QA-INTG-03",
+      "taiga_id": 472,
+      "taiga_ref": "#324",
+      "proyecto": "sigps-app",
+      "us_ref": "#232",
+      "pbi_fuente": "INT-HU-12/18/19",
+      "titulo": "Memoria final y expediente (PDF en P-001)",
+      "pasos": [
+        "Entregar y aprobar memoria PDF en proyecto P-001.",
+        "Verificar incorporación al expediente de P-001 y no exposición en otro proyecto."
+      ],
+      "esperado": "Archivo recuperable sólo desde expediente correcto."
+    },
+    {
+      "id": "QA-INTG-04",
+      "taiga_id": 473,
+      "taiga_ref": "#325",
+      "proyecto": "sigps-app",
+      "us_ref": "#233",
+      "pbi_fuente": "INT-HU-16/17/08",
+      "titulo": "Cambio de plazo y lista de próximos a vencer",
+      "pasos": [
+        "Aplicar una prórroga válida que modifique la fecha de vencimiento de un proyecto.",
+        "Consultar la lista e indicadores de próximos a vencer."
+      ],
+      "esperado": "Indicadores vencimiento reflejan nueva fecha."
+    },
+    {
+      "id": "QA-INTG-05",
+      "taiga_id": 474,
+      "taiga_ref": "#121",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-03/06/07/08/09/10",
+      "titulo": "Flujo integrado Tutor → Coordinador → Proyección Social",
+      "pasos": [
+        "Asignar tutor, aprobar documento en nivel tutor y luego en nivel coordinador.",
+        "Enviar a Proyección Social y verificar estado final y auditoría completa."
+      ],
+      "esperado": "Estado final y auditoría corresponden al flujo."
+    },
+    {
+      "id": "QA-INTG-06",
+      "taiga_id": 475,
+      "taiga_ref": "#326",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "INT-HT-02",
+      "titulo": "API: roles, validaciones y manejo de errores",
+      "pasos": [
+        "Probar endpoints API con credenciales inválidas, tokens sin permiso y datos incompletos.",
+        "Verificar respuestas de error controladas."
+      ],
+      "esperado": "Errores correctos, sin datos sensibles ni corrupción."
+    },
+    {
+      "id": "QA-INTG-07",
+      "taiga_id": 476,
+      "taiga_ref": "#129",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "ALU-HU-13",
+      "condicion": "Condicionada a aprobación previa de conexión entre portal público estudiantil y UPS.",
+      "titulo": "Portal público ↔ UPS (condicional: enlace o endpoint aprobado)",
+      "pasos": [
+        "Verificar si el equipo/PO aprobó la conexión pública con UPS.",
+        "Si está aprobada, validar el enlace o endpoint autorizado; si no, documentar bloqueo condicional."
+      ],
+      "esperado": "Integración se valida sólo tras aprobación."
+    },
+    {
+      "id": "QA-INTG-08",
+      "taiga_id": 477,
+      "taiga_ref": "#327",
+      "proyecto": "sigps-app",
+      "us_ref": "#240",
+      "pbi_fuente": "INT-HU-28",
+      "condicion": "Aceptación condicionada a plantilla oficial MINED.",
+      "titulo": "Datos internos → exportación MINED",
+      "pasos": [
+        "Generar exportación MINED con registros sintéticos de prueba.",
+        "Contrastarlos campo por campo contra los registros fuente internos."
+      ],
+      "esperado": "Campos de salida equivalentes a registros fuente."
+    },
     {
       "id": "QA-ACC-01",
       "taiga_id": 478,
-      "taiga_ref": null,
-      "titulo": "Caso QA-ACC-01 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 478."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#328",
+      "proyecto": "sigps-app",
+      "us_ref": "#232",
+      "pbi_fuente": "INT-HU-12/19",
+      "titulo": "Aceptación: Auxiliar completa entrega de memoria con expediente sintético",
+      "pasos": [
+        "Ejecutar como usuario auxiliar el flujo completo de entrega de memoria en expediente sintético.",
+        "Confirmar comprensibilidad y finalización sin asistencia técnica."
+      ],
+      "esperado": "Se completa flujo sin ayuda del desarrollador."
     },
     {
       "id": "QA-ACC-02",
       "taiga_id": 479,
-      "taiga_ref": null,
-      "titulo": "Caso QA-ACC-02 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 479."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#329",
+      "proyecto": "sigps-app",
+      "us_ref": "#233",
+      "pbi_fuente": "INT-HU-16/17",
+      "titulo": "Aceptación: Auxiliar registra prórroga/plazo con respaldo",
+      "pasos": [
+        "Registrar prórroga/ampliación de plazo con fecha autorizada y respaldo.",
+        "Verificar que el usuario identifica el nuevo estado y fecha."
+      ],
+      "esperado": "Usuario identifica estado y confirma resultado."
     },
     {
       "id": "QA-ACC-03",
       "taiga_id": 480,
-      "taiga_ref": null,
-      "titulo": "Caso QA-ACC-03 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 480."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#330",
+      "proyecto": "sigps-app",
+      "us_ref": "#240",
+      "pbi_fuente": "INT-HU-28",
+      "condicion": "Aceptación condicionada a plantilla oficial MINED.",
+      "titulo": "Aceptación: Usuario verifica exportación MINED",
+      "pasos": [
+        "Revisar archivo exportado con plantilla oficial y datos sintéticos de ejemplo.",
+        "Confirmar correspondencia de campos y utilidad operativa."
+      ],
+      "esperado": "Usuario confirma correspondencia y utilidad."
     },
     {
       "id": "QA-ACC-04",
       "taiga_id": 481,
-      "taiga_ref": null,
-      "titulo": "Caso QA-ACC-04 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 481."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#122",
+      "proyecto": "sigps-admin-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "COO-HU-03/10",
+      "titulo": "Aceptación: Tutor y coordinador validan flujo de asignación y aprobación",
+      "pasos": [
+        "Ejecutar escenario de asignación y aprobación con ambos roles.",
+        "Documentar validación de reglas y decisiones por el participante."
+      ],
+      "esperado": "Usuario valida reglas y decisiones documentadas."
     },
     {
       "id": "QA-ACC-05",
       "taiga_id": 482,
-      "taiga_ref": null,
-      "titulo": "Caso QA-ACC-05 (completar pasos desde Taiga)",
-      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 482."],
-      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+      "taiga_ref": "#130",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-03/04/09",
+      "titulo": "Aceptación: Estudiante encuentra formato y checklist sin explicación previa",
+      "pasos": [
+        "Pedir a un participante recorrer el portal sin guía previa para ubicar un formato y usar el checklist.",
+        "Registrar resultado y observaciones."
+      ],
+      "esperado": "Encuentra, descarga y usa recursos correctamente."
+    },
+    {
+      "id": "QA-NF-01",
+      "taiga_id": 483,
+      "taiga_ref": "#331",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "Todos",
+      "titulo": "Seguridad: accesos por rol en rutas internas sin token o con rol distinto",
+      "pasos": [
+        "Probar rutas internas sin sesión/token y con sesiones de roles distintos al permitido.",
+        "Confirmar denegación (401/403/redirect) y ausencia de fuga de datos."
+      ],
+      "esperado": "Respuestas denegadas; sin datos filtrados."
+    },
+    {
+      "id": "QA-NF-02",
+      "taiga_id": 484,
+      "taiga_ref": "#332",
+      "proyecto": "sigps-app",
+      "us_ref": "#240",
+      "pbi_fuente": "Todos (SIGPS)",
+      "titulo": "Rendimiento de consultas y exportación con volumen de prueba",
+      "pasos": [
+        "Cargar volumen sintético de prueba en ambiente QA aislado.",
+        "Medir tiempos de respuesta de consultas principales y exportación."
+      ],
+      "esperado": "Mediciones dentro del umbral que apruebe equipo."
+    },
+    {
+      "id": "QA-NF-03",
+      "taiga_id": 485,
+      "taiga_ref": "#333",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "Todos (SIGPS/COO)",
+      "titulo": "Carga concurrente básica (sesiones simultáneas acordadas)",
+      "pasos": [
+        "Ejecutar peticiones simultáneas de consulta y transición sobre ambiente aislado.",
+        "Verificar integridad de transacciones y ausencia de errores críticos."
+      ],
+      "esperado": "Sin corrupción de transacciones ni errores críticos."
+    },
+    {
+      "id": "QA-NF-04",
+      "taiga_id": 486,
+      "taiga_ref": "#131",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "Todos (ALU)",
+      "titulo": "Compatibilidad de navegadores (Chrome, Firefox y móvil)",
+      "pasos": [
+        "Probar navegación, descargas, impresión y checklist en Chrome, Firefox y vista móvil."
+      ],
+      "esperado": "Funcionalidad principal equivalente."
+    },
+    {
+      "id": "QA-NF-05",
+      "taiga_id": 487,
+      "taiga_ref": "#132",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "Todos",
+      "titulo": "Accesibilidad / teclado / contraste (tabulación, foco, zoom 200 %)",
+      "pasos": [
+        "Navegar mediante Tab verificando indicador visible de foco.",
+        "Aplicar zoom al 200 % y revisar legibilidad y contraste."
+      ],
+      "esperado": "Elementos navegables y texto legible."
+    },
+    {
+      "id": "QA-NF-06",
+      "taiga_id": 488,
+      "taiga_ref": "#334",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "Todos",
+      "titulo": "Resiliencia ante errores (API caída o archivo faltante)",
+      "pasos": [
+        "Simular fallo de servicio/API o ausencia de archivo en descarga.",
+        "Verificar que se muestren mensajes controlados sin stack traces ni secretos."
+      ],
+      "esperado": "Mensajes controlados, sin datos sensibles."
+    },
+    {
+      "id": "QA-NF-07",
+      "taiga_id": 489,
+      "taiga_ref": "#335",
+      "proyecto": "sigps-app",
+      "us_ref": "#241",
+      "pbi_fuente": "Todos",
+      "titulo": "Despliegue y enlaces (URL real del host, assets y rutas)",
+      "pasos": [
+        "Verificar carga de assets, rutas válidas y estado HTTP en el host de pruebas/despliegue."
+      ],
+      "esperado": "Carga estable, HTTPS si aplica, rutas válidas."
     }
   ]
 }

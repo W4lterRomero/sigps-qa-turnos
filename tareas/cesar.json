@@ -1,0 +1,223 @@
+{
+  "responsable": "cesar",
+  "nombre_completo": "cesar alexander Garay Ortez",
+  "usuario_taiga": "cesar",
+  "proyecto_principal": "sigps-student-portal",
+  "fuente": "Taiga portal-estudiantil Sprint 2 (IDs 453-467, #112-#126)",
+  "casos": [
+    {
+      "id": "QA-ALU-01",
+      "taiga_id": 453,
+      "taiga_ref": "#112",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-01",
+      "titulo": "Acceso público sin sesión (landing accesible sin login)",
+      "pasos": [
+        "Abrir el portal estudiantil en navegador limpio sin sesión ni cookies.",
+        "Verificar carga completa de la página principal y recursos estáticos."
+      ],
+      "esperado": "Landing accesible sin login."
+    },
+    {
+      "id": "QA-ALU-02",
+      "taiga_id": 454,
+      "taiga_ref": "#113",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-02",
+      "titulo": "Navegación por anclas (Formato, Información, Guía, Checklist)",
+      "pasos": [
+        "Hacer clic en cada enlace del menú de navegación.",
+        "Comprobar desplazamiento a la sección correspondiente y retorno."
+      ],
+      "esperado": "Cada menú llega a sección correcta y regresa."
+    },
+    {
+      "id": "QA-ALU-03",
+      "taiga_id": 455,
+      "taiga_ref": "#114",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-03",
+      "titulo": "Listado de F1–F8 (catálogo completo y vigencia)",
+      "pasos": [
+        "Abrir la sección de formatos oficiales F1–F8.",
+        "Verificar presencia de cada formato con código, nombre, descripción, versión y fecha."
+      ],
+      "esperado": "Muestra código, nombre, descripción, versión y fecha."
+    },
+    {
+      "id": "QA-ALU-04",
+      "taiga_id": 456,
+      "taiga_ref": "#115",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-04",
+      "titulo": "Descarga de formato (seleccionar cada F1–F8)",
+      "pasos": [
+        "Probar el botón de descarga o apertura de cada formato F1 a F8.",
+        "Confirmar correspondencia entre botón y archivo entregado."
+      ],
+      "esperado": "Archivo correcto asociado al botón."
+    },
+    {
+      "id": "QA-ALU-05",
+      "taiga_id": 457,
+      "taiga_ref": "#116",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-05",
+      "titulo": "Formato autocontenido (abrir HTML sin Internet)",
+      "pasos": [
+        "Abrir el formato HTML autocontenido sin conexión a Internet.",
+        "Editar campos, probar validación local y vista de impresión/PDF."
+      ],
+      "esperado": "Editable, validación local, impresión/PDF funcional."
+    },
+    {
+      "id": "QA-ALU-06",
+      "taiga_id": 458,
+      "taiga_ref": "#117",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-06",
+      "titulo": "Información de requisitos (etapas y plazos públicos)",
+      "pasos": [
+        "Revisar la sección informativa de requisitos, etapas y plazos.",
+        "Verificar coherencia del contenido y fecha de actualización."
+      ],
+      "esperado": "Información presentada coherente y fecha de actualización."
+    },
+    {
+      "id": "QA-ALU-07",
+      "taiga_id": 459,
+      "taiga_ref": "#118",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-07",
+      "titulo": "Guía del proceso (inscripción, ejecución, memoria)",
+      "pasos": [
+        "Recorrer la guía paso a paso de inscripción, ejecución y memoria final.",
+        "Verificar secuencia completa y navegación."
+      ],
+      "esperado": "Pasos completos y navegables."
+    },
+    {
+      "id": "QA-ALU-08",
+      "taiga_id": 460,
+      "taiga_ref": "#119",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-08",
+      "titulo": "FAQ y contacto (vínculos/correos y datos oficiales)",
+      "pasos": [
+        "Revisar preguntas frecuentes y sección de contacto.",
+        "Verificar que los enlaces y correos oficiales no estén rotos."
+      ],
+      "esperado": "Información verificable sin links rotos."
+    },
+    {
+      "id": "QA-ALU-09",
+      "taiga_id": 461,
+      "taiga_ref": "#120",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-09",
+      "titulo": "Checklist (marcar, desmarcar y limpiar)",
+      "pasos": [
+        "Marcar varios elementos del checklist interactivo.",
+        "Desmarcar uno y usar la acción de limpiar.",
+        "Comprobar actualización del estado visual y conteo."
+      ],
+      "esperado": "Estado coherente de selección."
+    },
+    {
+      "id": "QA-ALU-10",
+      "taiga_id": 462,
+      "taiga_ref": "#121",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-10",
+      "titulo": "Conservación de checklist (navegar y abrir nueva sesión)",
+      "pasos": [
+        "Marcar ítems del checklist, navegar entre secciones y recargar.",
+        "Abrir una nueva pestaña/sesión según la política de persistencia definida."
+      ],
+      "esperado": "Persiste dentro de sesión y respeta duración definida."
+    },
+    {
+      "id": "QA-ALU-11",
+      "taiga_id": 463,
+      "taiga_ref": "#122",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-11",
+      "titulo": "Impresión/descarga checklist (imprimir y descargar HTML)",
+      "pasos": [
+        "Ejecutar la impresión y descarga del checklist con ítems marcados.",
+        "Abrir el resultado sin conexión a Internet."
+      ],
+      "esperado": "Resultado legible y funciona sin conexión."
+    },
+    {
+      "id": "QA-ALU-12",
+      "taiga_id": 464,
+      "taiga_ref": "#123",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-03/04",
+      "titulo": "Catálogo consolidado F1–F8 con archivo faltante o desactualizado",
+      "pasos": [
+        "Simular o verificar comportamiento cuando un archivo del catálogo falta o está desactualizado.",
+        "Confirmar mensaje de indisponibilidad sin entregar archivo erróneo."
+      ],
+      "esperado": "Informa indisponibilidad sin descargas incorrectas."
+    },
+    {
+      "id": "QA-ALU-13",
+      "taiga_id": 465,
+      "taiga_ref": "#124",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#93",
+      "pbi_fuente": "ALU-HU-12",
+      "condicion": "Historia #93 marcada en Taiga como bloqueada hasta aclarar el significado exacto de 'números y comunicaciones'.",
+      "titulo": "Números y comunicaciones (contactos/valores oficiales aprobados)",
+      "pasos": [
+        "Verificar si el equipo aclaró el alcance de 'números y comunicaciones' en #93.",
+        "Si está definido, contrastar contactos/valores oficiales y funcionamiento de enlaces.",
+        "Si sigue pendiente de aclaración, registrar como BLOQUEADA con evidencia."
+      ],
+      "esperado": "Información coincide con fuente institucional y enlaces funcionan."
+    },
+    {
+      "id": "QA-ALU-14",
+      "taiga_id": 466,
+      "taiga_ref": "#125",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#94",
+      "pbi_fuente": "ALU-HU-13",
+      "condicion": "Condicionada a aprobación del Product Owner para ruta pública o contrato API autorizado con UPS.",
+      "titulo": "Conexión UPS (ruta pública o contrato API autorizado)",
+      "pasos": [
+        "Confirmar si existe aprobación del Product Owner para conectar el portal estudiantil con UPS.",
+        "Si está aprobada, probar enlace/endpoint autorizado y manejo de fallos; si no, documentar condición."
+      ],
+      "esperado": "Cumple opción aprobada y maneja fallos."
+    },
+    {
+      "id": "QA-ALU-15",
+      "taiga_id": 467,
+      "taiga_ref": "#126",
+      "proyecto": "sigps-student-portal",
+      "us_ref": "#92",
+      "pbi_fuente": "ALU-HU-01/02",
+      "titulo": "Responsive y teclado (móvil 360px y uso sin ratón)",
+      "pasos": [
+        "Probar el portal en ancho móvil de 360px verificando ausencia de desbordes horizontales.",
+        "Navegar menús, formatos y checklist usando únicamente teclado (Tab/Enter/Space)."
+      ],
+      "esperado": "Contenido y focos accesibles sin desbordes."
+    }
+  ]
+}
