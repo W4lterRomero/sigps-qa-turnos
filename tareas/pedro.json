@@ -1,0 +1,47 @@
+{
+  "responsable": "pedro",
+  "proyecto": "sigps-student-portal",
+  "fuente": "Taiga Sprint 2 (IDs 478-482) — completar descripción exacta desde Taiga antes de ejecutar",
+  "casos": [
+    {
+      "id": "QA-ACC-01",
+      "taiga_id": 478,
+      "taiga_ref": null,
+      "titulo": "Caso QA-ACC-01 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 478."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    },
+    {
+      "id": "QA-ACC-02",
+      "taiga_id": 479,
+      "taiga_ref": null,
+      "titulo": "Caso QA-ACC-02 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 479."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    },
+    {
+      "id": "QA-ACC-03",
+      "taiga_id": 480,
+      "taiga_ref": null,
+      "titulo": "Caso QA-ACC-03 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 480."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    },
+    {
+      "id": "QA-ACC-04",
+      "taiga_id": 481,
+      "taiga_ref": null,
+      "titulo": "Caso QA-ACC-04 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 481."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    },
+    {
+      "id": "QA-ACC-05",
+      "taiga_id": 482,
+      "taiga_ref": null,
+      "titulo": "Caso QA-ACC-05 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 482."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    }
+  ]
+}

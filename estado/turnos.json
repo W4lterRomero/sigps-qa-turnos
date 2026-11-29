@@ -1,0 +1,120 @@
+{
+  "sprint": "Sprint 2",
+  "actualizado_en": null,
+  "turnos": [
+    {
+      "id": "T-01",
+      "responsable": "walter",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-01",
+        "QA-INT-02",
+        "QA-INT-03",
+        "QA-INT-04",
+        "QA-INT-05"
+      ],
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "T-02",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-01",
+        "QA-COO-02",
+        "QA-COO-03",
+        "QA-COO-04",
+        "QA-COO-05"
+      ],
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "T-03",
+      "responsable": "pedro",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ACC-01",
+        "QA-ACC-02",
+        "QA-ACC-03",
+        "QA-ACC-04",
+        "QA-ACC-05"
+      ],
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "T-04",
+      "responsable": "walter",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-06",
+        "QA-INT-07",
+        "QA-INT-08",
+        "QA-INT-09",
+        "QA-INT-10"
+      ],
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "T-05",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-06",
+        "QA-COO-07",
+        "QA-COO-08",
+        "QA-COO-09",
+        "QA-COO-10"
+      ],
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "T-06",
+      "responsable": "walter",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-11",
+        "QA-INT-12",
+        "QA-INT-13",
+        "QA-INT-14",
+        "QA-INT-15"
+      ],
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    }
+  ]
+}

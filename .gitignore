@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+prompts/
+*.log
+.DS_Store

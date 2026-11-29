@@ -1,0 +1,199 @@
+{
+  "responsable": "walter",
+  "proyecto": "sigps-app",
+  "fuente": "Taiga Sprint 2 (IDs 402-416, #287-#301) y PASO_A_PASO_QA_SIGPS.md",
+  "casos": [
+    {
+      "id": "QA-INT-01",
+      "taiga_id": 402,
+      "taiga_ref": "#287",
+      "titulo": "Autenticación",
+      "pasos": [
+        "Sin sesión, solicitar el dashboard de UPS.",
+        "Intentar iniciar sesión con contraseña incorrecta para una cuenta sintética.",
+        "Iniciar sesión con credenciales sintéticas válidas de jefatura.",
+        "Abrir el dashboard con la sesión."
+      ],
+      "esperado": "Sin sesión redirige al login; credenciales inválidas se rechazan; cuenta válida llega al dashboard."
+    },
+    {
+      "id": "QA-INT-02",
+      "taiga_id": 403,
+      "taiga_ref": "#288",
+      "titulo": "Usuarios, roles y desactivación",
+      "pasos": [
+        "Iniciar sesión como auxiliar e intentar listar y crear usuarios administrativos.",
+        "Verificar que el auxiliar no tiene permiso.",
+        "Iniciar sesión como jefatura y crear una cuenta sintética con rol auxiliar.",
+        "Abrir el formulario de edición, cambiar el nombre y desactivar la cuenta.",
+        "Cerrar sesión e intentar acceder con la cuenta desactivada."
+      ],
+      "esperado": "Auxiliar recibe acceso denegado; jefatura gestiona la cuenta; usuario desactivado no inicia sesión."
+    },
+    {
+      "id": "QA-INT-03",
+      "taiga_id": 404,
+      "taiga_ref": "#289",
+      "titulo": "Consulta de estudiante",
+      "pasos": [
+        "Iniciar sesión con un rol autorizado y abrir el listado de estudiantes.",
+        "Abrir el detalle de un estudiante sintético.",
+        "Buscar una clave inexistente."
+      ],
+      "esperado": "Listado y detalle muestran los datos correctos; búsqueda vacía informa que no hay coincidencias."
+    },
+    {
+      "id": "QA-INT-04",
+      "taiga_id": 405,
+      "taiga_ref": "#290",
+      "titulo": "Búsqueda y filtros",
+      "pasos": [
+        "Crear dos estudiantes sintéticos con claves, nombres, áreas y fechas distintas.",
+        "Asociarlos a proyectos de áreas distintas.",
+        "Buscar por clave y por nombre; filtrar por fecha y área; probar filtros combinados.",
+        "Probar una combinación que no tenga resultados."
+      ],
+      "esperado": "Cada filtro muestra solo las coincidencias previstas; sin resultados aparece el estado vacío."
+    },
+    {
+      "id": "QA-INT-05",
+      "taiga_id": 406,
+      "taiga_ref": "#291",
+      "titulo": "Registro de proyecto",
+      "pasos": [
+        "Abrir el formulario de proyecto con el rol permitido.",
+        "Enviar datos incompletos y comprobar errores de campos obligatorios.",
+        "Verificar que no se creó el proyecto incompleto.",
+        "Enviar datos sintéticos válidos y consultar el registro guardado.",
+        "Repetir el alta con el mismo número de proyecto."
+      ],
+      "esperado": "Valida campos requeridos, guarda el proyecto válido una vez y rechaza el número duplicado."
+    },
+    {
+      "id": "QA-INT-06",
+      "taiga_id": 407,
+      "taiga_ref": "#292",
+      "titulo": "Asociación de estudiante sin duplicado",
+      "pasos": [
+        "Crear un proyecto sintético asociado al estudiante de prueba.",
+        "Actualizarlo enviando dos veces el mismo ID de estudiante.",
+        "Consultar las asociaciones persistidas."
+      ],
+      "esperado": "La repetición se rechaza y queda una sola asociación."
+    },
+    {
+      "id": "QA-INT-07",
+      "taiga_id": 408,
+      "taiga_ref": "#293",
+      "titulo": "Edición de proyecto auditada",
+      "pasos": [
+        "Crear o seleccionar un proyecto sintético editable.",
+        "Cambiar el título y enviar un estado de expediente que esa ruta no debería permitir.",
+        "Consultar el proyecto y el historial de acciones del usuario."
+      ],
+      "esperado": "El título cambia, el estado conserva el valor permitido y queda evidencia de auditoría."
+    },
+    {
+      "id": "QA-INT-08",
+      "taiga_id": 409,
+      "taiga_ref": "#294",
+      "titulo": "Vencimiento en límites de fecha",
+      "pasos": [
+        "Fijar el reloj de prueba en la fecha acordada para el caso.",
+        "Crear proyectos sintéticos vencidos, que venzan hoy, próximos y lejanos.",
+        "Consultar la lista y el semáforo/plazo calculado."
+      ],
+      "esperado": "Nivel, fecha de referencia y texto de plazo coinciden con las reglas del requisito."
+    },
+    {
+      "id": "QA-INT-09",
+      "taiga_id": 410,
+      "taiga_ref": "#295",
+      "titulo": "Inscripción con y sin documentación",
+      "pasos": [
+        "Crear dos proyectos en fase de inscripción.",
+        "Intentar admitir el primero sin cargar documento.",
+        "Cargar un PDF sintético al segundo e intentar admitirlo.",
+        "Consultar fase e historial de ambos."
+      ],
+      "esperado": "Sin documento no avanza; con documento válido avanza a anteproyecto y registra la admisión."
+    },
+    {
+      "id": "QA-INT-10",
+      "taiga_id": 411,
+      "taiga_ref": "#296",
+      "titulo": "Anteproyecto aprobado y observado",
+      "pasos": [
+        "Crear dos proyectos sintéticos en anteproyecto.",
+        "Cargar documento al primero y admitir la fase con rol autorizado.",
+        "Registrar una observación sintética en el segundo.",
+        "Consultar fase e historial del segundo."
+      ],
+      "esperado": "El primero avanza; el segundo conserva su fase y muestra la observación en historial."
+    },
+    {
+      "id": "QA-INT-11",
+      "taiga_id": 412,
+      "taiga_ref": "#297",
+      "titulo": "Avance con y sin documentación",
+      "pasos": [
+        "Crear dos proyectos en la fase de avance definida en el requisito.",
+        "Intentar admitir uno sin documento.",
+        "Cargar el PDF sintético requerido al otro y admitirlo.",
+        "Consultar fases e historial."
+      ],
+      "esperado": "Incompleto no avanza; completo avanza a memoria final y registra la transición."
+    },
+    {
+      "id": "QA-INT-12",
+      "taiga_id": 413,
+      "taiga_ref": "#298",
+      "titulo": "Memoria final PDF",
+      "pasos": [
+        "Crear un proyecto en fase de memoria final.",
+        "Recibir un PDF sintético con el rol autorizado.",
+        "Abrir la memoria y descargar/consultar el documento.",
+        "Aprobarla con el rol autorizado y consultar el estado."
+      ],
+      "esperado": "Se guarda la memoria, la respuesta es un PDF con contenido correcto y la aprobación cambia el estado."
+    },
+    {
+      "id": "QA-INT-13",
+      "taiga_id": 414,
+      "taiga_ref": "#299",
+      "titulo": "Historial de proyecto",
+      "pasos": [
+        "Crear un proyecto sintético y cargar el documento necesario para admitir fase.",
+        "Admitir la fase con un usuario sintético.",
+        "Consultar el historial en base de datos y pantalla."
+      ],
+      "esperado": "Evento, usuario, fase, fecha/hora y transición se muestran correctamente."
+    },
+    {
+      "id": "QA-INT-14",
+      "taiga_id": 415,
+      "taiga_ref": "#300",
+      "titulo": "Retiro de estudiante",
+      "pasos": [
+        "Asociar el estudiante sintético a un proyecto.",
+        "Intentar retirarlo sin motivo.",
+        "Repetir con un motivo sintético.",
+        "Consultar la relación y el historial."
+      ],
+      "esperado": "Sin motivo se rechaza y conserva la relación; con motivo la retira y registra estudiante y causa."
+    },
+    {
+      "id": "QA-INT-15",
+      "taiga_id": 416,
+      "taiga_ref": "#301",
+      "titulo": "Cancelación autorizada de proyecto",
+      "pasos": [
+        "Crear un proyecto sintético en trámite.",
+        "Intentar cancelarlo como auxiliar.",
+        "Como jefatura, intentar cancelarlo sin motivo y luego con motivo sintético.",
+        "Consultar estado e historial."
+      ],
+      "esperado": "Auxiliar no puede cancelar; jefatura debe indicar motivo; cancelación válida cambia el estado y deja registro."
+    }
+  ]
+}

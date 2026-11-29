@@ -1,0 +1,26 @@
+{
+  "equipo": [
+    "walter",
+    "juan",
+    "pedro"
+  ],
+  "presencia_ttl_minutos": 15,
+  "exigir_todos_activos": true,
+  "proyectos": {
+    "sigps-app": {
+      "rama_qa": "qa/sprint-2-equipo",
+      "comando_pruebas": "php vendor/bin/phpunit --testdox",
+      "ruta_local_env": "SIGPS_APP_DIR"
+    },
+    "sigps-admin-portal": {
+      "rama_qa": "qa/sprint-2-equipo",
+      "comando_pruebas": "php vendor/bin/phpunit --testdox",
+      "ruta_local_env": "SIGPS_ADMIN_PORTAL_DIR"
+    },
+    "sigps-student-portal": {
+      "rama_qa": "qa/sprint-2-equipo",
+      "comando_pruebas": "npm test",
+      "ruta_local_env": "SIGPS_STUDENT_PORTAL_DIR"
+    }
+  }
+}

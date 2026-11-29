@@ -1,0 +1,87 @@
+{
+  "responsable": "juan",
+  "proyecto": "sigps-admin-portal",
+  "fuente": "Taiga Sprint 2 (IDs 437-446) — completar descripción exacta desde Taiga antes de ejecutar",
+  "casos": [
+    {
+      "id": "QA-COO-01",
+      "taiga_id": 437,
+      "taiga_ref": null,
+      "titulo": "Caso QA-COO-01 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 437."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    },
+    {
+      "id": "QA-COO-02",
+      "taiga_id": 438,
+      "taiga_ref": null,
+      "titulo": "Caso QA-COO-02 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 438."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    },
+    {
+      "id": "QA-COO-03",
+      "taiga_id": 439,
+      "taiga_ref": null,
+      "titulo": "Caso QA-COO-03 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 439."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    },
+    {
+      "id": "QA-COO-04",
+      "taiga_id": 440,
+      "taiga_ref": null,
+      "titulo": "Caso QA-COO-04 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 440."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    },
+    {
+      "id": "QA-COO-05",
+      "taiga_id": 441,
+      "taiga_ref": null,
+      "titulo": "Caso QA-COO-05 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 441."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    },
+    {
+      "id": "QA-COO-06",
+      "taiga_id": 442,
+      "taiga_ref": null,
+      "titulo": "Caso QA-COO-06 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 442."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    },
+    {
+      "id": "QA-COO-07",
+      "taiga_id": 443,
+      "taiga_ref": null,
+      "titulo": "Caso QA-COO-07 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 443."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    },
+    {
+      "id": "QA-COO-08",
+      "taiga_id": 444,
+      "taiga_ref": null,
+      "titulo": "Caso QA-COO-08 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 444."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    },
+    {
+      "id": "QA-COO-09",
+      "taiga_id": 445,
+      "taiga_ref": null,
+      "titulo": "Caso QA-COO-09 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 445."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    },
+    {
+      "id": "QA-COO-10",
+      "taiga_id": 446,
+      "taiga_ref": null,
+      "titulo": "Caso QA-COO-10 (completar pasos desde Taiga)",
+      "pasos": ["Consultar detalles y criterios vigentes en Taiga para ID 446."],
+      "esperado": "Completar criterio esperado verificado en Taiga antes de ejecutar."
+    }
+  ]
+}
