@@ -444,11 +444,12 @@ class TurnoCliTests(unittest.TestCase):
             else:
                 os.environ["QA_TEST_ENV_B"] = old_b
 
-    def test_catalogo_real_88_casos_y_12_turnos(self) -> None:
+    def test_catalogo_real_88_turnos_individuales(self) -> None:
         cfg = turno.load_config(ROOT_DIR)
         turnos_data = turno.load_turnos(ROOT_DIR)
         turnos = turnos_data["turnos"]
-        self.assertEqual(len(turnos), 12)
+        self.assertEqual(len(turnos), 88)
+        self.assertEqual([t["id"] for t in turnos], [f"QA-{i:02d}" for i in range(1, 89)])
 
         por_usuario: dict[str, set[str]] = {}
         for member in cfg["equipo"]:
@@ -461,12 +462,26 @@ class TurnoCliTests(unittest.TestCase):
             self.assertIn(resp, cfg["equipo"])
             self.assertIn(t["proyecto"], cfg["proyectos"])
             self.assertNotIn(t["rama_qa"], turno.PROTECTED_BRANCHES)
-            for cid in t["casos"]:
-                self.assertIn(cid, por_usuario[resp], f"{cid} falta en tareas/{resp}.json")
-                self.assertNotIn(cid, vistos, f"{cid} duplicado en turnos.json")
-                vistos.add(cid)
+            self.assertEqual(len(t["casos"]), 1)
+            cid = t["casos"][0]
+            self.assertIn(cid, por_usuario[resp], f"{cid} falta en tareas/{resp}.json")
+            self.assertNotIn(cid, vistos, f"{cid} duplicado en turnos.json")
+            vistos.add(cid)
 
         self.assertEqual(len(vistos), 88)
+
+    def test_panel_una_vez(self) -> None:
+        import io
+        from contextlib import redirect_stdout
+
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = turno.main(["--root", str(ROOT_DIR), "panel", "--una-vez"])
+        self.assertEqual(rc, 0)
+        out = buf.getvalue()
+        self.assertIn("PANEL DE TURNOS EN VIVO", out)
+        self.assertIn("0/88", out)
+        self.assertIn("QA-01 => walter", out)
 
 
 if __name__ == "__main__":

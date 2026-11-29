@@ -36,20 +36,20 @@
 
 ---
 
-## 4. Orden cronológico real de los 12 turnos (`QA-01` a `QA-12`)
+## 4. Orden cronológico real de los 88 turnos individuales (`QA-01` a `QA-88`, agrupados en 12 bloques/etapas)
 
-1. **`QA-01` (`walter` | `sigps-app` | `1-nucleo-ups`) — 8 casos (`QA-INT-01`..`08`):** Autenticación, roles, consulta/filtros de estudiantes (`INT-HU-03`, ref. 18/11), alta/asociación/edición de proyectos y vencimientos. Prerrequisito funcional de todo el flujo.
-2. **`QA-02` (`walter` | `sigps-app` | `2-ciclo-vida-memoria`) — 7 casos (`QA-INT-09`..`15`):** Inscripción → Anteproyecto → 50 % → Memoria final (`INT-HU-12`, ref. 12/11) → Historial, retiro y cancelación.
-3. **`QA-03` (`aparicio` | `sigps-app` | `3-plazos-expediente-estadisticas`) — 10 casos (`QA-INT-16`..`25`):** Ampliación de plazo (`INT-HU-16`, 16/11), prórrogas (`INT-HU-17`, 16/11), expediente y memoria (`INT-HU-19`, 17/11), áreas, certificaciones, estadísticas (`INT-HU-24`, 20/11) y plantillas.
-4. **`QA-04` (`aparicio` | `sigps-app` | `4-regresion-casos-negativos`) — 5 casos (`QA-INT-26`..`30`):** Archivos inválidos/reintentos de memoria, aislamiento entre expedientes, pantallas simplificadas (`INT-HU-26`, 17/11) y permisos excepcionales.
-5. **`QA-05` (`gerson` | `sigps-app` | `5-sidebar-mined-api`) — 5 casos (`QA-INT-31`..`35`):** Sidebar UPS (`INT-HU-27`, 12/11), exportación MINED (`INT-HU-28`, 20/11) y contratos API (`INT-HT-02`, 20/11).
-6. **`QA-06` (`juan` | `sigps-admin-portal` | `6-portal-coordinadores`) — 12 casos (`QA-COO-01`..`12`):** Login, roles, asignación/reasignación de tutor, bandejas y flujo de aprobación multinivel tutor → coordinador → UPS (`#94`, ref. 23/11).
-7. **`QA-07` (`gerson` | `sigps-admin-portal` | `6-portal-coordinadores-ext`) — 4 casos (`QA-COO-13`..`16`):** Rechazos con observación, reasignación en revisión, seguridad por URL directa y checklist/capturas (`#93`, ref. 18/11).
-8. **`QA-08` (`cesar` | `sigps-student-portal` | `7-portal-estudiantil`) — 15 casos (`QA-ALU-01`..`15`):** Acceso público sin login, navegación por anclas, catálogo F1–F8 (`ALU-HU-03`, 19/11), checklist local, números/comunicaciones (`ALU-HU-12`, 16/11), conexión condicional UPS (`ALU-HU-13`, 20/11) y responsive 360px.
-9. **`QA-09` (`gerson` | `sigps-student-portal` | `7-portal-estudiantil-ext`) — 2 casos (`QA-ALU-16`..`17`):** Impresión/PDF de formatos y checklist, y documentación de interfaces (`ALU-HT-01`, 19/11).
-10. **`QA-10` (`pedro` | `sigps-app` | `8-integracion-aceptacion-nf-ups`) — 14 casos (`QA-INTG-01..04, 06, 08`, `QA-ACC-01..03`, `QA-NF-01..03, 06..07`):** Integración E2E del ciclo completo, aceptación de negocio y seguridad/rendimiento/concurrencia/resiliencia/despliegue en UPS.
-11. **`QA-11` (`pedro` | `sigps-admin-portal` | `9-integracion-aceptacion-coo`) — 2 casos (`QA-INTG-05`, `QA-ACC-04`):** Flujo integrado y aceptación tutor → coordinador → UPS.
-12. **`QA-12` (`pedro` | `sigps-student-portal` | `10-integracion-aceptacion-nf-alu`) — 4 casos (`QA-INTG-07`, `QA-ACC-05`, `QA-NF-04..05`):** Conexión condicional portal público, prueba de aceptación de estudiante, compatibilidad entre navegadores y accesibilidad (zoom 200 %, teclado).
+1. **`QA-01`–`QA-08` (`walter` | `sigps-app` | `1-nucleo-ups`) — `QA-INT-01`..`08`:** Autenticación, roles, consulta/filtros de estudiantes (`INT-HU-03`, ref. 18/11), alta/asociación/edición de proyectos y vencimientos. Prerrequisito funcional de todo el flujo.
+2. **`QA-09`–`QA-15` (`walter` | `sigps-app` | `2-ciclo-vida-memoria`) — `QA-INT-09`..`15`:** Inscripción → Anteproyecto → 50 % → Memoria final (`INT-HU-12`, ref. 12/11) → Historial, retiro y cancelación.
+3. **`QA-16`–`QA-25` (`aparicio` | `sigps-app` | `3-plazos-expediente-estadisticas`) — `QA-INT-16`..`25`:** Ampliación de plazo (`INT-HU-16`, 16/11), prórrogas (`INT-HU-17`, 16/11), expediente y memoria (`INT-HU-19`, 17/11), áreas, certificaciones, estadísticas (`INT-HU-24`, 20/11) y plantillas.
+4. **`QA-26`–`QA-30` (`aparicio` | `sigps-app` | `4-regresion-casos-negativos`) — `QA-INT-26`..`30`:** Archivos inválidos/reintentos de memoria, aislamiento entre expedientes, pantallas simplificadas (`INT-HU-26`, 17/11) y permisos excepcionales.
+5. **`QA-31`–`QA-35` (`gerson` | `sigps-app` | `5-sidebar-mined-api`) — `QA-INT-31`..`35`:** Sidebar UPS (`INT-HU-27`, 12/11), exportación MINED (`INT-HU-28`, 20/11) y contratos API (`INT-HT-02`, 20/11).
+6. **`QA-36`–`QA-47` (`juan` | `sigps-admin-portal` | `6-portal-coordinadores`) — `QA-COO-01`..`12`:** Login, roles, asignación/reasignación de tutor, bandejas y flujo de aprobación multinivel tutor → coordinador → UPS (`#94`, ref. 23/11).
+7. **`QA-48`–`QA-51` (`gerson` | `sigps-admin-portal` | `6-portal-coordinadores-ext`) — `QA-COO-13`..`16`:** Rechazos con observación, reasignación en revisión, seguridad por URL directa y checklist/capturas (`#93`, ref. 18/11).
+8. **`QA-52`–`QA-66` (`cesar` | `sigps-student-portal` | `7-portal-estudiantil`) — `QA-ALU-01`..`15`:** Acceso público sin login, navegación por anclas, catálogo F1–F8 (`ALU-HU-03`, 19/11), checklist local, números/comunicaciones (`ALU-HU-12`, 16/11), conexión condicional UPS (`ALU-HU-13`, 20/11) y responsive 360px.
+9. **`QA-67`–`QA-68` (`gerson` | `sigps-student-portal` | `7-portal-estudiantil-ext`) — `QA-ALU-16`..`17`:** Impresión/PDF de formatos y checklist, y documentación de interfaces (`ALU-HT-01`, 19/11).
+10. **`QA-69`–`QA-82` (`pedro` | `sigps-app` | `8-integracion-aceptacion-nf-ups`) — `QA-INTG-01..04, 06, 08`, `QA-ACC-01..03`, `QA-NF-01..03, 06..07`:** Integración E2E del ciclo completo, aceptación de negocio y seguridad/rendimiento/concurrencia/resiliencia/despliegue en UPS.
+11. **`QA-83`–`QA-84` (`pedro` | `sigps-admin-portal` | `9-integracion-aceptacion-coo`) — `QA-INTG-05`, `QA-ACC-04`:** Flujo integrado y aceptación tutor → coordinador → UPS.
+12. **`QA-85`–`QA-88` (`pedro` | `sigps-student-portal` | `10-integracion-aceptacion-nf-alu`) — `QA-INTG-07`, `QA-ACC-05`, `QA-NF-04..05`:** Conexión condicional portal público, prueba de aceptación de estudiante, compatibilidad entre navegadores y accesibilidad (zoom 200 %, teclado).
 
 ### Condiciones explícitas registradas en Taiga
 - **`INT-HU-28` (`QA-INT-32`, `QA-INT-33`, `QA-INT-34`, `QA-INTG-08`, `QA-ACC-03`):** aceptación condicionada a recibir la plantilla oficial del MINED.

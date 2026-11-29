@@ -604,8 +604,110 @@ def cmd_activar(root: Path, args: argparse.Namespace) -> int:
     return 0
 
 
+def _window_slice(
+    turnos: List[Dict[str, Any]],
+    focus_id: Optional[str],
+    ventana: int,
+) -> Tuple[int, int, List[Dict[str, Any]]]:
+    """Devuelve una ventana acotada alrededor del turno actual o siguiente."""
+    total = len(turnos)
+    if total <= ventana or ventana <= 0:
+        return 0, total, turnos
+    focus_idx = 0
+    if focus_id:
+        for idx, t in enumerate(turnos):
+            if t["id"] == focus_id:
+                focus_idx = idx
+                break
+    start = max(0, focus_idx - 2)
+    end = min(total, start + ventana)
+    if end - start < ventana:
+        start = max(0, end - ventana)
+    return start, end, turnos[start:end]
+
+
+def render_panel(
+    root: Path,
+    cfg: Dict[str, Any],
+    usuario: Optional[str] = None,
+    frame_idx: int = 0,
+    ventana: int = 12,
+) -> str:
+    """Construye la vista de panel en vivo con presencia, progreso y cola cronologica."""
+    turnos_data = load_turnos(root)
+    turnos = turnos_data.get("turnos", [])
+    presencia = read_team_presence(root, cfg)
+    activo_actual = find_active_turn(turnos_data)
+    siguiente = find_next_pending_turn(turnos_data)
+
+    total = len(turnos)
+    completados = sum(1 for t in turnos if t.get("estado") in {"completado", "bloqueado"})
+    pct = int((completados * 100) / total) if total else 0
+    filled = int((completados * 20) / total) if total else 0
+    bar = "#" * filled + "." * (20 - filled)
+
+    spinner = "|/-\\"[frame_idx % 4]
+    online_tags = [
+        f"[{'ON' if p['activo'] else 'OFF'}] {p['usuario']}" for p in presencia
+    ]
+    focus = activo_actual or siguiente
+    start, end, visible = _window_slice(turnos, focus["id"] if focus else None, ventana)
+
+    lines = [
+        "=" * 74,
+        f"  SIGPS QA — PANEL DE TURNOS EN VIVO   [{turnos_data.get('sprint', 'Sprint 2')} | {now_local().strftime('%H:%M:%S')}]",
+        "=" * 74,
+        "  Equipo:   " + "  ".join(online_tags),
+        f"  Progreso: [{bar}] {completados}/{total} ({pct}%)",
+        "",
+    ]
+
+    if activo_actual:
+        elapsed = ""
+        dt_ini = parse_iso(activo_actual.get("iniciado_en"))
+        if dt_ini is not None:
+            secs = int(max(0, (now_local() - dt_ini).total_seconds()))
+            elapsed = f" ({secs // 60:02d}:{secs % 60:02d})"
+        caso_str = ",".join(activo_actual.get("casos", []))
+        lines.append(
+            f"  ACTIVO {spinner}: {activo_actual['id']} => {activo_actual['responsable']} | "
+            f"{caso_str} | {activo_actual['proyecto']}{elapsed}"
+        )
+    elif siguiente:
+        caso_str = ",".join(siguiente.get("casos", []))
+        aviso = "  >>> TU TURNO <<<" if usuario and siguiente["responsable"] == usuario else ""
+        lines.append(
+            f"  SIGUIENTE: {siguiente['id']} => {siguiente['responsable']} | "
+            f"{caso_str} | {siguiente['proyecto']}{aviso}"
+        )
+    else:
+        lines.append("  ESTADO:    Todos los turnos han finalizado.")
+
+    lines.append("")
+    lines.append(f"  COLA CRONOLOGICA (mostrando {start + 1}-{end} de {total}):")
+    for t in visible:
+        st = t.get("estado", "pendiente")
+        if st == "completado":
+            mark = "OK"
+        elif st == "bloqueado":
+            mark = "BL"
+        elif st == "en_progreso":
+            mark = f"{spinner}*"
+        else:
+            mark = ".."
+        caso_str = ",".join(t.get("casos", []))
+        tu = " <- TU" if usuario and t["responsable"] == usuario and st == "pendiente" else ""
+        lines.append(
+            f"    [{mark:<2}] {t['id']} => {t['responsable']:<8} | {caso_str:<10} | "
+            f"{t['proyecto']:<20} | {st}{tu}"
+        )
+    lines.append("=" * 74)
+    return "\n".join(lines)
+
+
 def print_status(root: Path, cfg: Dict[str, Any]) -> None:
     turnos_data = load_turnos(root)
+    turnos = turnos_data.get("turnos", [])
     presencia = read_team_presence(root, cfg)
     activo_actual = find_active_turn(turnos_data)
     siguiente = find_next_pending_turn(turnos_data)
@@ -633,12 +735,57 @@ def print_status(root: Path, cfg: Dict[str, Any]) -> None:
     else:
         print("  Todos los turnos fueron completados o cerrados.")
 
-    print("\n=== COLA DE TURNOS ===")
-    for t in turnos_data.get("turnos", []):
+    focus = activo_actual or siguiente
+    start, end, visible = _window_slice(turnos, focus["id"] if focus else None, 15)
+    print(f"\n=== COLA DE TURNOS ({start + 1}-{end} de {len(turnos)}) ===")
+    for t in visible:
         print(
             f"  {t['id']} | {t.get('version') or 'v1'} | {t['estado']:<11} | {t['responsable']:<8} | "
-            f"{t['proyecto']:<20} | {t['rama_qa']:<18} | {len(t['casos']):>2} casos"
+            f"{t['proyecto']:<20} | {','.join(t['casos'])}"
         )
+
+
+def cmd_panel(root: Path, args: argparse.Namespace) -> int:
+    cfg = load_config(root)
+    if args.usuario:
+        validate_member(cfg, args.usuario)
+
+    frame_idx = 0
+    notified_turn: Optional[str] = None
+    try:
+        while True:
+            if args.sync:
+                sync_repo(root)
+            if args.usuario:
+                update_presence(root, args.usuario, estado="activo")
+            cfg = load_config(root)
+
+            if args.beep and args.usuario:
+                turnos_data = load_turnos(root)
+                activo = find_active_turn(turnos_data)
+                siguiente = find_next_pending_turn(turnos_data)
+                if not activo and siguiente and siguiente["responsable"] == args.usuario:
+                    if notified_turn != siguiente["id"]:
+                        sys.stdout.write("\a")
+                        notified_turn = siguiente["id"]
+
+            output = render_panel(
+                root,
+                cfg,
+                usuario=args.usuario,
+                frame_idx=frame_idx,
+                ventana=args.ventana,
+            )
+            if not args.una_vez:
+                os.system("cls" if os.name == "nt" else "clear")
+            print(output, flush=True)
+            if args.una_vez:
+                return 0
+            frame_idx += 1
+            time.sleep(max(1, int(args.intervalo)))
+    except KeyboardInterrupt:
+        print("\n[PANEL] Cerrado por el usuario.")
+        return 0
 
 
 def cmd_status(root: Path, args: argparse.Namespace) -> int:
@@ -862,6 +1009,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_st = sub.add_parser("status", help="Muestra presencia del equipo y cola de turnos.")
     p_st.add_argument("--sync", action="store_true", help="Sincroniza con origin antes de leer.")
 
+    p_pan = sub.add_parser("panel", help="Muestra panel en vivo con progreso, spinner y cola cronológica.")
+    p_pan.add_argument("--usuario", help="Resalta tus turnos y mantiene tu presencia activa.")
+    p_pan.add_argument("--sync", action="store_true", help="Sincroniza con origin en cada refresco.")
+    p_pan.add_argument("--intervalo", type=int, default=5, help="Segundos entre refrescos del panel.")
+    p_pan.add_argument("--ventana", type=int, default=12, help="Cantidad de turnos visibles alrededor del actual.")
+    p_pan.add_argument("--una-vez", action="store_true", help="Imprime el panel una sola vez y termina.")
+    p_pan.add_argument("--beep", action="store_true", help="Emite sonido de consola cuando sea tu turno.")
+
     p_esp = sub.add_parser("esperar", help="Espera hasta que llegue el turno del integrante.")
     p_esp.add_argument("--usuario", required=True, help="Identificador del integrante.")
     p_esp.add_argument("--intervalo", type=int, default=15, help="Segundos entre comprobaciones.")
@@ -902,6 +1057,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     dispatch = {
         "activar": cmd_activar,
         "status": cmd_status,
+        "panel": cmd_panel,
         "esperar": cmd_esperar,
         "iniciar": cmd_iniciar,
         "cerrar": cmd_cerrar,

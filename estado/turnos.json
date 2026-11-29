@@ -10,15 +10,10 @@
       "proyecto": "sigps-app",
       "rama_qa": "qa/sprint-2-equipo",
       "casos": [
-        "QA-INT-01",
-        "QA-INT-02",
-        "QA-INT-03",
-        "QA-INT-04",
-        "QA-INT-05",
-        "QA-INT-06",
-        "QA-INT-07",
-        "QA-INT-08"
+        "QA-INT-01"
       ],
+      "taiga_ref": "#287",
+      "titulo_caso": "Autenticación (credenciales válidas/erróneas y protección de ruta privada)",
       "estado": "pendiente",
       "iniciado_en": null,
       "finalizado_en": null,
@@ -28,20 +23,16 @@
     },
     {
       "id": "QA-02",
-      "fase": "2-ciclo-vida-memoria",
+      "fase": "1-nucleo-ups",
       "version": "v1",
       "responsable": "walter",
       "proyecto": "sigps-app",
       "rama_qa": "qa/sprint-2-equipo",
       "casos": [
-        "QA-INT-09",
-        "QA-INT-10",
-        "QA-INT-11",
-        "QA-INT-12",
-        "QA-INT-13",
-        "QA-INT-14",
-        "QA-INT-15"
+        "QA-INT-02"
       ],
+      "taiga_ref": "#288",
+      "titulo_caso": "CRUD y roles de usuario, edición y desactivación",
       "estado": "pendiente",
       "iniciado_en": null,
       "finalizado_en": null,
@@ -51,23 +42,16 @@
     },
     {
       "id": "QA-03",
-      "fase": "3-plazos-expediente-estadisticas",
+      "fase": "1-nucleo-ups",
       "version": "v1",
-      "responsable": "aparicio",
+      "responsable": "walter",
       "proyecto": "sigps-app",
       "rama_qa": "qa/sprint-2-equipo",
       "casos": [
-        "QA-INT-16",
-        "QA-INT-17",
-        "QA-INT-18",
-        "QA-INT-19",
-        "QA-INT-20",
-        "QA-INT-21",
-        "QA-INT-22",
-        "QA-INT-23",
-        "QA-INT-24",
-        "QA-INT-25"
+        "QA-INT-03"
       ],
+      "taiga_ref": "#289",
+      "titulo_caso": "Consulta de estudiantes (estudiante sintético E-001)",
       "estado": "pendiente",
       "iniciado_en": null,
       "finalizado_en": null,
@@ -77,18 +61,16 @@
     },
     {
       "id": "QA-04",
-      "fase": "4-regresion-casos-negativos",
+      "fase": "1-nucleo-ups",
       "version": "v1",
-      "responsable": "aparicio",
+      "responsable": "walter",
       "proyecto": "sigps-app",
       "rama_qa": "qa/sprint-2-equipo",
       "casos": [
-        "QA-INT-26",
-        "QA-INT-27",
-        "QA-INT-28",
-        "QA-INT-29",
-        "QA-INT-30"
+        "QA-INT-04"
       ],
+      "taiga_ref": "#290",
+      "titulo_caso": "Buscar y combinar filtros (carnet, nombre, fecha, área)",
       "estado": "pendiente",
       "iniciado_en": null,
       "finalizado_en": null,
@@ -98,18 +80,16 @@
     },
     {
       "id": "QA-05",
-      "fase": "5-sidebar-mined-api",
+      "fase": "1-nucleo-ups",
       "version": "v1",
-      "responsable": "gerson",
+      "responsable": "walter",
       "proyecto": "sigps-app",
       "rama_qa": "qa/sprint-2-equipo",
       "casos": [
-        "QA-INT-31",
-        "QA-INT-32",
-        "QA-INT-33",
-        "QA-INT-34",
-        "QA-INT-35"
+        "QA-INT-05"
       ],
+      "taiga_ref": "#291",
+      "titulo_caso": "Registro de proyecto completo e incompleto",
       "estado": "pendiente",
       "iniciado_en": null,
       "finalizado_en": null,
@@ -119,25 +99,16 @@
     },
     {
       "id": "QA-06",
-      "fase": "6-portal-coordinadores",
+      "fase": "1-nucleo-ups",
       "version": "v1",
-      "responsable": "juan",
-      "proyecto": "sigps-admin-portal",
+      "responsable": "walter",
+      "proyecto": "sigps-app",
       "rama_qa": "qa/sprint-2-equipo",
       "casos": [
-        "QA-COO-01",
-        "QA-COO-02",
-        "QA-COO-03",
-        "QA-COO-04",
-        "QA-COO-05",
-        "QA-COO-06",
-        "QA-COO-07",
-        "QA-COO-08",
-        "QA-COO-09",
-        "QA-COO-10",
-        "QA-COO-11",
-        "QA-COO-12"
+        "QA-INT-06"
       ],
+      "taiga_ref": "#292",
+      "titulo_caso": "Asociación estudiante-proyecto sin duplicado (E-001 a P-001)",
       "estado": "pendiente",
       "iniciado_en": null,
       "finalizado_en": null,
@@ -147,17 +118,16 @@
     },
     {
       "id": "QA-07",
-      "fase": "6-portal-coordinadores-ext",
+      "fase": "1-nucleo-ups",
       "version": "v1",
-      "responsable": "gerson",
-      "proyecto": "sigps-admin-portal",
+      "responsable": "walter",
+      "proyecto": "sigps-app",
       "rama_qa": "qa/sprint-2-equipo",
       "casos": [
-        "QA-COO-13",
-        "QA-COO-14",
-        "QA-COO-15",
-        "QA-COO-16"
+        "QA-INT-07"
       ],
+      "taiga_ref": "#293",
+      "titulo_caso": "Edición de proyecto auditada (cambio permitido y campo restringido)",
       "estado": "pendiente",
       "iniciado_en": null,
       "finalizado_en": null,
@@ -167,28 +137,16 @@
     },
     {
       "id": "QA-08",
-      "fase": "7-portal-estudiantil",
+      "fase": "1-nucleo-ups",
       "version": "v1",
-      "responsable": "cesar",
-      "proyecto": "sigps-student-portal",
+      "responsable": "walter",
+      "proyecto": "sigps-app",
       "rama_qa": "qa/sprint-2-equipo",
       "casos": [
-        "QA-ALU-01",
-        "QA-ALU-02",
-        "QA-ALU-03",
-        "QA-ALU-04",
-        "QA-ALU-05",
-        "QA-ALU-06",
-        "QA-ALU-07",
-        "QA-ALU-08",
-        "QA-ALU-09",
-        "QA-ALU-10",
-        "QA-ALU-11",
-        "QA-ALU-12",
-        "QA-ALU-13",
-        "QA-ALU-14",
-        "QA-ALU-15"
+        "QA-INT-08"
       ],
+      "taiga_ref": "#294",
+      "titulo_caso": "Proyectos próximos a vencer (vencido, hoy, dentro/fuera de umbral)",
       "estado": "pendiente",
       "iniciado_en": null,
       "finalizado_en": null,
@@ -198,15 +156,16 @@
     },
     {
       "id": "QA-09",
-      "fase": "7-portal-estudiantil-ext",
+      "fase": "2-ciclo-vida-memoria",
       "version": "v1",
-      "responsable": "gerson",
-      "proyecto": "sigps-student-portal",
+      "responsable": "walter",
+      "proyecto": "sigps-app",
       "rama_qa": "qa/sprint-2-equipo",
       "casos": [
-        "QA-ALU-16",
-        "QA-ALU-17"
+        "QA-INT-09"
       ],
+      "taiga_ref": "#295",
+      "titulo_caso": "Etapa de inscripción con documentación completa e incompleta",
       "estado": "pendiente",
       "iniciado_en": null,
       "finalizado_en": null,
@@ -216,27 +175,16 @@
     },
     {
       "id": "QA-10",
-      "fase": "8-integracion-aceptacion-nf-ups",
+      "fase": "2-ciclo-vida-memoria",
       "version": "v1",
-      "responsable": "pedro",
+      "responsable": "walter",
       "proyecto": "sigps-app",
       "rama_qa": "qa/sprint-2-equipo",
       "casos": [
-        "QA-INTG-01",
-        "QA-INTG-02",
-        "QA-INTG-03",
-        "QA-INTG-04",
-        "QA-INTG-06",
-        "QA-INTG-08",
-        "QA-ACC-01",
-        "QA-ACC-02",
-        "QA-ACC-03",
-        "QA-NF-01",
-        "QA-NF-02",
-        "QA-NF-03",
-        "QA-NF-06",
-        "QA-NF-07"
+        "QA-INT-10"
       ],
+      "taiga_ref": "#296",
+      "titulo_caso": "Revisión de anteproyecto (aprobado y rechazado con observación)",
       "estado": "pendiente",
       "iniciado_en": null,
       "finalizado_en": null,
@@ -246,15 +194,16 @@
     },
     {
       "id": "QA-11",
-      "fase": "9-integracion-aceptacion-coo",
+      "fase": "2-ciclo-vida-memoria",
       "version": "v1",
-      "responsable": "pedro",
-      "proyecto": "sigps-admin-portal",
+      "responsable": "walter",
+      "proyecto": "sigps-app",
       "rama_qa": "qa/sprint-2-equipo",
       "casos": [
-        "QA-INTG-05",
-        "QA-ACC-04"
+        "QA-INT-11"
       ],
+      "taiga_ref": "#297",
+      "titulo_caso": "Avance del 50 % (sin y con documentos)",
       "estado": "pendiente",
       "iniciado_en": null,
       "finalizado_en": null,
@@ -264,17 +213,1460 @@
     },
     {
       "id": "QA-12",
+      "fase": "2-ciclo-vida-memoria",
+      "version": "v1",
+      "responsable": "walter",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-12"
+      ],
+      "taiga_ref": "#298",
+      "titulo_caso": "Memoria final: archivo PDF válido de prueba",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-13",
+      "fase": "2-ciclo-vida-memoria",
+      "version": "v1",
+      "responsable": "walter",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-13"
+      ],
+      "taiga_ref": "#299",
+      "titulo_caso": "Historial de proyecto (cambio de estado por auxiliar)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-14",
+      "fase": "2-ciclo-vida-memoria",
+      "version": "v1",
+      "responsable": "walter",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-14"
+      ],
+      "taiga_ref": "#300",
+      "titulo_caso": "Retiro de estudiante (con y sin motivo)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-15",
+      "fase": "2-ciclo-vida-memoria",
+      "version": "v1",
+      "responsable": "walter",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-15"
+      ],
+      "taiga_ref": "#301",
+      "titulo_caso": "Cancelación de proyecto (motivo y control de rol autorizado)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-16",
+      "fase": "3-plazos-expediente-estadisticas",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-16"
+      ],
+      "taiga_ref": "#302",
+      "titulo_caso": "Ampliación de plazo (fecha nueva posterior y fecha inválida)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-17",
+      "fase": "3-plazos-expediente-estadisticas",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-17"
+      ],
+      "taiga_ref": "#303",
+      "titulo_caso": "Registro de prórroga (resolución autorizada y fecha nueva)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-18",
+      "fase": "3-plazos-expediente-estadisticas",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-18"
+      ],
+      "taiga_ref": "#304",
+      "titulo_caso": "Expediente documental (carga/descarga de archivo en proyecto P-001)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-19",
+      "fase": "3-plazos-expediente-estadisticas",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-19"
+      ],
+      "taiga_ref": "#305",
+      "titulo_caso": "Memoria incorporada al expediente (archivo válido / archivo inexistente)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-20",
+      "fase": "3-plazos-expediente-estadisticas",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-20"
+      ],
+      "taiga_ref": "#306",
+      "titulo_caso": "Administración de áreas (activar y desactivar área)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-21",
+      "fase": "3-plazos-expediente-estadisticas",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-21"
+      ],
+      "taiga_ref": "#307",
+      "titulo_caso": "Versionado de áreas (renombrar área, con/sin aplicar al histórico)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-22",
+      "fase": "3-plazos-expediente-estadisticas",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-22"
+      ],
+      "taiga_ref": "#308",
+      "titulo_caso": "Certificación de horas (estudiante elegible y no elegible)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-23",
+      "fase": "3-plazos-expediente-estadisticas",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-23"
+      ],
+      "taiga_ref": "#309",
+      "titulo_caso": "Entrega de certificación (fecha y responsable válidos)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-24",
+      "fase": "3-plazos-expediente-estadisticas",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-24"
+      ],
+      "taiga_ref": "#310",
+      "titulo_caso": "Estadísticas por filtros (mes, año, día, rango y área)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-25",
+      "fase": "3-plazos-expediente-estadisticas",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-25"
+      ],
+      "taiga_ref": "#311",
+      "titulo_caso": "Plantillas institucionales (carga, versión y desactivación)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-26",
+      "fase": "4-regresion-casos-negativos",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-26"
+      ],
+      "taiga_ref": "#312",
+      "titulo_caso": "Archivo inválido de memoria (tipo incompatible o tamaño fuera de límite)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-27",
+      "fase": "4-regresion-casos-negativos",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-27"
+      ],
+      "taiga_ref": "#313",
+      "titulo_caso": "Fallo de entrega y reintento de memoria final",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-28",
+      "fase": "4-regresion-casos-negativos",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-28"
+      ],
+      "taiga_ref": "#314",
+      "titulo_caso": "Relación memoria-expediente (memoria de P-001 consultada desde P-002)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-29",
+      "fase": "4-regresion-casos-negativos",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-29"
+      ],
+      "taiga_ref": "#315",
+      "titulo_caso": "Pantallas simplificadas (recorrido de estudiantes y proceso habitual)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-30",
+      "fase": "4-regresion-casos-negativos",
+      "version": "v1",
+      "responsable": "aparicio",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-30"
+      ],
+      "taiga_ref": "#316",
+      "titulo_caso": "Permisos y fechas excepcionales en ampliación/prórroga",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-31",
+      "fase": "5-sidebar-mined-api",
+      "version": "v1",
+      "responsable": "gerson",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-31"
+      ],
+      "taiga_ref": "#317",
+      "titulo_caso": "Sidebar y navegación por rol (administrador/auxiliar y teléfono)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-32",
+      "fase": "5-sidebar-mined-api",
+      "version": "v1",
+      "responsable": "gerson",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-32"
+      ],
+      "taiga_ref": "#318",
+      "titulo_caso": "Exportación MINED con datos válidos (registro sintético según plantilla aprobada)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-33",
+      "fase": "5-sidebar-mined-api",
+      "version": "v1",
+      "responsable": "gerson",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-33"
+      ],
+      "taiga_ref": "#319",
+      "titulo_caso": "Exportación MINED con faltantes o caracteres especiales",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-34",
+      "fase": "5-sidebar-mined-api",
+      "version": "v1",
+      "responsable": "gerson",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-34"
+      ],
+      "taiga_ref": "#320",
+      "titulo_caso": "Control de exportación (usuario sin permiso y lote de registros)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-35",
+      "fase": "5-sidebar-mined-api",
+      "version": "v1",
+      "responsable": "gerson",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INT-35"
+      ],
+      "taiga_ref": "#321",
+      "titulo_caso": "Contratos de la API (payload válido/inválido y token sin permiso)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-36",
+      "fase": "6-portal-coordinadores",
+      "version": "v1",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-01"
+      ],
+      "taiga_ref": "#105",
+      "titulo_caso": "Login por tutor/coordinador (credenciales y sesión caducada)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-37",
+      "fase": "6-portal-coordinadores",
+      "version": "v1",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-02"
+      ],
+      "taiga_ref": "#106",
+      "titulo_caso": "Menús y rutas según rol (intentar URI protegida ajena)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-38",
+      "fase": "6-portal-coordinadores",
+      "version": "v1",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-03"
+      ],
+      "taiga_ref": "#107",
+      "titulo_caso": "Asignación de tutor (estudiante P-001, tutor T-001)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-39",
+      "fase": "6-portal-coordinadores",
+      "version": "v1",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-04"
+      ],
+      "taiga_ref": "#108",
+      "titulo_caso": "Reasignación de tutor (reemplazo T-001 → T-002)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-40",
+      "fase": "6-portal-coordinadores",
+      "version": "v1",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-05"
+      ],
+      "taiga_ref": "#109",
+      "titulo_caso": "Consulta de asignados (T-001/T-002 con proyectos)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-41",
+      "fase": "6-portal-coordinadores",
+      "version": "v1",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-06"
+      ],
+      "taiga_ref": "#110",
+      "titulo_caso": "Bandeja documental del tutor (documento pendiente D-001)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-42",
+      "fase": "6-portal-coordinadores",
+      "version": "v1",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-07"
+      ],
+      "taiga_ref": "#111",
+      "titulo_caso": "Aprobar/rechazar como tutor (observación en rechazo)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-43",
+      "fase": "6-portal-coordinadores",
+      "version": "v1",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-08"
+      ],
+      "taiga_ref": "#112",
+      "titulo_caso": "Revisión posterior del coordinador (doc con/sin aprobación de tutor)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-44",
+      "fase": "6-portal-coordinadores",
+      "version": "v1",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-09"
+      ],
+      "taiga_ref": "#113",
+      "titulo_caso": "Aprobar/rechazar como coordinador (rechazo con observación y anti-bypass)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-45",
+      "fase": "6-portal-coordinadores",
+      "version": "v1",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-10"
+      ],
+      "taiga_ref": "#114",
+      "titulo_caso": "Enviar a Proyección Social (aprobación tutor + coordinador)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-46",
+      "fase": "6-portal-coordinadores",
+      "version": "v1",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-11"
+      ],
+      "taiga_ref": "#115",
+      "titulo_caso": "Consultar historial documental (dos aprobaciones y un rechazo)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-47",
+      "fase": "6-portal-coordinadores",
+      "version": "v1",
+      "responsable": "juan",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-12"
+      ],
+      "taiga_ref": "#116",
+      "titulo_caso": "Flujo completo aprobación multinivel (D-001, T-001, C-001)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-48",
+      "fase": "6-portal-coordinadores-ext",
+      "version": "v1",
+      "responsable": "gerson",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-13"
+      ],
+      "taiga_ref": "#117",
+      "titulo_caso": "Rechazos y observaciones (rechazar sin comentario y luego con comentario)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-49",
+      "fase": "6-portal-coordinadores-ext",
+      "version": "v1",
+      "responsable": "gerson",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-14"
+      ],
+      "taiga_ref": "#118",
+      "titulo_caso": "Reasignación en medio de revisión (cambio de tutor tras documento asignado)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-50",
+      "fase": "6-portal-coordinadores-ext",
+      "version": "v1",
+      "responsable": "gerson",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-15"
+      ],
+      "taiga_ref": "#119",
+      "titulo_caso": "Seguridad por URL directa (pegar URL de documento ajeno)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-51",
+      "fase": "6-portal-coordinadores-ext",
+      "version": "v1",
+      "responsable": "gerson",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-COO-16"
+      ],
+      "taiga_ref": "#120",
+      "titulo_caso": "Revisión grupal y documentación (capturas por rol y checklist de demo)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-52",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-01"
+      ],
+      "taiga_ref": "#112",
+      "titulo_caso": "Acceso público sin sesión (landing accesible sin login)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-53",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-02"
+      ],
+      "taiga_ref": "#113",
+      "titulo_caso": "Navegación por anclas (Formato, Información, Guía, Checklist)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-54",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-03"
+      ],
+      "taiga_ref": "#114",
+      "titulo_caso": "Listado de F1–F8 (catálogo completo y vigencia)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-55",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-04"
+      ],
+      "taiga_ref": "#115",
+      "titulo_caso": "Descarga de formato (seleccionar cada F1–F8)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-56",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-05"
+      ],
+      "taiga_ref": "#116",
+      "titulo_caso": "Formato autocontenido (abrir HTML sin Internet)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-57",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-06"
+      ],
+      "taiga_ref": "#117",
+      "titulo_caso": "Información de requisitos (etapas y plazos públicos)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-58",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-07"
+      ],
+      "taiga_ref": "#118",
+      "titulo_caso": "Guía del proceso (inscripción, ejecución, memoria)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-59",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-08"
+      ],
+      "taiga_ref": "#119",
+      "titulo_caso": "FAQ y contacto (vínculos/correos y datos oficiales)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-60",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-09"
+      ],
+      "taiga_ref": "#120",
+      "titulo_caso": "Checklist (marcar, desmarcar y limpiar)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-61",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-10"
+      ],
+      "taiga_ref": "#121",
+      "titulo_caso": "Conservación de checklist (navegar y abrir nueva sesión)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-62",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-11"
+      ],
+      "taiga_ref": "#122",
+      "titulo_caso": "Impresión/descarga checklist (imprimir y descargar HTML)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-63",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-12"
+      ],
+      "taiga_ref": "#123",
+      "titulo_caso": "Catálogo consolidado F1–F8 con archivo faltante o desactualizado",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-64",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-13"
+      ],
+      "taiga_ref": "#124",
+      "titulo_caso": "Números y comunicaciones (contactos/valores oficiales aprobados)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-65",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-14"
+      ],
+      "taiga_ref": "#125",
+      "titulo_caso": "Conexión UPS (ruta pública o contrato API autorizado)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-66",
+      "fase": "7-portal-estudiantil",
+      "version": "v1",
+      "responsable": "cesar",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-15"
+      ],
+      "taiga_ref": "#126",
+      "titulo_caso": "Responsive y teclado (móvil 360px y uso sin ratón)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-67",
+      "fase": "7-portal-estudiantil-ext",
+      "version": "v1",
+      "responsable": "gerson",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-16"
+      ],
+      "taiga_ref": "#127",
+      "titulo_caso": "Impresión y PDF en navegadores (Chrome/Firefox, formato F1 y checklist)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-68",
+      "fase": "7-portal-estudiantil-ext",
+      "version": "v1",
+      "responsable": "gerson",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ALU-17"
+      ],
+      "taiga_ref": "#128",
+      "titulo_caso": "Documentación de interfaces estudiantiles (capturas landing, formatos, guía, FAQ, checklist)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-69",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INTG-01"
+      ],
+      "taiga_ref": "#322",
+      "titulo_caso": "Registro de proyecto, asociación e inscripción (P-001, estudiante E-001)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-70",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INTG-02"
+      ],
+      "taiga_ref": "#323",
+      "titulo_caso": "Ciclo progresivo anteproyecto → 50 % → memoria → certificación",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-71",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INTG-03"
+      ],
+      "taiga_ref": "#324",
+      "titulo_caso": "Memoria final y expediente (PDF en P-001)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-72",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INTG-04"
+      ],
+      "taiga_ref": "#325",
+      "titulo_caso": "Cambio de plazo y lista de próximos a vencer",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-73",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INTG-06"
+      ],
+      "taiga_ref": "#326",
+      "titulo_caso": "API: roles, validaciones y manejo de errores",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-74",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INTG-08"
+      ],
+      "taiga_ref": "#327",
+      "titulo_caso": "Datos internos → exportación MINED",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-75",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ACC-01"
+      ],
+      "taiga_ref": "#328",
+      "titulo_caso": "Aceptación: Auxiliar completa entrega de memoria con expediente sintético",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-76",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ACC-02"
+      ],
+      "taiga_ref": "#329",
+      "titulo_caso": "Aceptación: Auxiliar registra prórroga/plazo con respaldo",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-77",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ACC-03"
+      ],
+      "taiga_ref": "#330",
+      "titulo_caso": "Aceptación: Usuario verifica exportación MINED",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-78",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-NF-01"
+      ],
+      "taiga_ref": "#331",
+      "titulo_caso": "Seguridad: accesos por rol en rutas internas sin token o con rol distinto",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-79",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-NF-02"
+      ],
+      "taiga_ref": "#332",
+      "titulo_caso": "Rendimiento de consultas y exportación con volumen de prueba",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-80",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-NF-03"
+      ],
+      "taiga_ref": "#333",
+      "titulo_caso": "Carga concurrente básica (sesiones simultáneas acordadas)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-81",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-NF-06"
+      ],
+      "taiga_ref": "#334",
+      "titulo_caso": "Resiliencia ante errores (API caída o archivo faltante)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-82",
+      "fase": "8-integracion-aceptacion-nf-ups",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-app",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-NF-07"
+      ],
+      "taiga_ref": "#335",
+      "titulo_caso": "Despliegue y enlaces (URL real del host, assets y rutas)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-83",
+      "fase": "9-integracion-aceptacion-coo",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-INTG-05"
+      ],
+      "taiga_ref": "#121",
+      "titulo_caso": "Flujo integrado Tutor → Coordinador → Proyección Social",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-84",
+      "fase": "9-integracion-aceptacion-coo",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-admin-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ACC-04"
+      ],
+      "taiga_ref": "#122",
+      "titulo_caso": "Aceptación: Tutor y coordinador validan flujo de asignación y aprobación",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-85",
       "fase": "10-integracion-aceptacion-nf-alu",
       "version": "v1",
       "responsable": "pedro",
       "proyecto": "sigps-student-portal",
       "rama_qa": "qa/sprint-2-equipo",
       "casos": [
-        "QA-INTG-07",
-        "QA-ACC-05",
-        "QA-NF-04",
+        "QA-INTG-07"
+      ],
+      "taiga_ref": "#129",
+      "titulo_caso": "Portal público ↔ UPS (condicional: enlace o endpoint aprobado)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-86",
+      "fase": "10-integracion-aceptacion-nf-alu",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-ACC-05"
+      ],
+      "taiga_ref": "#130",
+      "titulo_caso": "Aceptación: Estudiante encuentra formato y checklist sin explicación previa",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-87",
+      "fase": "10-integracion-aceptacion-nf-alu",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
+        "QA-NF-04"
+      ],
+      "taiga_ref": "#131",
+      "titulo_caso": "Compatibilidad de navegadores (Chrome, Firefox y móvil)",
+      "estado": "pendiente",
+      "iniciado_en": null,
+      "finalizado_en": null,
+      "sha_proyecto": null,
+      "actor_git": null,
+      "nota": ""
+    },
+    {
+      "id": "QA-88",
+      "fase": "10-integracion-aceptacion-nf-alu",
+      "version": "v1",
+      "responsable": "pedro",
+      "proyecto": "sigps-student-portal",
+      "rama_qa": "qa/sprint-2-equipo",
+      "casos": [
         "QA-NF-05"
       ],
+      "taiga_ref": "#132",
+      "titulo_caso": "Accesibilidad / teclado / contraste (tabulación, foco, zoom 200 %)",
       "estado": "pendiente",
       "iniciado_en": null,
       "finalizado_en": null,
