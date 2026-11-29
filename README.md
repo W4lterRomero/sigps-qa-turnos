@@ -26,10 +26,17 @@ Antes de explorar carpetas o buscar en múltiples archivos:
    ```powershell
    .\turno.ps1 activar --usuario walter --commit --push
    ```
-2. **Abrir el panel en vivo en consola (muestra progreso, spinner y quién está activo):**
+2. **Abrir el panel interactivo en vivo en consola (controles por teclado sin colgar la terminal):**
    ```powershell
-   .\turno.ps1 panel --usuario aparicio --sync --intervalo 5 --beep
+   .\turno.ps1 panel --usuario walter --repo-dir C:\ruta\a\sigps-app --sync --beep
    ```
+   Dentro del panel puedes pulsar directamente:
+   - **`I`**: Iniciar tu turno (valida equipo activo, prepara la rama QA, genera el prompt compacto, lo copia al portapapeles y lanza `IA_CMD` si lo configuraste en `.env.local`).
+   - **`F`**: Iniciar tu turno **sin esperar** a que todos los compañeros estén activos.
+   - **`C`**: Cerrar el turno activo, consolidar resultados y pasar al siguiente compañero.
+   - **`A`**: Activar y subir tu presencia (`[ON]`).
+   - **`P`**: Copiar de nuevo el prompt del turno al portapapeles.
+   - **`R`**: Sincronizar con GitHub manualmente | **`Q`**: Salir del panel.
    *(Para una sola impresión rápida: `.\turno.ps1 panel --una-vez` o `.\turno.ps1 status --sync`.)*
 3. **Esperar turno automáticamente en consola:**
    ```powershell

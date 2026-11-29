@@ -483,6 +483,29 @@ class TurnoCliTests(unittest.TestCase):
         self.assertIn("0/88", out)
         self.assertIn("QA-01 => walter", out)
 
+    def test_panel_muestra_controles_y_mensaje(self) -> None:
+        cfg = turno.load_config(ROOT_DIR)
+        rendered = turno.render_panel(
+            ROOT_DIR,
+            cfg,
+            usuario="walter",
+            frame_idx=1,
+            ventana=8,
+            mensaje="Prompt copiado al portapapeles",
+        )
+        self.assertIn("[I] Iniciar turno", rendered)
+        self.assertIn("[F] Iniciar sin esperar equipo", rendered)
+        self.assertIn("[C] Cerrar turno", rendered)
+        self.assertIn("[Q] Salir", rendered)
+        self.assertIn("Mensaje:  Prompt copiado al portapapeles", rendered)
+
+    def test_launch_local_ai_con_comando_dummy(self) -> None:
+        prompt_file = self.tmp_dir / "prompt_demo.md"
+        prompt_file.write_text("# Demo prompt\n", encoding="utf-8")
+        cmd = f'"{sys.executable}" -c "import pathlib, sys; p = pathlib.Path(sys.argv[1]); assert p.is_file()" "{{prompt_file}}"'
+        rc = turno.launch_local_ai(cmd, prompt_file)
+        self.assertEqual(rc, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

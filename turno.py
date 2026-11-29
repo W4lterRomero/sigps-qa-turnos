@@ -604,6 +604,110 @@ def cmd_activar(root: Path, args: argparse.Namespace) -> int:
     return 0
 
 
+def read_key_timeout(seconds: float) -> Optional[str]:
+    """Espera hasta `seconds` revisando pulsaciones de teclado sin bloquear el panel."""
+    deadline = time.monotonic() + max(0.2, seconds)
+    if not sys.stdin or not sys.stdin.isatty():
+        time.sleep(max(0.2, seconds))
+        return None
+
+    if os.name == "nt":
+        import msvcrt
+
+        while time.monotonic() < deadline:
+            if msvcrt.kbhit():
+                ch = msvcrt.getwch()
+                if ch in ("\x00", "\xe0") and msvcrt.kbhit():
+                    msvcrt.getwch()
+                    continue
+                if ch == "\x03":
+                    raise KeyboardInterrupt
+                return ch.lower()
+            time.sleep(0.15)
+        return None
+
+    import select
+    import termios
+    import tty
+
+    fd = sys.stdin.fileno()
+    old_settings = termios.tcgetattr(fd)
+    try:
+        tty.setcbreak(fd)
+        while time.monotonic() < deadline:
+            remaining = max(0.0, min(0.15, deadline - time.monotonic()))
+            ready, _, _ = select.select([sys.stdin], [], [], remaining)
+            if ready:
+                ch = sys.stdin.read(1)
+                if ch == "\x03":
+                    raise KeyboardInterrupt
+                return ch.lower()
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
+    return None
+
+
+def copy_to_clipboard(text: str) -> bool:
+    """Copia texto al portapapeles del sistema operativo si hay utilidad disponible."""
+    if os.name == "nt":
+        candidates = [["clip"]]
+    elif sys.platform == "darwin":
+        candidates = [["pbcopy"]]
+    else:
+        candidates = [["xclip", "-selection", "clipboard"], ["xsel", "--clipboard", "--input"]]
+
+    for cmd in candidates:
+        try:
+            proc = subprocess.run(
+                cmd,
+                input=text,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                capture_output=True,
+                check=False,
+            )
+            if proc.returncode == 0:
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def launch_local_ai(
+    ia_cmd_template: str,
+    prompt_path: Path,
+    repo_dir: Optional[Path] = None,
+) -> int:
+    """Ejecuta un comando local de IA sustituyendo {prompt_file} con spinner de espera."""
+    cmd = ia_cmd_template.replace("{prompt_file}", str(prompt_path))
+    if "{repo_dir}" in cmd:
+        cmd = cmd.replace("{repo_dir}", str(repo_dir) if repo_dir else "")
+
+    proc = subprocess.Popen(
+        cmd,
+        shell=True,
+        cwd=str(prompt_path.parent.parent),
+    )
+    start = time.monotonic()
+    idx = 0
+    try:
+        while proc.poll() is None:
+            elapsed = int(time.monotonic() - start)
+            spin = "|/-\\"[idx % 4]
+            sys.stdout.write(
+                f"\r[IA {spin}] Ejecutando asistente local ({elapsed // 60:02d}:{elapsed % 60:02d})... "
+            )
+            sys.stdout.flush()
+            idx += 1
+            time.sleep(0.5)
+    except KeyboardInterrupt:
+        proc.terminate()
+        raise
+    print("")
+    return int(proc.returncode or 0)
+
+
 def _window_slice(
     turnos: List[Dict[str, Any]],
     focus_id: Optional[str],
@@ -632,8 +736,9 @@ def render_panel(
     usuario: Optional[str] = None,
     frame_idx: int = 0,
     ventana: int = 12,
+    mensaje: str = "",
 ) -> str:
-    """Construye la vista de panel en vivo con presencia, progreso y cola cronologica."""
+    """Construye la vista de panel en vivo con presencia, progreso, cola y controles."""
     turnos_data = load_turnos(root)
     turnos = turnos_data.get("turnos", [])
     presencia = read_team_presence(root, cfg)
@@ -654,9 +759,9 @@ def render_panel(
     start, end, visible = _window_slice(turnos, focus["id"] if focus else None, ventana)
 
     lines = [
-        "=" * 74,
+        "=" * 78,
         f"  SIGPS QA — PANEL DE TURNOS EN VIVO   [{turnos_data.get('sprint', 'Sprint 2')} | {now_local().strftime('%H:%M:%S')}]",
-        "=" * 74,
+        "=" * 78,
         "  Equipo:   " + "  ".join(online_tags),
         f"  Progreso: [{bar}] {completados}/{total} ({pct}%)",
         "",
@@ -701,7 +806,17 @@ def render_panel(
             f"    [{mark:<2}] {t['id']} => {t['responsable']:<8} | {caso_str:<10} | "
             f"{t['proyecto']:<20} | {st}{tu}"
         )
-    lines.append("=" * 74)
+    if mensaje:
+        lines.append("")
+        lines.append(f"  Mensaje:  {mensaje}")
+    lines.append("-" * 78)
+    lines.append(
+        "  Controles: [I] Iniciar turno  [F] Iniciar sin esperar equipo  [C] Cerrar turno"
+    )
+    lines.append(
+        "             [A] Activar+Push   [P] Copiar prompt  [R] Sync       [Q] Salir"
+    )
+    lines.append("=" * 78)
     return "\n".join(lines)
 
 
@@ -745,6 +860,43 @@ def print_status(root: Path, cfg: Dict[str, Any]) -> None:
         )
 
 
+def _panel_handle_start(
+    root: Path,
+    args: argparse.Namespace,
+    omitir_presencia: bool,
+    use_push: bool,
+    ia_cmd: str,
+) -> Tuple[str, Optional[Path]]:
+    """Inicia el turno desde el panel, copia el prompt y lanza IA_CMD si esta definido."""
+    if not args.usuario:
+        raise TurnoError("Inicia el panel con --usuario <tu_usuario> para poder iniciar turnos.")
+    has_origin = is_git_repo(root) and has_origin_remote(root)
+    ini_args = argparse.Namespace(
+        usuario=args.usuario,
+        turno_id=None,
+        repo_dir=args.repo_dir,
+        omitir_presencia=omitir_presencia,
+        sync=args.sync and has_origin,
+        commit=has_origin,
+        push=use_push and has_origin,
+    )
+    cmd_iniciar(root, ini_args)
+    turnos_data = load_turnos(root)
+    activo = find_active_turn(turnos_data)
+    if not activo:
+        return "Turno iniciado.", None
+    prompt_path = root / "prompts" / f"prompt_{activo['id']}_{args.usuario}.md"
+    copied = False
+    if prompt_path.exists():
+        copied = copy_to_clipboard(prompt_path.read_text(encoding="utf-8"))
+    if ia_cmd and prompt_path.exists():
+        repo_dir = resolve_project_repo(load_config(root), activo["proyecto"], args.repo_dir)
+        rc = launch_local_ai(ia_cmd, prompt_path, repo_dir)
+        return f"Turno {activo['id']} ejecutado por IA_CMD (exit {rc}). Pulsa [C] para cerrar.", prompt_path
+    clip_msg = "Prompt copiado al portapapeles" if copied else f"Prompt listo en {prompt_path}"
+    return f"Turno {activo['id']} iniciado. {clip_msg}; pegalo en tu IA y al terminar pulsa [C].", prompt_path
+
+
 def cmd_panel(root: Path, args: argparse.Namespace) -> int:
     cfg = load_config(root)
     if args.usuario:
@@ -752,12 +904,19 @@ def cmd_panel(root: Path, args: argparse.Namespace) -> int:
 
     frame_idx = 0
     notified_turn: Optional[str] = None
+    ultimo_mensaje = ""
+    last_prompt: Optional[Path] = None
+    has_origin = is_git_repo(root) and has_origin_remote(root)
+    use_push = bool(args.push or args.sync) and has_origin
+    ia_cmd = (args.ia_cmd if args.ia_cmd is not None else os.environ.get("IA_CMD", "")).strip()
+
     try:
         while True:
-            if args.sync:
-                sync_repo(root)
-            if args.usuario:
-                update_presence(root, args.usuario, estado="activo")
+            if args.sync and has_origin:
+                try:
+                    sync_repo(root)
+                except TurnoError as exc:
+                    ultimo_mensaje = f"Sync: {exc}"
             cfg = load_config(root)
 
             if args.beep and args.usuario:
@@ -775,14 +934,83 @@ def cmd_panel(root: Path, args: argparse.Namespace) -> int:
                 usuario=args.usuario,
                 frame_idx=frame_idx,
                 ventana=args.ventana,
+                mensaje=ultimo_mensaje,
             )
             if not args.una_vez:
                 os.system("cls" if os.name == "nt" else "clear")
             print(output, flush=True)
             if args.una_vez:
                 return 0
+
+            key = read_key_timeout(float(args.intervalo))
             frame_idx += 1
-            time.sleep(max(1, int(args.intervalo)))
+            if not key:
+                continue
+
+            if key == "q":
+                print("\n[PANEL] Saliendo del panel.")
+                return 0
+
+            try:
+                if key == "r":
+                    ultimo_mensaje = f"Sync: {sync_repo(root)}"
+                elif key == "a":
+                    if not args.usuario:
+                        raise TurnoError("Pasa --usuario <tu_usuario> para activar presencia.")
+                    act_args = argparse.Namespace(
+                        usuario=args.usuario,
+                        commit=has_origin,
+                        push=use_push,
+                    )
+                    cmd_activar(root, act_args)
+                    ultimo_mensaje = f"Presencia de {args.usuario} actualizada" + (" y subida." if use_push else ".")
+                elif key in ("i", "f"):
+                    ultimo_mensaje, last_prompt = _panel_handle_start(
+                        root,
+                        args,
+                        omitir_presencia=(key == "f"),
+                        use_push=use_push,
+                        ia_cmd=ia_cmd,
+                    )
+                elif key == "p":
+                    if last_prompt and last_prompt.exists():
+                        ok = copy_to_clipboard(last_prompt.read_text(encoding="utf-8"))
+                        ultimo_mensaje = "Prompt copiado al portapapeles." if ok else f"Prompt en: {last_prompt}"
+                    else:
+                        turnos_data = load_turnos(root)
+                        activo = find_active_turn(turnos_data)
+                        if activo:
+                            cand = root / "prompts" / f"prompt_{activo['id']}_{activo['responsable']}.md"
+                            if cand.exists():
+                                ok = copy_to_clipboard(cand.read_text(encoding="utf-8"))
+                                ultimo_mensaje = "Prompt copiado al portapapeles." if ok else f"Prompt en: {cand}"
+                            else:
+                                ultimo_mensaje = "No hay prompt local generado aun para el turno activo."
+                        else:
+                            ultimo_mensaje = "Inicia un turno primero con [I] o [F]."
+                elif key == "c":
+                    if not args.usuario:
+                        raise TurnoError("Pasa --usuario <tu_usuario> para cerrar el turno.")
+                    estado_in = input("\nEstado de cierre [completado/bloqueado] (Enter = completado): ").strip().lower()
+                    if not estado_in:
+                        estado_in = "completado"
+                    if estado_in not in ("completado", "bloqueado"):
+                        raise TurnoError(f"Estado inválido: '{estado_in}'. Usa 'completado' o 'bloqueado'.")
+                    nota_in = input("Nota breve (opcional): ").strip()
+                    cer_args = argparse.Namespace(
+                        usuario=args.usuario,
+                        turno_id=None,
+                        estado=estado_in,
+                        nota=nota_in,
+                        repo_dir=args.repo_dir,
+                        sync=args.sync and has_origin,
+                        commit=has_origin,
+                        push=use_push,
+                    )
+                    cmd_cerrar(root, cer_args)
+                    ultimo_mensaje = f"Turno cerrado ({estado_in})."
+            except TurnoError as exc:
+                ultimo_mensaje = str(exc)
     except KeyboardInterrupt:
         print("\n[PANEL] Cerrado por el usuario.")
         return 0
@@ -1009,9 +1237,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_st = sub.add_parser("status", help="Muestra presencia del equipo y cola de turnos.")
     p_st.add_argument("--sync", action="store_true", help="Sincroniza con origin antes de leer.")
 
-    p_pan = sub.add_parser("panel", help="Muestra panel en vivo con progreso, spinner y cola cronológica.")
-    p_pan.add_argument("--usuario", help="Resalta tus turnos y mantiene tu presencia activa.")
+    p_pan = sub.add_parser("panel", help="Muestra panel interactivo en vivo con controles por teclado.")
+    p_pan.add_argument("--usuario", help="Resalta tus turnos y habilita [I], [F], [C], [A].")
+    p_pan.add_argument("--repo-dir", help="Ruta local al repo del proyecto para pasarla al iniciar/cerrar.")
+    p_pan.add_argument("--ia-cmd", default=None, help="Comando de IA local al pulsar [I]/[F] (usa {prompt_file}).")
     p_pan.add_argument("--sync", action="store_true", help="Sincroniza con origin en cada refresco.")
+    p_pan.add_argument("--push", action="store_true", help="Empuja a origin al pulsar [A], [I], [F] o [C].")
     p_pan.add_argument("--intervalo", type=int, default=5, help="Segundos entre refrescos del panel.")
     p_pan.add_argument("--ventana", type=int, default=12, help="Cantidad de turnos visibles alrededor del actual.")
     p_pan.add_argument("--una-vez", action="store_true", help="Imprime el panel una sola vez y termina.")
