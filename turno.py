@@ -604,6 +604,38 @@ def cmd_activar(root: Path, args: argparse.Namespace) -> int:
     return 0
 
 
+def parse_panel_command(raw: str) -> str:
+    """Normaliza comandos del panel (letras cortas o palabras completas)."""
+    cmd = raw.strip().lower()
+    aliases = {
+        "": "r",
+        "r": "r",
+        "sync": "r",
+        "refrescar": "r",
+        "status": "r",
+        "i": "i",
+        "iniciar": "i",
+        "start": "i",
+        "f": "f",
+        "forzar": "f",
+        "force": "f",
+        "c": "c",
+        "cerrar": "c",
+        "close": "c",
+        "a": "a",
+        "activar": "a",
+        "activo": "a",
+        "p": "p",
+        "prompt": "p",
+        "copiar": "p",
+        "q": "q",
+        "salir": "q",
+        "exit": "q",
+        "quit": "q",
+    }
+    return aliases.get(cmd, "?")
+
+
 def read_key_timeout(seconds: float) -> Optional[str]:
     """Espera hasta `seconds` revisando pulsaciones de teclado sin bloquear el panel."""
     deadline = time.monotonic() + max(0.2, seconds)
@@ -811,10 +843,10 @@ def render_panel(
         lines.append(f"  Mensaje:  {mensaje}")
     lines.append("-" * 78)
     lines.append(
-        "  Controles: [I] Iniciar turno  [F] Iniciar sin esperar equipo  [C] Cerrar turno"
+        "  Comandos: [i] iniciar  [f] forzar (sin esperar equipo)  [c] cerrar  [a] activar"
     )
     lines.append(
-        "             [A] Activar+Push   [P] Copiar prompt  [R] Sync       [Q] Salir"
+        "            [p] copiar prompt   [r / Enter] sincronizar   [q] salir"
     )
     lines.append("=" * 78)
     return "\n".join(lines)
@@ -936,16 +968,38 @@ def cmd_panel(root: Path, args: argparse.Namespace) -> int:
                 ventana=args.ventana,
                 mensaje=ultimo_mensaje,
             )
-            if not args.una_vez:
+            should_clear = (
+                not args.una_vez
+                and not getattr(args, "no_clear", False)
+                and bool(sys.stdout and sys.stdout.isatty())
+            )
+            if should_clear:
                 os.system("cls" if os.name == "nt" else "clear")
             print(output, flush=True)
             if args.una_vez:
                 return 0
 
-            key = read_key_timeout(float(args.intervalo))
-            frame_idx += 1
-            if not key:
-                continue
+            if getattr(args, "monitor", False):
+                key = read_key_timeout(float(args.intervalo))
+                frame_idx += 1
+                if not key:
+                    continue
+            else:
+                try:
+                    raw_cmd = input(
+                        "Comando [i=iniciar | f=forzar | c=cerrar | a=activar | p=prompt | r/Enter=sync | q=salir]: "
+                    )
+                except EOFError:
+                    print("\n[PANEL] Fin de entrada; saliendo.")
+                    return 0
+                frame_idx += 1
+                key = parse_panel_command(raw_cmd)
+                if key == "?":
+                    ultimo_mensaje = (
+                        f"Comando no reconocido '{raw_cmd.strip()}'. "
+                        "Usa: i (iniciar), f (forzar), c (cerrar), a (activar), p (prompt), r/Enter (sync), q (salir)."
+                    )
+                    continue
 
             if key == "q":
                 print("\n[PANEL] Saliendo del panel.")
@@ -1243,8 +1297,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_pan.add_argument("--ia-cmd", default=None, help="Comando de IA local al pulsar [I]/[F] (usa {prompt_file}).")
     p_pan.add_argument("--sync", action="store_true", help="Sincroniza con origin en cada refresco.")
     p_pan.add_argument("--push", action="store_true", help="Empuja a origin al pulsar [A], [I], [F] o [C].")
-    p_pan.add_argument("--intervalo", type=int, default=5, help="Segundos entre refrescos del panel.")
+    p_pan.add_argument("--intervalo", type=int, default=5, help="Segundos entre refrescos en modo --monitor.")
     p_pan.add_argument("--ventana", type=int, default=12, help="Cantidad de turnos visibles alrededor del actual.")
+    p_pan.add_argument("--monitor", action="store_true", help="Refresco automatico pasivo sin esperar Enter.")
+    p_pan.add_argument("--no-clear", action="store_true", help="No limpiar la pantalla entre refrescos.")
     p_pan.add_argument("--una-vez", action="store_true", help="Imprime el panel una sola vez y termina.")
     p_pan.add_argument("--beep", action="store_true", help="Emite sonido de consola cuando sea tu turno.")
 

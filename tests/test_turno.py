@@ -493,11 +493,33 @@ class TurnoCliTests(unittest.TestCase):
             ventana=8,
             mensaje="Prompt copiado al portapapeles",
         )
-        self.assertIn("[I] Iniciar turno", rendered)
-        self.assertIn("[F] Iniciar sin esperar equipo", rendered)
-        self.assertIn("[C] Cerrar turno", rendered)
-        self.assertIn("[Q] Salir", rendered)
+        self.assertIn("[i] iniciar", rendered)
+        self.assertIn("[f] forzar", rendered)
+        self.assertIn("[c] cerrar", rendered)
+        self.assertIn("[q] salir", rendered)
         self.assertIn("Mensaje:  Prompt copiado al portapapeles", rendered)
+
+    def test_panel_interactivo_reconoce_comandos(self) -> None:
+        from unittest import mock
+
+        self.assertEqual(turno.parse_panel_command("i"), "i")
+        self.assertEqual(turno.parse_panel_command("Iniciar"), "i")
+        self.assertEqual(turno.parse_panel_command("F"), "f")
+        self.assertEqual(turno.parse_panel_command("cerrar"), "c")
+        self.assertEqual(turno.parse_panel_command("salir"), "q")
+        self.assertEqual(turno.parse_panel_command(""), "r")
+        self.assertEqual(turno.parse_panel_command("otra-cosa"), "?")
+
+        ws = self.tmp_dir / "ws_panel_cmd"
+        self._seed_workspace(ws, equipo=["walter", "juan"])
+        with mock.patch("builtins.input", side_effect=["a", "f", "q"]):
+            rc = turno.main(
+                ["--root", str(ws), "panel", "--usuario", "walter", "--no-clear"]
+            )
+        self.assertEqual(rc, 0)
+        turnos_data = turno.load_turnos(ws)
+        self.assertEqual(turnos_data["turnos"][0]["estado"], "en_progreso")
+        self.assertEqual(turnos_data["turnos"][0]["responsable"], "walter")
 
     def test_launch_local_ai_con_comando_dummy(self) -> None:
         prompt_file = self.tmp_dir / "prompt_demo.md"
