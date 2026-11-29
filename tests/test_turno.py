@@ -506,6 +506,8 @@ class TurnoCliTests(unittest.TestCase):
         self.assertEqual(turno.parse_panel_command("Iniciar"), "i")
         self.assertEqual(turno.parse_panel_command("F"), "f")
         self.assertEqual(turno.parse_panel_command("cerrar"), "c")
+        self.assertEqual(turno.parse_panel_command("e"), "e")
+        self.assertEqual(turno.parse_panel_command("ia"), "e")
         self.assertEqual(turno.parse_panel_command("salir"), "q")
         self.assertEqual(turno.parse_panel_command(""), "r")
         self.assertEqual(turno.parse_panel_command("otra-cosa"), "?")
@@ -514,12 +516,63 @@ class TurnoCliTests(unittest.TestCase):
         self._seed_workspace(ws, equipo=["walter", "juan"])
         with mock.patch("builtins.input", side_effect=["a", "f", "q"]):
             rc = turno.main(
-                ["--root", str(ws), "panel", "--usuario", "walter", "--no-clear"]
+                ["--root", str(ws), "panel", "--usuario", "walter", "--no-clear", "--sin-ia"]
             )
         self.assertEqual(rc, 0)
         turnos_data = turno.load_turnos(ws)
         self.assertEqual(turnos_data["turnos"][0]["estado"], "en_progreso")
         self.assertEqual(turnos_data["turnos"][0]["responsable"], "walter")
+
+    def test_panel_reenvia_ia_si_turno_ya_en_progreso(self) -> None:
+        from unittest import mock
+
+        ws = self.tmp_dir / "ws_panel_resend"
+        self._seed_workspace(ws, equipo=["walter", "juan"])
+        self.assertEqual(
+            turno.main(
+                ["--root", str(ws), "iniciar", "--usuario", "walter", "--omitir-presencia"]
+            ),
+            0,
+        )
+        marker = self.tmp_dir / "ai_seen.txt"
+        dummy_cmd = (
+            f'"{sys.executable}" -c "import pathlib, sys; '
+            f'txt = sys.stdin.read(); assert \'QA-INT-01\' in txt; '
+            f'pathlib.Path(r\'{marker}\').write_text(\'ok\', encoding=\'utf-8\')"'
+        )
+        with mock.patch("builtins.input", side_effect=["f", "q"]):
+            rc = turno.main(
+                [
+                    "--root",
+                    str(ws),
+                    "panel",
+                    "--usuario",
+                    "walter",
+                    "--no-clear",
+                    "--ia-cmd",
+                    dummy_cmd,
+                ]
+            )
+        self.assertEqual(rc, 0)
+        self.assertTrue(marker.exists())
+        self.assertEqual(marker.read_text(encoding="utf-8"), "ok")
+
+        marker.unlink()
+        with mock.patch("builtins.input", side_effect=["e", "q"]):
+            rc2 = turno.main(
+                [
+                    "--root",
+                    str(ws),
+                    "panel",
+                    "--usuario",
+                    "walter",
+                    "--no-clear",
+                    "--ia-cmd",
+                    dummy_cmd,
+                ]
+            )
+        self.assertEqual(rc2, 0)
+        self.assertTrue(marker.exists())
 
     def test_launch_local_ai_con_comando_dummy(self) -> None:
         prompt_file = self.tmp_dir / "prompt_demo.md"

@@ -7,6 +7,7 @@ import argparse
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -628,12 +629,36 @@ def parse_panel_command(raw: str) -> str:
         "p": "p",
         "prompt": "p",
         "copiar": "p",
+        "e": "e",
+        "enviar": "e",
+        "ejecutar": "e",
+        "ia": "e",
+        "run": "e",
         "q": "q",
         "salir": "q",
         "exit": "q",
         "quit": "q",
     }
     return aliases.get(cmd, "?")
+
+
+def detect_local_ai_cmd(
+    explicit: Optional[str] = None,
+    sin_ia: bool = False,
+) -> Tuple[str, str]:
+    """Determina el comando de IA local configurado o autodetectado en PATH."""
+    if sin_ia:
+        return "", "portapapeles (--sin-ia)"
+    configured = (explicit if explicit is not None else os.environ.get("IA_CMD", "")).strip()
+    if configured:
+        return configured, f"configurada ({configured.split()[0]})"
+    if shutil.which("codex"):
+        return "codex exec -", "auto: codex (codex exec -)"
+    if shutil.which("claude"):
+        return "claude -p -", "auto: claude (claude -p -)"
+    if shutil.which("gemini"):
+        return "gemini", "auto: gemini"
+    return "", "solo portapapeles (no se detecto codex/claude/gemini en PATH)"
 
 
 def read_key_timeout(seconds: float) -> Optional[str]:
@@ -711,33 +736,28 @@ def launch_local_ai(
     prompt_path: Path,
     repo_dir: Optional[Path] = None,
 ) -> int:
-    """Ejecuta un comando local de IA sustituyendo {prompt_file} con spinner de espera."""
+    """Ejecuta el asistente IA local con salida en vivo en la consola."""
+    prompt_text = prompt_path.read_text(encoding="utf-8")
+    workdir = str(prompt_path.parent.parent)
+    uses_file_arg = "{prompt_file}" in ia_cmd_template
     cmd = ia_cmd_template.replace("{prompt_file}", str(prompt_path))
     if "{repo_dir}" in cmd:
         cmd = cmd.replace("{repo_dir}", str(repo_dir) if repo_dir else "")
 
-    proc = subprocess.Popen(
-        cmd,
-        shell=True,
-        cwd=str(prompt_path.parent.parent),
-    )
-    start = time.monotonic()
-    idx = 0
-    try:
-        while proc.poll() is None:
-            elapsed = int(time.monotonic() - start)
-            spin = "|/-\\"[idx % 4]
-            sys.stdout.write(
-                f"\r[IA {spin}] Ejecutando asistente local ({elapsed // 60:02d}:{elapsed % 60:02d})... "
-            )
-            sys.stdout.flush()
-            idx += 1
-            time.sleep(0.5)
-    except KeyboardInterrupt:
-        proc.terminate()
-        raise
-    print("")
-    return int(proc.returncode or 0)
+    print(f"\n[IA] Enviando {prompt_path.name} -> {cmd}\n", flush=True)
+    if uses_file_arg:
+        proc = subprocess.run(cmd, shell=True, cwd=workdir)
+    else:
+        proc = subprocess.run(
+            cmd,
+            shell=True,
+            cwd=workdir,
+            input=prompt_text,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+    return int(proc.returncode)
 
 
 def _window_slice(
@@ -769,6 +789,7 @@ def render_panel(
     frame_idx: int = 0,
     ventana: int = 12,
     mensaje: str = "",
+    ia_label: str = "",
 ) -> str:
     """Construye la vista de panel en vivo con presencia, progreso, cola y controles."""
     turnos_data = load_turnos(root)
@@ -838,15 +859,17 @@ def render_panel(
             f"    [{mark:<2}] {t['id']} => {t['responsable']:<8} | {caso_str:<10} | "
             f"{t['proyecto']:<20} | {st}{tu}"
         )
+    if ia_label:
+        lines.append(f"  IA local: {ia_label}")
     if mensaje:
         lines.append("")
         lines.append(f"  Mensaje:  {mensaje}")
     lines.append("-" * 78)
     lines.append(
-        "  Comandos: [i] iniciar  [f] forzar (sin esperar equipo)  [c] cerrar  [a] activar"
+        "  Comandos: [i] iniciar  [f] forzar (sin esperar equipo)  [e] enviar a IA  [c] cerrar"
     )
     lines.append(
-        "            [p] copiar prompt   [r / Enter] sincronizar   [q] salir"
+        "            [a] activar  [p] copiar prompt  [r / Enter] sync  [q] salir"
     )
     lines.append("=" * 78)
     return "\n".join(lines)
@@ -892,16 +915,60 @@ def print_status(root: Path, cfg: Dict[str, Any]) -> None:
         )
 
 
+def _send_turn_to_ai(
+    root: Path,
+    cfg: Dict[str, Any],
+    args: argparse.Namespace,
+    turno: Dict[str, Any],
+    ia_cmd: str,
+    already_active: bool = False,
+) -> Tuple[str, Optional[Path]]:
+    """Prepara/copia el prompt del turno activo y lo envia a la IA local si hay comando."""
+    prompt_path = root / "prompts" / f"prompt_{turno['id']}_{args.usuario}.md"
+    if not prompt_path.exists():
+        prompt_path = build_compact_prompt(root, cfg, turno, turno.get("sha_proyecto"))
+    copied = copy_to_clipboard(prompt_path.read_text(encoding="utf-8"))
+    if ia_cmd:
+        repo_dir = resolve_project_repo(cfg, turno["proyecto"], args.repo_dir)
+        rc = launch_local_ai(ia_cmd, prompt_path, repo_dir)
+        if sys.stdin and sys.stdin.isatty() and not getattr(args, "monitor", False):
+            try:
+                input("\n[IA] Ejecucion terminada. Pulsa Enter para volver al panel...")
+            except EOFError:
+                pass
+        return (
+            f"Turno {turno['id']} ejecutado por IA ({ia_cmd.split()[0]}, exit {rc}). Pulsa [c] para cerrar.",
+            prompt_path,
+        )
+    pref = "Turno ya en progreso" if already_active else "Turno iniciado"
+    clip_msg = "Prompt copiado al portapapeles" if copied else f"Prompt listo en {prompt_path}"
+    return f"{pref} ({turno['id']}). {clip_msg}; pegalo en tu IA y al terminar pulsa [c].", prompt_path
+
+
 def _panel_handle_start(
     root: Path,
     args: argparse.Namespace,
     omitir_presencia: bool,
     use_push: bool,
     ia_cmd: str,
+    only_resend: bool = False,
 ) -> Tuple[str, Optional[Path]]:
-    """Inicia el turno desde el panel, copia el prompt y lanza IA_CMD si esta definido."""
+    """Inicia el turno (o reenvia a IA si ya esta en progreso para este usuario)."""
     if not args.usuario:
         raise TurnoError("Inicia el panel con --usuario <tu_usuario> para poder iniciar turnos.")
+    cfg = load_config(root)
+    turnos_data = load_turnos(root)
+    activo = find_active_turn(turnos_data)
+    if activo:
+        if activo["responsable"] != args.usuario:
+            raise TurnoError(
+                f"Ya existe un turno en progreso: {activo['id']} (responsable: {activo['responsable']})."
+            )
+        return _send_turn_to_ai(root, cfg, args, activo, ia_cmd, already_active=True)
+
+    if only_resend:
+        raise TurnoError("No hay turno activo para ti aun. Pulsa [i] o [f] para iniciarlo primero.")
+
     has_origin = is_git_repo(root) and has_origin_remote(root)
     ini_args = argparse.Namespace(
         usuario=args.usuario,
@@ -913,20 +980,12 @@ def _panel_handle_start(
         push=use_push and has_origin,
     )
     cmd_iniciar(root, ini_args)
+    cfg = load_config(root)
     turnos_data = load_turnos(root)
     activo = find_active_turn(turnos_data)
     if not activo:
         return "Turno iniciado.", None
-    prompt_path = root / "prompts" / f"prompt_{activo['id']}_{args.usuario}.md"
-    copied = False
-    if prompt_path.exists():
-        copied = copy_to_clipboard(prompt_path.read_text(encoding="utf-8"))
-    if ia_cmd and prompt_path.exists():
-        repo_dir = resolve_project_repo(load_config(root), activo["proyecto"], args.repo_dir)
-        rc = launch_local_ai(ia_cmd, prompt_path, repo_dir)
-        return f"Turno {activo['id']} ejecutado por IA_CMD (exit {rc}). Pulsa [C] para cerrar.", prompt_path
-    clip_msg = "Prompt copiado al portapapeles" if copied else f"Prompt listo en {prompt_path}"
-    return f"Turno {activo['id']} iniciado. {clip_msg}; pegalo en tu IA y al terminar pulsa [C].", prompt_path
+    return _send_turn_to_ai(root, cfg, args, activo, ia_cmd, already_active=False)
 
 
 def cmd_panel(root: Path, args: argparse.Namespace) -> int:
@@ -940,7 +999,10 @@ def cmd_panel(root: Path, args: argparse.Namespace) -> int:
     last_prompt: Optional[Path] = None
     has_origin = is_git_repo(root) and has_origin_remote(root)
     use_push = bool(args.push or args.sync) and has_origin
-    ia_cmd = (args.ia_cmd if args.ia_cmd is not None else os.environ.get("IA_CMD", "")).strip()
+    ia_cmd, ia_label = detect_local_ai_cmd(
+        explicit=args.ia_cmd,
+        sin_ia=getattr(args, "sin_ia", False),
+    )
 
     try:
         while True:
@@ -967,6 +1029,7 @@ def cmd_panel(root: Path, args: argparse.Namespace) -> int:
                 frame_idx=frame_idx,
                 ventana=args.ventana,
                 mensaje=ultimo_mensaje,
+                ia_label=ia_label,
             )
             should_clear = (
                 not args.una_vez
@@ -987,7 +1050,7 @@ def cmd_panel(root: Path, args: argparse.Namespace) -> int:
             else:
                 try:
                     raw_cmd = input(
-                        "Comando [i=iniciar | f=forzar | c=cerrar | a=activar | p=prompt | r/Enter=sync | q=salir]: "
+                        "Comando [i=iniciar | f=forzar | e=enviar IA | c=cerrar | a=activar | p=prompt | r/Enter=sync | q=salir]: "
                     )
                 except EOFError:
                     print("\n[PANEL] Fin de entrada; saliendo.")
@@ -997,7 +1060,7 @@ def cmd_panel(root: Path, args: argparse.Namespace) -> int:
                 if key == "?":
                     ultimo_mensaje = (
                         f"Comando no reconocido '{raw_cmd.strip()}'. "
-                        "Usa: i (iniciar), f (forzar), c (cerrar), a (activar), p (prompt), r/Enter (sync), q (salir)."
+                        "Usa: i (iniciar), f (forzar), e (enviar a IA), c (cerrar), a (activar), p (prompt), r/Enter (sync), q (salir)."
                     )
                     continue
 
@@ -1018,13 +1081,14 @@ def cmd_panel(root: Path, args: argparse.Namespace) -> int:
                     )
                     cmd_activar(root, act_args)
                     ultimo_mensaje = f"Presencia de {args.usuario} actualizada" + (" y subida." if use_push else ".")
-                elif key in ("i", "f"):
+                elif key in ("i", "f", "e"):
                     ultimo_mensaje, last_prompt = _panel_handle_start(
                         root,
                         args,
                         omitir_presencia=(key == "f"),
                         use_push=use_push,
                         ia_cmd=ia_cmd,
+                        only_resend=(key == "e"),
                     )
                 elif key == "p":
                     if last_prompt and last_prompt.exists():
@@ -1294,7 +1358,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_pan = sub.add_parser("panel", help="Muestra panel interactivo en vivo con controles por teclado.")
     p_pan.add_argument("--usuario", help="Resalta tus turnos y habilita [I], [F], [C], [A].")
     p_pan.add_argument("--repo-dir", help="Ruta local al repo del proyecto para pasarla al iniciar/cerrar.")
-    p_pan.add_argument("--ia-cmd", default=None, help="Comando de IA local al pulsar [I]/[F] (usa {prompt_file}).")
+    p_pan.add_argument("--ia-cmd", default=None, help="Comando de IA local al pulsar [i]/[f]/[e] (usa {prompt_file} o stdin).")
+    p_pan.add_argument("--sin-ia", action="store_true", help="No autodetectar CLI de IA; solo copiar prompt al portapapeles.")
     p_pan.add_argument("--sync", action="store_true", help="Sincroniza con origin en cada refresco.")
     p_pan.add_argument("--push", action="store_true", help="Empuja a origin al pulsar [A], [I], [F] o [C].")
     p_pan.add_argument("--intervalo", type=int, default=5, help="Segundos entre refrescos en modo --monitor.")

@@ -31,8 +31,9 @@ Antes de explorar carpetas o buscar en múltiples archivos:
    .\turno.ps1 panel --usuario walter --repo-dir C:\ruta\a\sigps-app --sync --beep
    ```
    Escribe el comando (letra o palabra) y pulsa **Enter**:
-   - **`i` / `iniciar`**: Inicia tu turno (valida equipo activo, prepara la rama QA, genera el prompt compacto, lo copia al portapapeles y lanza `IA_CMD` si lo configuraste en `.env.local`).
-   - **`f` / `forzar`**: Inicia tu turno **sin esperar** a que todos los compañeros estén activos.
+   - **`i` / `iniciar`**: Inicia tu turno (o reenvía el prompt si ya está en progreso), prepara la rama QA, copia el prompt y lanza automáticamente `IA_CMD` o la IA local detectada (`codex`/`claude`/`gemini`).
+   - **`f` / `forzar`**: Inicia tu turno **sin esperar** a que todos los compañeros estén activos (y envía a la IA local; si ya está activo, lo reenvía).
+   - **`e` / `enviar` / `ia`**: Reenvía tu turno activo actual a tu IA local.
    - **`c` / `cerrar`**: Cierra el turno activo, consolida resultados y pasa al siguiente compañero.
    - **`a` / `activar`**: Activa y sube tu presencia (`[ON]`).
    - **`p` / `prompt`**: Copia de nuevo el prompt del turno al portapapeles.
