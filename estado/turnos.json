@@ -1,6 +1,6 @@
 {
   "sprint": "Sprint 2",
-  "actualizado_en": null,
+  "actualizado_en": "2026-11-29T14:52:40-06:00",
   "turnos": [
     {
       "id": "QA-01",
@@ -14,11 +14,11 @@
       ],
       "taiga_ref": "#287",
       "titulo_caso": "Autenticación (credenciales válidas/erróneas y protección de ruta privada)",
-      "estado": "pendiente",
-      "iniciado_en": null,
+      "estado": "en_progreso",
+      "iniciado_en": "2026-11-29T14:52:40-06:00",
       "finalizado_en": null,
       "sha_proyecto": null,
-      "actor_git": null,
+      "actor_git": "W4lterRomero <rh23015@ues.edu.sv>",
       "nota": ""
     },
     {
