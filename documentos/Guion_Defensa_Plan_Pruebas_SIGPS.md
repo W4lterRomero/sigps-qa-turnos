@@ -3,7 +3,7 @@
 ### Diseño de Sistemas II — Universidad de El Salvador (UES · FMO)
 **Ponderación:** 30 % de la asignatura • **Valor:** 100 Puntos (40 Grupales + 60 Individuales)  
 **Equipo:** Proyección Social  
-**Repositorios Oficiales:** `sigps-app` · `sigps-admin-portal` · `sigps-student-portal` · `sigps-qa-turnos`
+**Repositorios Oficiales:** `sigps-app` · `sigps-admin-portal` · `sigps-student-portal` · `sigps-app`
 
 ---
 
@@ -30,7 +30,7 @@ Conforme a las indicaciones oficiales de la cátedra para la jornada de evaluaci
 2. **Completitud del Sistema (8 pts):** Resaltar que los 3 subsistemas (`sigps-app`, `sigps-admin-portal`, `sigps-student-portal`) están integrados y funcionales.
 3. **Calidad y Funcionamiento (10 pts):** Sistema levantado en Docker (`localhost:18080`, `18081`, `18082`) con base de datos PostgreSQL 16 aislada y datos sintéticos representativos (`E-001`, `P-001`).
 4. **Documentación del Segundo Sprint (5 pts):** Portadas, actas, bitácoras y anexos organizados coherentemente en `SYS-01`, `SYS-02` y `SYS-03`.
-5. **Plan de Pruebas y GitHub (9 pts):** Repositorio público (`sigps-qa-turnos`) con los 88 casos de catálogo, scripts automatizados, evidencias de V1/V2 e incidencias documentadas.
+5. **Plan de Pruebas y GitHub (9 pts):** Repositorio público (`sigps-app`) con los 88 casos de catálogo, scripts automatizados, evidencias de V1/V2 e incidencias documentadas.
 
 ### Evaluación Individual (60 Puntos por Integrante)
 * **Desempeño como Tester (15 pts):** Demostrar el diseño y ejecución de los casos asignados, evidenciando el ciclo V1 (detección de defectos), incidencias reportadas y V2 (verificación de corrección).
@@ -154,7 +154,7 @@ Conforme a las indicaciones oficiales de la cátedra para la jornada de evaluaci
 
 #### 1. Contexto del Proyecto (1.5 min)
 > *"Buenas tardes ingeniera. Mi responsabilidad técnica abarcó el núcleo transaccional del Sistema 1 (`sigps-app`): el control de acceso, gestión de usuarios por roles y el ciclo de vida documental desde la inscripción hasta la memoria final.*  
-> *Como Scrum Master, coordiné la sincronización del equipo mediante la herramienta `sigps-qa-turnos` y la gestión del Sprint Backlog en Taiga."*
+> *Como Scrum Master, coordiné la sincronización del equipo mediante la herramienta `sigps-app` y la gestión del Sprint Backlog en Taiga."*
 
 #### 2. Estrategia de Pruebas (1.5 min)
 > *"Estructuré mis pruebas bajo los Cuadrantes **Q1 (Unitarias)** y **Q2 (Integración/Feature)**.*  
@@ -379,7 +379,7 @@ El sistema implementa **Políticas de Autorización de Laravel (*Policies*)** y 
 **Respuesta:**  
 - **Backend (PHP/Laravel):** Se utilizó **PHPUnit** y el entorno de pruebas integrado de Laravel (`Tests\Feature` y `Tests\Unit`), ejecutables mediante el comando `php artisan test`.
 - **Integración y API:** Pruebas automatizadas de endpoints HTTP con assertions sobre códigos de estado, estructura JSON y mutaciones en base de datos.
-- **Herramienta de Sincronización:** El repositorio `sigps-qa-turnos` contiene los scripts de verificación automatizada en Python y Node.js que permiten contrastar los resultados de los 88 casos de prueba contra los tres repositorios clonados.  
+- **Herramienta de Sincronización:** Las suites de pruebas automatizadas en PHPUnit y Node.js se ejecutan de forma nativa en cada repositorio mediante `php artisan test` y `npm test`, permitiendo a cualquier evaluador reproducir los resultados con un solo comando.  
 Cualquier evaluador puede clonar el repositorio, configurar el archivo `.env.local` y correr la suite con un solo comando.
 
 ---
@@ -398,3 +398,46 @@ Sí, esto fue validado en la prueba negativa `QA-INT-26`:
 1. **La importancia de probar temprano (*Shift-Left Testing*):** Descubrir los fallos de concurrencia y encoding en el ciclo V1 confirmó que esperar al final del desarrollo para probar multiplica el costo de corrección.
 2. **Defensa en profundidad:** Validar tanto en frontend como en backend. Las validaciones visuales mejoran la experiencia de usuario, pero solo las validaciones en la capa de modelo y base de datos garantizan la integridad de la información.
 3. **Automatización como catalizador:** Mantener una batería de pruebas automatizadas le dio al equipo la confianza necesaria para aplicar refactorizaciones y correcciones sin temor a romper funcionalidades previamente entregadas.
+
+
+---
+
+## 6. ANÁLISIS ESTRATÉGICO FODA POR SISTEMA
+
+A continuación se presenta el diagnóstico estratégico FODA (Fortalezas, Oportunidades, Debilidades y Amenazas) para cada uno de los tres subsistemas evaluados en el Sprint 2:
+
+---
+
+### 6.1 SYS-01: Sistema Interno UPS (`sigps-app`)
+*Núcleo transaccional de la Unidad de Proyección Social desarrollado en Laravel 11 y PostgreSQL 16.*
+
+| Dimensión | Detalle Estratégico y Técnico |
+|---|---|
+| **Fortalezas (F)** | • Arquitectura MVC madura con Eloquent ORM y control estricto de acceso basado en roles (RBAC: Administrador vs. Auxiliar).<br>• Máquina de estados blindada para el ciclo de vida del servicio social (Inscripción $\rightarrow$ Anteproyecto $\rightarrow$ 50 % $\rightarrow$ Memoria Final).<br>• Amplia batería de pruebas de integración automatizadas en PHPUnit (`tests/Feature/`) con transacciones aisladas que garantizan idempotencia.<br>• Trazabilidad y auditoría completa de marcas de tiempo, usuarios y resoluciones en base de datos PostgreSQL. |
+| **Oportunidades (O)** | • Exposición de una API REST centralizada y documentada para conectar de forma nativa a los otros dos portales en el siguiente sprint.<br>• Integración de firma electrónica institucional para emisión automatizada de certificaciones de servicio social.<br>• Generación de tableros analíticos e indicadores de impacto social para las autoridades universitarias. |
+| **Debilidades (D)** | • Susceptibilidad al problema de consultas N+1 en listados masivos de expedientes si no se implementa carga ansiosa (*Eager Loading* con `with()`).<br>• La exportación institucional de datos quedó condicionada a la recepción de la plantilla oficial definitiva del MINED.<br>• Acceso restringido al personal de red interna, requiriendo configuración de túneles o VPN para soporte remoto. |
+| **Amenazas (A)** | • Modificaciones imprevistas en los reglamentos universitarios o formatos oficiales del MINED que alteren la estructura de datos.<br>• Intentos de inyección de archivos o subidas maliciosas con extensiones falseadas (mitigado en backend con validación por *magic bytes*). |
+
+---
+
+### 6.2 SYS-02: Portal de Coordinadores y Tutores (`sigps-admin-portal`)
+*Entorno administrativo departamental para la asignación docente y flujo multinivel de revisión documental.*
+
+| Dimensión | Detalle Estratégico y Técnico |
+|---|---|
+| **Fortalezas (F)** | • Flujo multinivel secuencial blindado: el sistema impide al coordinador saltarse el dictamen técnico del tutor (*anti-bypass* jerárquico).<br>• Aislamiento estricto de bandejas documentales según la asignación activa de cada docente tutor.<br>• Dictámenes transparentes que exigen justificación obligatoria ante cualquier rechazo u observación de expediente.<br>• Pruebas de integración automatizadas en Laravel que certifican el recorrido del documento entre los tres actores. |
+| **Oportunidades (O)** | • Implementar notificaciones automáticas por correo electrónico cuando un estudiante someta un documento para revisión.<br>• Integración directa con el sistema académico central de la UES para sincronizar la nómina docente y cargas académicas.<br>• Módulo de métricas de cumplimiento sobre tiempos de respuesta de los tutores en emitir dictámenes. |
+| **Debilidades (D)** | • Dependencia directa de la sincronización de estados con el núcleo de Proyección Social.<br>• Complejidad en la gestión de reasignaciones docentes en caliente cuando un expediente ya está en proceso de revisión. |
+| **Amenazas (A)** | • Sobrecarga y cuellos de botella en la bandeja de coordinadores durante los periodos de cierre de ciclo lectivo.<br>• Disparidad de criterios de evaluación entre tutores de distintas carreras por falta de una rúbrica digital estandarizada. |
+
+---
+
+### 6.3 SYS-03: Portal Estudiantil y Autoservicio (`sigps-student-portal`)
+*Portal web público y responsivo para consulta de horas, catálogo de formatos oficiales y apoyo al estudiante.*
+
+| Dimensión | Detalle Estratégico y Técnico |
+|---|---|
+| **Fortalezas (F)** | • Autoservicio sin fricción: el estudiante consulta su avance con su carnet sin contraseñas olvidadas ni inicios de sesión pesados.<br>• Totalmente responsivo y ligero (optimizado desde pantallas móviles de 360px hasta monitores de escritorio).<br>• Catálogo completo de formatos F1 a F8 descargables y checklist de seguimiento con persistencia en `sessionStorage`.<br>• Resiliencia operativa: continúa disponible para los alumnos incluso si la base de datos interna entra en mantenimiento. |
+| **Oportunidades (O)** | • Habilitar la conexión mediante API directa con UPS para actualizar el avance de horas en tiempo real en una siguiente fase.<br>• Conversión a PWA (Progressive Web App) para permitir la consulta y llenado de bitácoras sin conexión a internet.<br>• Prellenado automático de datos del alumno en los formatos PDF antes de su descarga. |
+| **Debilidades (D)** | • El checklist local depende de la caché del navegador (`sessionStorage`): si el alumno cambia de dispositivo, no conserva su avance local.<br>• No cuenta con autenticación individual institucional (se priorizó la consulta pública según PBI original).<br>• No permite al estudiante subir documentos directamente; funciona únicamente como portal de consulta y descarga. |
+| **Amenazas (A)** | • Intentos de consultas automatizadas masivas de carnets (*scraping*), requiriendo limitadores de tasa (*rate limiters*) en el servidor web.<br>• Susceptibilidad a errores de escritura del alumno al ingresar su carnet (mitigado en V2 con sanitización `trim` y mayúsculas). |
