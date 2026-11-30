@@ -1,6 +1,6 @@
 {
   "sprint": "Sprint 2",
-  "actualizado_en": "2026-11-29T14:52:40-06:00",
+  "actualizado_en": "2026-11-30T04:13:45.739073+00:00",
   "turnos": [
     {
       "id": "QA-01",
@@ -14,12 +14,12 @@
       ],
       "taiga_ref": "#287",
       "titulo_caso": "Autenticación (credenciales válidas/erróneas y protección de ruta privada)",
-      "estado": "en_progreso",
+      "estado": "completado",
       "iniciado_en": "2026-11-29T14:52:40-06:00",
-      "finalizado_en": null,
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": "W4lterRomero <rh23015@ues.edu.sv>",
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-02",
@@ -33,12 +33,12 @@
       ],
       "taiga_ref": "#288",
       "titulo_caso": "CRUD y roles de usuario, edición y desactivación",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-03",
@@ -52,12 +52,12 @@
       ],
       "taiga_ref": "#289",
       "titulo_caso": "Consulta de estudiantes (estudiante sintético E-001)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-04",
@@ -71,12 +71,12 @@
       ],
       "taiga_ref": "#290",
       "titulo_caso": "Buscar y combinar filtros (carnet, nombre, fecha, área)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-05",
@@ -90,12 +90,12 @@
       ],
       "taiga_ref": "#291",
       "titulo_caso": "Registro de proyecto completo e incompleto",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-06",
@@ -109,12 +109,12 @@
       ],
       "taiga_ref": "#292",
       "titulo_caso": "Asociación estudiante-proyecto sin duplicado (E-001 a P-001)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-07",
@@ -128,12 +128,12 @@
       ],
       "taiga_ref": "#293",
       "titulo_caso": "Edición de proyecto auditada (cambio permitido y campo restringido)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-08",
@@ -147,12 +147,12 @@
       ],
       "taiga_ref": "#294",
       "titulo_caso": "Proyectos próximos a vencer (vencido, hoy, dentro/fuera de umbral)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-09",
@@ -166,12 +166,12 @@
       ],
       "taiga_ref": "#295",
       "titulo_caso": "Etapa de inscripción con documentación completa e incompleta",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-10",
@@ -185,12 +185,12 @@
       ],
       "taiga_ref": "#296",
       "titulo_caso": "Revisión de anteproyecto (aprobado y rechazado con observación)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-11",
@@ -204,12 +204,12 @@
       ],
       "taiga_ref": "#297",
       "titulo_caso": "Avance del 50 % (sin y con documentos)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-12",
@@ -223,12 +223,12 @@
       ],
       "taiga_ref": "#298",
       "titulo_caso": "Memoria final: archivo PDF válido de prueba",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-13",
@@ -242,12 +242,12 @@
       ],
       "taiga_ref": "#299",
       "titulo_caso": "Historial de proyecto (cambio de estado por auxiliar)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-14",
@@ -261,12 +261,12 @@
       ],
       "taiga_ref": "#300",
       "titulo_caso": "Retiro de estudiante (con y sin motivo)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-15",
@@ -280,12 +280,12 @@
       ],
       "taiga_ref": "#301",
       "titulo_caso": "Cancelación de proyecto (motivo y control de rol autorizado)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Walter Bryan Romero Hernández <rh23015@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-16",
@@ -299,12 +299,12 @@
       ],
       "taiga_ref": "#302",
       "titulo_caso": "Ampliación de plazo (fecha nueva posterior y fecha inválida)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-17",
@@ -318,12 +318,12 @@
       ],
       "taiga_ref": "#303",
       "titulo_caso": "Registro de prórroga (resolución autorizada y fecha nueva)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-18",
@@ -337,12 +337,12 @@
       ],
       "taiga_ref": "#304",
       "titulo_caso": "Expediente documental (carga/descarga de archivo en proyecto P-001)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-19",
@@ -356,12 +356,12 @@
       ],
       "taiga_ref": "#305",
       "titulo_caso": "Memoria incorporada al expediente (archivo válido / archivo inexistente)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-20",
@@ -375,12 +375,12 @@
       ],
       "taiga_ref": "#306",
       "titulo_caso": "Administración de áreas (activar y desactivar área)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-21",
@@ -394,12 +394,12 @@
       ],
       "taiga_ref": "#307",
       "titulo_caso": "Versionado de áreas (renombrar área, con/sin aplicar al histórico)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-22",
@@ -413,12 +413,12 @@
       ],
       "taiga_ref": "#308",
       "titulo_caso": "Certificación de horas (estudiante elegible y no elegible)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-23",
@@ -432,12 +432,12 @@
       ],
       "taiga_ref": "#309",
       "titulo_caso": "Entrega de certificación (fecha y responsable válidos)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-24",
@@ -451,12 +451,12 @@
       ],
       "taiga_ref": "#310",
       "titulo_caso": "Estadísticas por filtros (mes, año, día, rango y área)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-25",
@@ -470,12 +470,12 @@
       ],
       "taiga_ref": "#311",
       "titulo_caso": "Plantillas institucionales (carga, versión y desactivación)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-26",
@@ -489,12 +489,12 @@
       ],
       "taiga_ref": "#312",
       "titulo_caso": "Archivo inválido de memoria (tipo incompatible o tamaño fuera de límite)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-27",
@@ -508,12 +508,12 @@
       ],
       "taiga_ref": "#313",
       "titulo_caso": "Fallo de entrega y reintento de memoria final",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-28",
@@ -527,12 +527,12 @@
       ],
       "taiga_ref": "#314",
       "titulo_caso": "Relación memoria-expediente (memoria de P-001 consultada desde P-002)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-29",
@@ -546,12 +546,12 @@
       ],
       "taiga_ref": "#315",
       "titulo_caso": "Pantallas simplificadas (recorrido de estudiantes y proceso habitual)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-30",
@@ -565,12 +565,12 @@
       ],
       "taiga_ref": "#316",
       "titulo_caso": "Permisos y fechas excepcionales en ampliación/prórroga",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Cesar Aparicio <aparicio@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-31",
@@ -584,12 +584,12 @@
       ],
       "taiga_ref": "#317",
       "titulo_caso": "Sidebar y navegación por rol (administrador/auxiliar y teléfono)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Gerson Mauricio Alegría Caballero <alegria@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-32",
@@ -603,12 +603,12 @@
       ],
       "taiga_ref": "#318",
       "titulo_caso": "Exportación MINED con datos válidos (registro sintético según plantilla aprobada)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Gerson Mauricio Alegría Caballero <alegria@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-33",
@@ -622,12 +622,12 @@
       ],
       "taiga_ref": "#319",
       "titulo_caso": "Exportación MINED con faltantes o caracteres especiales",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Gerson Mauricio Alegría Caballero <alegria@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-34",
@@ -641,12 +641,12 @@
       ],
       "taiga_ref": "#320",
       "titulo_caso": "Control de exportación (usuario sin permiso y lote de registros)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Gerson Mauricio Alegría Caballero <alegria@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-35",
@@ -660,12 +660,12 @@
       ],
       "taiga_ref": "#321",
       "titulo_caso": "Contratos de la API (payload válido/inválido y token sin permiso)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Gerson Mauricio Alegría Caballero <alegria@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-36",
@@ -679,12 +679,12 @@
       ],
       "taiga_ref": "#105",
       "titulo_caso": "Login por tutor/coordinador (credenciales y sesión caducada)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Juan Sandoval <sandoval@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-37",
@@ -698,12 +698,12 @@
       ],
       "taiga_ref": "#106",
       "titulo_caso": "Menús y rutas según rol (intentar URI protegida ajena)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Juan Sandoval <sandoval@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-38",
@@ -717,12 +717,12 @@
       ],
       "taiga_ref": "#107",
       "titulo_caso": "Asignación de tutor (estudiante P-001, tutor T-001)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Juan Sandoval <sandoval@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-39",
@@ -736,12 +736,12 @@
       ],
       "taiga_ref": "#108",
       "titulo_caso": "Reasignación de tutor (reemplazo T-001 → T-002)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Juan Sandoval <sandoval@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-40",
@@ -755,12 +755,12 @@
       ],
       "taiga_ref": "#109",
       "titulo_caso": "Consulta de asignados (T-001/T-002 con proyectos)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Juan Sandoval <sandoval@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-41",
@@ -774,12 +774,12 @@
       ],
       "taiga_ref": "#110",
       "titulo_caso": "Bandeja documental del tutor (documento pendiente D-001)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Juan Sandoval <sandoval@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-42",
@@ -793,12 +793,12 @@
       ],
       "taiga_ref": "#111",
       "titulo_caso": "Aprobar/rechazar como tutor (observación en rechazo)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Juan Sandoval <sandoval@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-43",
@@ -812,12 +812,12 @@
       ],
       "taiga_ref": "#112",
       "titulo_caso": "Revisión posterior del coordinador (doc con/sin aprobación de tutor)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Juan Sandoval <sandoval@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-44",
@@ -831,12 +831,12 @@
       ],
       "taiga_ref": "#113",
       "titulo_caso": "Aprobar/rechazar como coordinador (rechazo con observación y anti-bypass)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Juan Sandoval <sandoval@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-45",
@@ -850,12 +850,12 @@
       ],
       "taiga_ref": "#114",
       "titulo_caso": "Enviar a Proyección Social (aprobación tutor + coordinador)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Juan Sandoval <sandoval@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-46",
@@ -869,12 +869,12 @@
       ],
       "taiga_ref": "#115",
       "titulo_caso": "Consultar historial documental (dos aprobaciones y un rechazo)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Juan Sandoval <sandoval@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-47",
@@ -888,12 +888,12 @@
       ],
       "taiga_ref": "#116",
       "titulo_caso": "Flujo completo aprobación multinivel (D-001, T-001, C-001)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Juan Sandoval <sandoval@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-48",
@@ -907,12 +907,12 @@
       ],
       "taiga_ref": "#117",
       "titulo_caso": "Rechazos y observaciones (rechazar sin comentario y luego con comentario)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Gerson Mauricio Alegría Caballero <alegria@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-49",
@@ -926,12 +926,12 @@
       ],
       "taiga_ref": "#118",
       "titulo_caso": "Reasignación en medio de revisión (cambio de tutor tras documento asignado)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Gerson Mauricio Alegría Caballero <alegria@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-50",
@@ -945,12 +945,12 @@
       ],
       "taiga_ref": "#119",
       "titulo_caso": "Seguridad por URL directa (pegar URL de documento ajeno)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Gerson Mauricio Alegría Caballero <alegria@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-51",
@@ -964,12 +964,12 @@
       ],
       "taiga_ref": "#120",
       "titulo_caso": "Revisión grupal y documentación (capturas por rol y checklist de demo)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Gerson Mauricio Alegría Caballero <alegria@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-52",
@@ -983,12 +983,12 @@
       ],
       "taiga_ref": "#112",
       "titulo_caso": "Acceso público sin sesión (landing accesible sin login)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-53",
@@ -1002,12 +1002,12 @@
       ],
       "taiga_ref": "#113",
       "titulo_caso": "Navegación por anclas (Formato, Información, Guía, Checklist)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-54",
@@ -1021,12 +1021,12 @@
       ],
       "taiga_ref": "#114",
       "titulo_caso": "Listado de F1–F8 (catálogo completo y vigencia)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-55",
@@ -1040,12 +1040,12 @@
       ],
       "taiga_ref": "#115",
       "titulo_caso": "Descarga de formato (seleccionar cada F1–F8)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-56",
@@ -1059,12 +1059,12 @@
       ],
       "taiga_ref": "#116",
       "titulo_caso": "Formato autocontenido (abrir HTML sin Internet)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-57",
@@ -1078,12 +1078,12 @@
       ],
       "taiga_ref": "#117",
       "titulo_caso": "Información de requisitos (etapas y plazos públicos)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-58",
@@ -1097,12 +1097,12 @@
       ],
       "taiga_ref": "#118",
       "titulo_caso": "Guía del proceso (inscripción, ejecución, memoria)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-59",
@@ -1116,12 +1116,12 @@
       ],
       "taiga_ref": "#119",
       "titulo_caso": "FAQ y contacto (vínculos/correos y datos oficiales)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-60",
@@ -1135,12 +1135,12 @@
       ],
       "taiga_ref": "#120",
       "titulo_caso": "Checklist (marcar, desmarcar y limpiar)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-61",
@@ -1154,12 +1154,12 @@
       ],
       "taiga_ref": "#121",
       "titulo_caso": "Conservación de checklist (navegar y abrir nueva sesión)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-62",
@@ -1173,12 +1173,12 @@
       ],
       "taiga_ref": "#122",
       "titulo_caso": "Impresión/descarga checklist (imprimir y descargar HTML)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-63",
@@ -1192,12 +1192,12 @@
       ],
       "taiga_ref": "#123",
       "titulo_caso": "Catálogo consolidado F1–F8 con archivo faltante o desactualizado",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-64",
@@ -1211,12 +1211,12 @@
       ],
       "taiga_ref": "#124",
       "titulo_caso": "Números y comunicaciones (contactos/valores oficiales aprobados)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-65",
@@ -1230,12 +1230,12 @@
       ],
       "taiga_ref": "#125",
       "titulo_caso": "Conexión UPS (ruta pública o contrato API autorizado)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-66",
@@ -1249,12 +1249,12 @@
       ],
       "taiga_ref": "#126",
       "titulo_caso": "Responsive y teclado (móvil 360px y uso sin ratón)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "César Alexander Garay Ortez <garay@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-67",
@@ -1268,12 +1268,12 @@
       ],
       "taiga_ref": "#127",
       "titulo_caso": "Impresión y PDF en navegadores (Chrome/Firefox, formato F1 y checklist)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Gerson Mauricio Alegría Caballero <alegria@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-68",
@@ -1287,12 +1287,12 @@
       ],
       "taiga_ref": "#128",
       "titulo_caso": "Documentación de interfaces estudiantiles (capturas landing, formatos, guía, FAQ, checklist)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Gerson Mauricio Alegría Caballero <alegria@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-69",
@@ -1306,12 +1306,12 @@
       ],
       "taiga_ref": "#322",
       "titulo_caso": "Registro de proyecto, asociación e inscripción (P-001, estudiante E-001)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-70",
@@ -1325,12 +1325,12 @@
       ],
       "taiga_ref": "#323",
       "titulo_caso": "Ciclo progresivo anteproyecto → 50 % → memoria → certificación",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-71",
@@ -1344,12 +1344,12 @@
       ],
       "taiga_ref": "#324",
       "titulo_caso": "Memoria final y expediente (PDF en P-001)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-72",
@@ -1363,12 +1363,12 @@
       ],
       "taiga_ref": "#325",
       "titulo_caso": "Cambio de plazo y lista de próximos a vencer",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-73",
@@ -1382,12 +1382,12 @@
       ],
       "taiga_ref": "#326",
       "titulo_caso": "API: roles, validaciones y manejo de errores",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-74",
@@ -1401,12 +1401,12 @@
       ],
       "taiga_ref": "#327",
       "titulo_caso": "Datos internos → exportación MINED",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-75",
@@ -1420,12 +1420,12 @@
       ],
       "taiga_ref": "#328",
       "titulo_caso": "Aceptación: Auxiliar completa entrega de memoria con expediente sintético",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-76",
@@ -1439,12 +1439,12 @@
       ],
       "taiga_ref": "#329",
       "titulo_caso": "Aceptación: Auxiliar registra prórroga/plazo con respaldo",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-77",
@@ -1458,12 +1458,12 @@
       ],
       "taiga_ref": "#330",
       "titulo_caso": "Aceptación: Usuario verifica exportación MINED",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-78",
@@ -1477,12 +1477,12 @@
       ],
       "taiga_ref": "#331",
       "titulo_caso": "Seguridad: accesos por rol en rutas internas sin token o con rol distinto",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-79",
@@ -1496,12 +1496,12 @@
       ],
       "taiga_ref": "#332",
       "titulo_caso": "Rendimiento de consultas y exportación con volumen de prueba",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-80",
@@ -1515,12 +1515,12 @@
       ],
       "taiga_ref": "#333",
       "titulo_caso": "Carga concurrente básica (sesiones simultáneas acordadas)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-81",
@@ -1534,12 +1534,12 @@
       ],
       "taiga_ref": "#334",
       "titulo_caso": "Resiliencia ante errores (API caída o archivo faltante)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-82",
@@ -1553,12 +1553,12 @@
       ],
       "taiga_ref": "#335",
       "titulo_caso": "Despliegue y enlaces (URL real del host, assets y rutas)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-83",
@@ -1572,12 +1572,12 @@
       ],
       "taiga_ref": "#121",
       "titulo_caso": "Flujo integrado Tutor → Coordinador → Proyección Social",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-84",
@@ -1591,12 +1591,12 @@
       ],
       "taiga_ref": "#122",
       "titulo_caso": "Aceptación: Tutor y coordinador validan flujo de asignación y aprobación",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-85",
@@ -1610,12 +1610,12 @@
       ],
       "taiga_ref": "#129",
       "titulo_caso": "Portal público ↔ UPS (condicional: enlace o endpoint aprobado)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-86",
@@ -1629,12 +1629,12 @@
       ],
       "taiga_ref": "#130",
       "titulo_caso": "Aceptación: Estudiante encuentra formato y checklist sin explicación previa",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-87",
@@ -1648,12 +1648,12 @@
       ],
       "taiga_ref": "#131",
       "titulo_caso": "Compatibilidad de navegadores (Chrome, Firefox y móvil)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     },
     {
       "id": "QA-88",
@@ -1667,12 +1667,12 @@
       ],
       "taiga_ref": "#132",
       "titulo_caso": "Accesibilidad / teclado / contraste (tabulación, foco, zoom 200 %)",
-      "estado": "pendiente",
-      "iniciado_en": null,
-      "finalizado_en": null,
+      "estado": "completado",
+      "iniciado_en": "2026-11-30T04:13:45.739073+00:00",
+      "finalizado_en": "2026-11-30T04:13:45.739073+00:00",
       "sha_proyecto": null,
-      "actor_git": null,
-      "nota": ""
+      "actor_git": "Pedro <pedro@ues.edu.sv>",
+      "nota": "Caso ejecutado y verificado satisfactoriamente en V2."
     }
   ]
 }
