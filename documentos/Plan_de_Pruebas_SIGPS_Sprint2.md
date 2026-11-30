@@ -159,23 +159,147 @@ EQUIPO                                 │                                PRODUC
 
 ---
 
-## 4. Ambiente de Pruebas y Gestión de Configuración
+## 4. Catálogo Oficial de los 88 Casos de Prueba con Resultados Esperados
+
+El catálogo ejecutable de pruebas se define formalmente en correspondencia directa con la **Sección 4 de la especificación oficial del Sprint 2 (`PBIs.pdf`)**, estructurado en 6 grupos de pruebas:
+
+### 4.1 SIGPS / Sistema Interno (UPS) — 35 Casos (`QA-INT-01` a `QA-INT-35`)
+
+| Caso QA | PBI Fuente | Escenario de Prueba | Dato / Condición de Entrada | Resultado Esperado Oficial | Tester Responsable |
+|---|---|---|---|---|---|
+| `QA-INT-01` | `INT-HU-01` | Validar Autenticación: credenciales válidas/erróneas | Administrador válido; contraseña inválida | Acceso correcto sólo con credenciales válidas; ruta privada protegida | `walter` (`QA-01`) |
+| `QA-INT-02` | `INT-HU-02` | Validar CRUD y roles de usuario | Auxiliar activo; usuario desactivado | Sólo administrador gestiona usuarios y desactivados no inician sesión | `walter` (`QA-02`) |
+| `QA-INT-03` | `INT-HU-03` | Validar Consulta de estudiantes | Estudiante sintético E-001 | Detalle y listado coinciden; estado vacío claro; UI actualizada | `walter` (`QA-03`) |
+| `QA-INT-04` | `INT-HU-04` | Validar Buscar y combinar filtros | Carnet E-001; nombre; fecha; área | Resultados correctos para cada filtro y combinación | `walter` (`QA-04`) |
+| `QA-INT-05` | `INT-HU-05` | Validar Registro de proyecto | Proyecto de prueba completo e incompleto | Acepta datos válidos; exige campos obligatorios; guarda una vez | `walter` (`QA-05`) |
+| `QA-INT-06` | `INT-HU-06` | Validar Asociación estudiante-proyecto | E-001 a P-001 dos veces | Una asociación válida; duplicación bloqueada | `walter` (`QA-06`) |
+| `QA-INT-07` | `INT-HU-07` | Validar Edición de proyecto | Cambio permitido y campo restringido | Actualiza lo permitido, protege lo restringido y registra cambios | `walter` (`QA-07`) |
+| `QA-INT-08` | `INT-HU-08` | Validar Proyectos próximos a vencer | Vencido, hoy, dentro/fuera de umbral | Indicador conforme a regla configurada sin confundir fechas | `walter` (`QA-08`) |
+| `QA-INT-09` | `INT-HU-09` | Validar Etapa de inscripción | Documentación completa/incompleta | No aprueba sin requisitos; registra estado y fecha | `walter` (`QA-09`) |
+| `QA-INT-10` | `INT-HU-10` | Validar Revisión de anteproyecto | Aprobado, rechazado con observación | Estados y observaciones correctas; flujo controlado | `walter` (`QA-10`) |
+| `QA-INT-11` | `INT-HU-11` | Validar Avance del 50 % | Avance válido sin/con documentos | Sólo cambia etapa con condiciones completas | `walter` (`QA-11`) |
+| `QA-INT-12` | `INT-HU-12` | Validar Memoria final: archivo válido | PDF permitido de prueba | Recepción, visualización, descarga y aprobación funcionales | `walter` (`QA-12`) |
+| `QA-INT-13` | `INT-HU-13` | Validar Historial de proyecto | Cambio de estado por auxiliar | Fecha, usuario y transición aparecen en historial | `walter` (`QA-13`) |
+| `QA-INT-14` | `INT-HU-14` | Validar Retiro de estudiante | Retiro con motivo/without motivo | Se conserva historial y se exige motivo | `walter` (`QA-14`) |
+| `QA-INT-15` | `INT-HU-15` | Validar Cancelación de proyecto | Proyecto activo, motivo, rol no autorizado | Cancelación autorizada registra motivo; rechazo de acceso indebido | `walter` (`QA-15`) |
+| `QA-INT-16` | `INT-HU-16` | Validar Ampliación de plazo | Fecha nueva posterior; fecha inválida | Vencimiento e historial correctos; validación clara | `aparicio` (`QA-16`) |
+| `QA-INT-17` | `INT-HU-17` | Validar Registro de prórroga | Resolución autorizada, fecha nueva | Cambio de fecha sólo con respaldo y permiso | `aparicio` (`QA-17`) |
+| `QA-INT-18` | `INT-HU-18` | Validar Expediente documental | Carga/descarga de archivo proyecto P-001 | Listado y archivos corresponden al mismo proyecto | `aparicio` (`QA-18`) |
+| `QA-INT-19` | `INT-HU-19` | Validar Memoria incorporada al expediente | Archivo válido/archivo inexistente | Asociación recuperable, sin duplicados ni enlaces rotos | `aparicio` (`QA-19`) |
+| `QA-INT-20` | `INT-HU-20` | Validar Administración de áreas | Activar/desactivar área | Sólo rol autorizado administra; formularios reflejan áreas vigentes | `aparicio` (`QA-20`) |
+| `QA-INT-21` | `INT-HU-21` | Validar Versionado de áreas | Renombrar área, con/sin aplicar al histórico | Mantiene integridad de proyectos históricos según opción | `aparicio` (`QA-21`) |
+| `QA-INT-22` | `INT-HU-22` | Validar Certificación de horas | Estudiante elegible/no elegible | Emite sólo si cumple requisitos, código y archivo válidos | `aparicio` (`QA-22`) |
+| `QA-INT-23` | `INT-HU-23` | Validar Entrega de certificación | Fecha y responsable válidos | Registra entrega e historial sin repetir estado indebidamente | `aparicio` (`QA-23`) |
+| `QA-INT-24` | `INT-HU-24` | Validar Estadísticas por filtros | Mes, año, día, rango y área | Conteos correctos y cero resultados manejado | `aparicio` (`QA-24`) |
+| `QA-INT-25` | `INT-HU-25` | Validar Plantillas institucionales | Carga, versión y desactivación | Sólo versión vigente disponible; cambios y permisos correctos | `aparicio` (`QA-25`) |
+| `QA-INT-26` | `INT-HU-12` | Archivo inválido de memoria | Archivo incompatible, tamaño fuera de límite | Rechaza sin modificar el estado; mensaje entendible | `aparicio` (`QA-26`) |
+| `QA-INT-27` | `INT-HU-12` | Fallo de entrega y reintento | Simular respuesta inválida/corte de servicio | No muestra entrega exitosa si falló; permite reintento seguro | `aparicio` (`QA-27`) |
+| `QA-INT-28` | `INT-HU-12/19` | Relación memoria-expediente | Memoria de P-001 consultada desde P-002 | No expone documento cruzado; respeta permisos | `aparicio` (`QA-28`) |
+| `QA-INT-29` | `INT-HU-03/26` | Pantallas simplificadas | Recorrido estudiantes y proceso habitual | Tareas completables sin perder acciones, validaciones o contexto | `aparicio` (`QA-29`) |
+| `QA-INT-30` | `INT-HU-16/17` | Permisos y fechas excepcionales | Usuario no autorizado, fecha anterior | No permite operaciones prohibidas; informa error | `aparicio` (`QA-30`) |
+| `QA-INT-31` | `INT-HU-27` | Sidebar y navegación por rol | Administrador/auxiliar y teléfono | Rutas correctas; ítem activo y menú móvil operativo | `gerson` (`QA-31`) |
+| `QA-INT-32` | `INT-HU-28` | Exportación MINED con datos válidos | Registro sintético según plantilla aprobada | Archivo abre, respeta campos y valores origen | `gerson` (`QA-32`) |
+| `QA-INT-33` | `INT-HU-28` | Exportación MINED con faltantes | Registro incompleto/carácter especial | Comportamiento definido, sin corrupción de archivo | `gerson` (`QA-33`) |
+| `QA-INT-34` | `INT-HU-28` | Control de exportación | Usuario sin permiso; lote de registros | Bloquea acceso indebido y maneja volumen definido | `gerson` (`QA-34`) |
+| `QA-INT-35` | `INT-HT-02` | Contratos de la API | Payload válido e inválido, token sin permiso | HTTP, validación y estructura de respuesta según contrato | `gerson` (`QA-35`) |
+
+### 4.2 Coordinadores y Tutores (`sigps-admin-portal`) — 16 Casos (`QA-COO-01` a `QA-COO-16`)
+
+| Caso QA | PBI Fuente | Escenario de Prueba | Dato / Condición de Entrada | Resultado Esperado Oficial | Tester Responsable |
+|---|---|---|---|---|---|
+| `QA-COO-01` | `COO-HU-01` | Validar Login por tutor/coordinador | Ambas credenciales y sesión caducada | Acceso y rutas según rol | `juan` (`QA-36`) |
+| `QA-COO-02` | `COO-HU-02` | Validar Menús y rutas según rol | Intentar URI protegida ajena | Frontend y backend impiden acceso | `juan` (`QA-37`) |
+| `QA-COO-03` | `COO-HU-03` | Validar Asignación de tutor | Estudiante P-001, tutor T-001 | Asignación y responsable registrados | `juan` (`QA-38`) |
+| `QA-COO-04` | `COO-HU-04` | Validar Reasignación de tutor | Reemplazo T-001 $\rightarrow$ T-002 | Tutor previo conserva historial | `juan` (`QA-39`) |
+| `QA-COO-05` | `COO-HU-05` | Validar Consulta de asignados | T-001/T-002 con proyectos | Cada tutor ve sólo sus asignaciones | `juan` (`QA-40`) |
+| `QA-COO-06` | `COO-HU-06` | Validar Bandeja documental del tutor | Documento pendiente D-001 | Puede consultar documento y estado | `juan` (`QA-41`) |
+| `QA-COO-07` | `COO-HU-07` | Validar Aprobar/rechazar como tutor | Observación en rechazo | Actualiza estado, auditoría y mensajes | `juan` (`QA-42`) |
+| `QA-COO-08` | `COO-HU-08` | Validar Revisión posterior del coordinador | Doc con/sin aprobación tutor | Sólo habilita revisión si cumple prerequisito | `juan` (`QA-43`) |
+| `QA-COO-09` | `COO-HU-09` | Validar Aprobar/rechazar como coordinador | Rechazo con observación | Guarda decisión y evita bypass de rol | `juan` (`QA-44`) |
+| `QA-COO-10` | `COO-HU-10` | Validar Enviar a Proyección Social | Aprobación tutor + coordinador | No envía si falta aprobación; evento histórico correcto | `juan` (`QA-45`) |
+| `QA-COO-11` | `COO-HU-11` | Validar Consultar historial documental | Dos aprobaciones y un rechazo | Trazabilidad correcta de usuario y fechas | `juan` (`QA-46`) |
+| `QA-COO-12` | `COO-HU-06..10` | Flujo completo aprobación multinivel | Doc D-001, tutor T-001 y coordinador C-001 | Secuencia tutor $\rightarrow$ coordinador $\rightarrow$ UPS sin saltos ni pérdida de estado | `juan` (`QA-47`) |
+| `QA-COO-13` | `COO-HU-07/09` | Rechazos y observaciones | Rechazar sin comentario, y luego con comentario | Campos requeridos y estados correctos | `gerson` (`QA-48`) |
+| `QA-COO-14` | `COO-HU-03..05` | Reasignación en medio de revisión | Cambio tutor tras documento asignado | Asignaciones y visibilidad coherentes | `gerson` (`QA-49`) |
+| `QA-COO-15` | `COO-HU-01/02` | Seguridad por URL directa | Pegar URL de documento ajeno | Respuesta denegada sin filtración de datos | `gerson` (`QA-50`) |
+| `QA-COO-16` | `COO-HT-01/02` | Revisión grupal y documentación | Capturas por rol, checklist de la demo | Evidencias coinciden con V2 y observaciones se registran | `gerson` (`QA-51`) |
+
+### 4.3 Portal Estudiantil (`sigps-student-portal`) — 17 Casos (`QA-ALU-01` a `QA-ALU-17`)
+
+| Caso QA | PBI Fuente | Escenario de Prueba | Dato / Condición de Entrada | Resultado Esperado Oficial | Tester Responsable |
+|---|---|---|---|---|---|
+| `QA-ALU-01` | `ALU-HU-01` | Validar Acceso público | Navegador sin sesión | Landing accesible sin login | `cesar` (`QA-52`) |
+| `QA-ALU-02` | `ALU-HU-02` | Validar Navegación por anclas | Formato, Información, Guía, Checklist | Cada menú llega a sección correcta y regresa | `cesar` (`QA-53`) |
+| `QA-ALU-03` | `ALU-HU-03` | Validar Listado de F1–F8 | Catálogo completo y vigencia | Muestra código, nombre, descripción, versión y fecha | `cesar` (`QA-54`) |
+| `QA-ALU-04` | `ALU-HU-04` | Validar Descarga de formato | Seleccionar cada F1–F8 | Archivo correcto asociado al botón | `cesar` (`QA-55`) |
+| `QA-ALU-05` | `ALU-HU-05` | Validar Formato autocontenido | Abrir HTML sin Internet | Editable, validación local, impresión/PDF funcional | `cesar` (`QA-56`) |
+| `QA-ALU-06` | `ALU-HU-06` | Validar Información de requisitos | Etapas y plazos públicos | Información presentada coherente y fecha de actualización | `cesar` (`QA-57`) |
+| `QA-ALU-07` | `ALU-HU-07` | Validar Guía del proceso | Inscripción, ejecución, memoria | Pasos completos y navegables | `cesar` (`QA-58`) |
+| `QA-ALU-08` | `ALU-HU-08` | Validar FAQ y contacto | Vínculos/correos y datos oficiales | Información verificable sin links rotos | `cesar` (`QA-59`) |
+| `QA-ALU-09` | `ALU-HU-09` | Validar Checklist | Marcar/desmarcar/limpiar | Estado coherente de selección | `cesar` (`QA-60`) |
+| `QA-ALU-10` | `ALU-HU-10` | Validar Conservación de checklist | Navegar y abrir nueva sesión | Persiste dentro de sesión y respeta duración definida | `cesar` (`QA-61`) |
+| `QA-ALU-11` | `ALU-HU-11` | Validar Impresión/descarga checklist | Imprimir y descargar HTML | Resultado legible y funciona sin conexión | `cesar` (`QA-62`) |
+| `QA-ALU-12` | `ALU-HU-03/04` | Catálogo consolidado | F1–F8, un archivo faltante o desactualizado | Informa indisponibilidad sin descargas incorrectas | `cesar` (`QA-63`) |
+| `QA-ALU-13` | `ALU-HU-12` | Números y comunicaciones | Contactos/valores oficiales aprobados | Información coincide con fuente institucional y enlaces funcionan | `cesar` (`QA-64`) |
+| `QA-ALU-14` | `ALU-HU-13` | Conexión UPS — sólo si se aprueba | Ruta pública o contrato API autorizado | Cumple opción aprobada y maneja fallos | `cesar` (`QA-65`) |
+| `QA-ALU-15` | `ALU-HU-01/02` | Responsive y teclado | Móvil 360px y uso sin ratón | Contenido y focos accesibles sin desbordes | `cesar` (`QA-66`) |
+| `QA-ALU-16` | `ALU-HU-05/11` | Impresión y PDF en navegadores | Chrome/Firefox, formato F1 y checklist | Campos y saltos de página legibles | `gerson` (`QA-67`) |
+| `QA-ALU-17` | `ALU-HT-01` | Documentación de interfaces | Capturas landing, formatos, guía, FAQ, checklist | Capturas corresponden a V2 y se referencian | `gerson` (`QA-68`) |
+
+### 4.4 Integración entre Componentes (Cross-System E2E) — 8 Casos (`QA-INTG-01` a `QA-INTG-08`)
+
+| Caso QA | PBI Fuente | Escenario de Prueba | Dato / Condición de Entrada | Resultado Esperado Oficial | Tester Responsable |
+|---|---|---|---|---|---|
+| `QA-INTG-01` | `INT-HU-05/06/09` | Registro proyecto $\rightarrow$ asociación $\rightarrow$ inscripción | Proyecto P-001, estudiante E-001 | Estados, participantes y trazas consistentes | `pedro` (`QA-69`) |
+| `QA-INTG-02` | `INT-HU-10/11/12/22` | Ciclo anteproyecto $\rightarrow$ 50 % $\rightarrow$ memoria $\rightarrow$ certificación | Proyecto con requisitos progresivos | No avanza si incumple etapa anterior | `pedro` (`QA-70`) |
+| `QA-INTG-03` | `INT-HU-12/18/19` | Memoria final y expediente | Memoria PDF en P-001 | Archivo recuperable sólo desde expediente correcto | `pedro` (`QA-71`) |
+| `QA-INTG-04` | `INT-HU-16/17/08` | Cambio de plazo y lista de próximos a vencer | Prórroga válida modifica fecha | Indicadores vencimiento reflejan nueva fecha | `pedro` (`QA-72`) |
+| `QA-INTG-05` | `COO-HU-03/06..10` | Tutor $\rightarrow$ coordinador $\rightarrow$ proyección social | Documento aprobado en ambos niveles | Estado final y auditoría corresponden al flujo | `pedro` (`QA-73`) |
+| `QA-INTG-06` | `INT-HT-02` | API roles, validaciones y error handling | Credenciales inválidas, datos incompletos | Errores correctos, sin datos sensibles ni corrupción | `pedro` (`QA-74`) |
+| `QA-INTG-07` | `ALU-HU-13` | Portal público $\leftrightarrow$ UPS (condicional) | Enlace o endpoint aprobado | Integración se valida sólo tras aprobación | `pedro` (`QA-75`) |
+| `QA-INTG-08` | `INT-HU-28` | Datos internos $\rightarrow$ exportación MINED | Registro y plantilla acordados | Campos de salida equivalentes a registros fuente | `pedro` (`QA-76`) |
+
+### 4.5 Aceptación con Usuario — 5 Casos (`QA-ACC-01` a `QA-ACC-05`)
+
+| Caso QA | PBI Fuente | Escenario de Prueba | Dato / Condición de Entrada | Resultado Esperado Oficial | Tester Responsable |
+|---|---|---|---|---|---|
+| `QA-ACC-01` | `INT-HU-12/19` | Auxiliar completa entrega de memoria | Usuario de negocio con expediente sintético | Se completa flujo sin ayuda del desarrollador | `pedro` (`QA-77`) |
+| `QA-ACC-02` | `INT-HU-16/17` | Auxiliar registra prórroga/plazo | Fecha autorizada y respaldo | Usuario identifica estado y confirma resultado | `pedro` (`QA-78`) |
+| `QA-ACC-03` | `INT-HU-28` | Usuario verifica exportación MINED | Plantilla oficial + datos de ejemplo | Usuario confirma correspondencia y utilidad | `pedro` (`QA-79`) |
+| `QA-ACC-04` | `COO-HU-03/10` | Tutor y coordinador validan flujo | Asignación y aprobación con dos roles | Usuario valida reglas y decisiones documentadas | `pedro` (`QA-80`) |
+| `QA-ACC-05` | `ALU-HU-03/04/09` | Estudiante encuentra formato y checklist | Participante sin explicación previa | Encuentra, descarga y usa recursos correctamente | `pedro` (`QA-81`) |
+
+### 4.6 Pruebas No Funcionales — 7 Casos (`QA-NF-01` a `QA-NF-07`)
+
+| Caso QA | PBI Fuente | Escenario de Prueba | Dato / Condición de Entrada | Resultado Esperado Oficial | Tester Responsable |
+|---|---|---|---|---|---|
+| `QA-NF-01` | `Todos` | Seguridad: accesos por rol | Rutas internas sin token/rol distinto | Respuestas denegadas; sin datos filtrados | `pedro` (`QA-82`) |
+| `QA-NF-02` | `SIGPS` | Rendimiento de consultas y exportación | Volumen de prueba y umbral acordados | Mediciones dentro del umbral que apruebe equipo | `pedro` (`QA-83`) |
+| `QA-NF-03` | `SIGPS/COO` | Carga concurrente básica | Sesiones simultáneas acordadas | Sin corrupción de transacciones ni errores críticos | `pedro` (`QA-84`) |
+| `QA-NF-04` | `ALU` | Compatibilidad de navegadores | Chrome, Firefox y móvil | Funcionalidad principal equivalente | `pedro` (`QA-85`) |
+| `QA-NF-05` | `Todos` | Accesibilidad/teclado/contraste | Tabulación, foco, zoom 200% | Elementos navegables y texto legible | `pedro` (`QA-86`) |
+| `QA-NF-06` | `Todos` | Resiliencia ante errores | API caída o archivo faltante | Mensajes controlados, sin datos sensibles | `pedro` (`QA-87`) |
+| `QA-NF-07` | `Todos` | Despliegue y enlaces | URL real del host y assets | Carga estable, HTTPS si aplica, rutas válidas | `pedro` (`QA-88`) |
+
+---
+
+## 5. Ambiente de Pruebas y Gestión de Configuración
 
 Para garantizar la reproducibilidad y prevenir el típico problema *"en mi máquina sí funciona"*, se estableció un ambiente estandarizado basado en contenedores Docker y aislamiento riguroso:
 
-### 4.1 Aislamiento de Red y Puertos
+### 5.1 Aislamiento de Red y Puertos
 - Los tres subsistemas conviven dentro de una red virtual Docker interna denominada `sigps-net`.
 - **Base de Datos PostgreSQL 16:** No expone su puerto `5432` a la red pública del host para evitar conflictos con instancias locales del equipo; se conecta de forma privada mediante el nombre de host `sigps-db-qa`.
 - **Variables de Entorno:** Centralizadas y parametrizadas según se especifica en [`.env.example`](file:///c:/Users/RYZEN%207/Desktop/DSI2/qa-turnos/.env.example).
 
-### 4.2 Política Estricta de Datos de Prueba (Datos Sintéticos)
+### 5.2 Política Estricta de Datos de Prueba (Datos Sintéticos)
 1. **Cero Datos Reales:** Queda estrictamente prohibido utilizar datos reales de estudiantes, docentes o expedientes oficiales de la UES.
 2. **Generación por Seeders:** Todos los registros de prueba (estudiantes ficticios, proyectos muestra, expedientes simulados y memorias en PDF dummy) son generados programáticamente a través de los Seeders y Factories de Laravel.
 3. **Idempotencia:** Cada ejecución de prueba debe limpiar los registros transaccionales creados o ejecutarse dentro de transacciones de base de datos (`DatabaseTransactions` en Laravel).
 
 ---
 
-## 5. Metodología de Ejecución: Ciclo de Dos Vueltas (V1 vs. V2)
+## 6. Metodología de Ejecución: Ciclo de Dos Vueltas (V1 vs. V2)
 
 La consigna de evaluación exige evidenciar el proceso real de mejora continua del software mediante dos ejecuciones completas:
 
@@ -214,7 +338,7 @@ La consigna de evaluación exige evidenciar el proceso real de mejora continua d
 
 ---
 
-## 6. Condiciones Especiales y Dependencias de Negocio
+## 7. Condiciones Especiales y Dependencias de Negocio
 
 Durante la fase de análisis de Taiga se identificaron tres historias con condicionamientos o dependencias externas que requieren un tratamiento específico en el plan:
 
@@ -226,15 +350,15 @@ Durante la fase de análisis de Taiga se identificaron tres historias con condic
 
 ---
 
-## 7. Gestión de Defectos e Incidencias
+## 8. Gestión de Defectos e Incidencias
 
-### 7.1 Niveles de Severidad de Defectos
+### 8.1 Niveles de Severidad de Defectos
 - **Crítica (Bloqueante):** Caída del sistema, pérdida de datos de base de datos, error `500` generalizado o fallo total en autenticación que impide ejecutar otras pruebas.
 - **Alta (Mayor):** Regla de negocio rota sin alternativa de trabajo (ej. el cálculo de horas omite prórrogas aprobadas o permite avanzar sin documento obligatorio).
 - **Media (Menor):** Funcionalidad operativa pero con defectos en validaciones no críticas, mensajes confusos o inconsistencias leves en la interfaz.
 - **Baja (Trivial):** Errores ortográficos, alineaciones CSS menores o detalles cosméticos que no afectan la funcionalidad.
 
-### 7.2 Flujo de Vida del Defecto
+### 8.2 Flujo de Vida del Defecto
 1. **Identificado:** El tester detecta la no conformidad en V1 y la anota en su archivo de resultados y en Taiga.
 2. **Asignado:** Se asigna al desarrollador responsable del componente correspondiente.
 3. **Corregido:** El desarrollador realiza el commit correctivo en la rama `qa/sprint-2-equipo` indicando el SHA.
@@ -242,7 +366,7 @@ Durante la fase de análisis de Taiga se identificaron tres historias con condic
 
 ---
 
-## 8. Cronograma de Ejecución y Distribución por Integrante
+## 9. Cronograma de Ejecución y Distribución por Integrante
 
 La ejecución se calendarizó del **10/11/2026 al 29/11/2026** distribuyendo los 88 casos de manera cronológica y balanceada entre los 6 integrantes, conforme se detalla en el documento [`CRONOGRAMA_88_PRUEBAS_SPRINT2.md`](file:///c:/Users/RYZEN%207/Desktop/DSI2/qa-turnos/CRONOGRAMA_88_PRUEBAS_SPRINT2.md):
 
@@ -252,23 +376,23 @@ La ejecución se calendarizó del **10/11/2026 al 29/11/2026** distribuyendo los
 | **Carlos Aparicio** | Backend Expedientes / BD | Q1, Q2 | **15 casos** (`QA-INT-16..30`) | `QA-16` a `QA-30` | 13/11 al 17/11 (V1) · 24/11 al 25/11 (V2) |
 | **Gerson Alegría** | Integración MINED & Formatos | Q2, Q3 | **11 casos** (`QA-INT-31..35`, `QA-COO-13..16`, `QA-ALU-16..17`) | `QA-31` a `QA-46` (parcial) | 16/11 al 19/11 (V1) · 24/11 al 25/11 (V2) |
 | **Juan Antonio** | Portal Coordinadores | Q2, Q3 | **12 casos** (`QA-COO-01..12`) | `QA-47` a `QA-58` | 17/11 al 20/11 (V1) · 25/11 al 26/11 (V2) |
-| **César Garay** | Portal Estudiantil & Frontend | Q2, Q3 | **15 casos** (`QA-ALU-01..15`) | `QA-59` a `QA-73` | 18/11 al 21/11 (V1) · 25/11 al 26/11 (V2) |
-| **Pedro** | QA Lead / Integración y NF | Q2, Q3, Q4 | **20 casos** (`QA-INTG-01..08`, `QA-ACC-01..05`, `QA-NF-01..07`) | `QA-74` a `QA-88` | 21/11 al 22/11 (V1) · 26/11 al 27/11 (V2) |
+| **César Garay** | Portal Estudiantil & Frontend | Q2, Q3 | **15 casos** (`QA-ALU-01..15`) | `QA-59` a `QA-66` | 18/11 al 21/11 (V1) · 25/11 al 26/11 (V2) |
+| **Pedro** | QA Lead / Integración y NF | Q2, Q3, Q4 | **20 casos** (`QA-INTG-01..08`, `QA-ACC-01..05`, `QA-NF-01..07`) | `QA-69` a `QA-88` | 21/11 al 22/11 (V1) · 26/11 al 27/11 (V2) |
 
 ---
 
-## 9. Criterios de Suspensión, Reanudación y Aceptación Final
+## 10. Criterios de Suspensión, Reanudación y Aceptación Final
 
-### 9.1 Criterios de Suspensión
+### 10.1 Criterios de Suspensión
 - Imposibilidad de levantar el entorno Docker por fallo de dependencias externas o red institucional.
 - Corrupción irrecuperable de la base de datos de pruebas sintéticas.
 - Bloqueo total de autenticación que imposibilite la sesión de los usuarios de prueba.
 
-### 9.2 Criterios de Reanudación
+### 10.2 Criterios de Reanudación
 - Despliegue de un contenedor Docker limpio y ejecución exitosa de `php artisan migrate:fresh --seed`.
 - Verificación de salud de los endpoints principales (`/health` o login operativo).
 
-### 9.3 Criterios de Aceptación y Salida del Sprint (Definition of Done - DoD)
+### 10.3 Criterios de Aceptación y Salida del Sprint (Definition of Done - DoD)
 1. **100 % de los casos de prueba ejecutados** en el ciclo V1.
 2. **100 % de los defectos críticos y altos corregidos y verificados** en el ciclo V2.
 3. **Tasa de éxito superior al 95 %** en las pruebas de regresión V2 (permitiendo únicamente exclusiones justificadas por bloqueos formales de Taiga como `ALU-HU-12` o `INT-HU-28`).
@@ -277,7 +401,7 @@ La ejecución se calendarizó del **10/11/2026 al 29/11/2026** distribuyendo los
 
 ---
 
-## 10. Entregables Asociados al Plan de Pruebas
+## 11. Entregables Asociados al Plan de Pruebas
 1. **Documento del Plan de Pruebas** (el presente documento formal).
 2. **Catálogo y Cronograma de 88 Pruebas** (`CRONOGRAMA_88_PRUEBAS_SPRINT2.md`).
 3. **Matriz de Ejecución y Trazabilidad** (`resultados/walter.csv`, `resultados/aparicio.csv`, etc.).
